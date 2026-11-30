@@ -22,8 +22,6 @@ class PeFirmwareHeaderPreference : PreferenceMetadata, PreferenceBinding {
     override val purpose: Int
         get() = R.string.pe_firmware_header_purpose
 
-    override fun isIndexable(context: Context) = false
-
     override fun createWidget(context: Context) =
         LayoutPreference(context, R.layout.pe_firmware_header).apply { isSelectable = false }
 
