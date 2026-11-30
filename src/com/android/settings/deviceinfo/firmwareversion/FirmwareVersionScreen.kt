@@ -70,12 +70,19 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
-            +FirmwareVersionDetailPreference()
-            +SecurityPatchLevelPreference()
-            +MainlineModuleVersionPreference()
-            +BasebandVersionPreference()
-            +KernelVersionPreference()
-            +SimpleBuildNumberPreference()
+            // PixelExperience: the PE and device cards, then the Android and the
+            // device rows in two groups (layout/pe_firmware_header).
+            +PeFirmwareHeaderPreference()
+            +PeFirmwareAndroidCategory() += {
+                +FirmwareVersionDetailPreference()
+                +SecurityPatchLevelPreference()
+                +MainlineModuleVersionPreference()
+            }
+            +PeFirmwareDeviceCategory() += {
+                +BasebandVersionPreference()
+                +KernelVersionPreference()
+                +SimpleBuildNumberPreference()
+            }
         }
 
     companion object {

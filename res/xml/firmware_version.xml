@@ -21,6 +21,18 @@
     android:title="@string/firmware_version"
     settings:keywords="@string/keywords_android_version">
 
+    <!-- PixelExperience: the PE and device cards (layout/pe_firmware_header). -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_firmware_header"
+        android:layout="@layout/pe_firmware_header"
+        android:selectable="false"
+        settings:searchable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.PeFirmwareHeaderPreferenceController"/>
+
+    <PreferenceCategory
+        android:key="pe_firmware_android"
+        android:title="@string/pe_firmware_category_android">
+
     <!-- Android version -->
     <Preference
         android:key="os_firmware_version"
@@ -44,6 +56,12 @@
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.MainlineModuleVersionPreferenceController"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pe_firmware_device"
+        android:title="@string/pe_firmware_category_device">
 
     <!-- Baseband -->
     <Preference
@@ -71,5 +89,7 @@
         android:selectable="false"
         settings:enableCopying="true"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
+
+    </PreferenceCategory>
 
 </PreferenceScreen>

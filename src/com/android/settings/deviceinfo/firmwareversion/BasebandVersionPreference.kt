@@ -54,7 +54,8 @@ class BasebandVersionPreference :
     override fun storage(context: Context): KeyValueStore = createSummaryStorage(context, key)
 
     override fun getSummary(context: Context): CharSequence? =
-        SystemProperties.get(BASEBAND_PROPERTY, context.getString(R.string.device_info_default))
+        PeFirmwareHeader.distinctBaseband(
+            SystemProperties.get(BASEBAND_PROPERTY, context.getString(R.string.device_info_default)))
 
     override val availabilityDescription =
         "The device must be mobile data capable or voice capable."

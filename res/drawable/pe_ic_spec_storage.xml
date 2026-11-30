@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="@color/pe_firmware_on_primary_container">
+    <path android:fillColor="@android:color/white" android:pathData="M5,20q-0.8,0 -1.4,-0.6Q3,18.8 3,18V6q0,-0.8 0.6,-1.4Q4.2,4 5,4h14q0.8,0 1.4,0.6 0.6,0.6 0.6,1.4v12q0,0.8 -0.6,1.4 -0.6,0.6 -1.4,0.6Zm0,-8h14V6H5Zm0,6h14v-4H5Zm11,-1.5q0.6,0 1.1,-0.4 0.4,-0.5 0.4,-1.1t-0.4,-1.1Q16.6,13.5 16,13.5t-1.1,0.4q-0.4,0.5 -0.4,1.1t0.4,1.1q0.5,0.4 1.1,0.4Z" />
+</vector>

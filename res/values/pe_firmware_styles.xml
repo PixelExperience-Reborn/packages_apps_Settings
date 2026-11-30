@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Styles of the PixelExperience and device cards (layout/pe_firmware_header). -->
+<resources>
+    <style name="PeFirmwareChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">13dp</item>
+        <item name="android:paddingEnd">13dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="PeFirmwareLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface_variant</item>
+    </style>
+
+    <style name="PeFirmwareValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+
+    <style name="PeFirmwareSpecRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+
+    <style name="PeFirmwareSpecTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:background">@drawable/pe_firmware_tile_bg</item>
+        <item name="android:paddingStart">13dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <style name="PeFirmwareSpecIcon">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:background">@drawable/pe_firmware_icon_bg</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="PeFirmwareSpecText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">11dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+</resources>

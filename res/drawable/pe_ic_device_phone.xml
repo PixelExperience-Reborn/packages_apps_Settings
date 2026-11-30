@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Outline of a phone with a camera island, in the Monet colors. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="58dp" android:height="92dp"
+    android:viewportWidth="58" android:viewportHeight="92">
+    <path android:strokeColor="@color/pe_firmware_on_surface_variant" android:strokeWidth="2"
+        android:pathData="M11,2h36a9,9 0,0 1,9 9v70a9,9 0,0 1,-9 9h-36a9,9 0,0 1,-9 -9v-70a9,9 0,0 1,9 -9z" />
+    <path android:fillColor="@color/pe_firmware_primary" android:fillAlpha="0.22"
+        android:pathData="M14,8h12a6,6 0,0 1,6 6v18a6,6 0,0 1,-6 6h-12a6,6 0,0 1,-6 -6v-18a6,6 0,0 1,6 -6z" />
+    <path android:fillColor="@color/pe_firmware_on_primary_container"
+        android:pathData="M16,11.5a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9zM16,24.5a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9zM26,19.5a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
+</vector>
