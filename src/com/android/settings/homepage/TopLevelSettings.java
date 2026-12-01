@@ -25,6 +25,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.provider.SearchIndexableResource;
 import android.text.TextUtils;
 import android.util.Log;
@@ -67,7 +68,7 @@ import java.util.List;
 public class TopLevelSettings extends DashboardFragment implements SplitLayoutListener,
         PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
 
-    private static final String PE_HIDDEN_HOMEPAGE_TILE =
+    private static final String PE_SETUP_ONLY_HOMEPAGE_TILE =
             "com.google.android.gms.app.settings.GoogleSettingsIALink";
 
     private static final String TAG = "TopLevelSettings";
@@ -349,10 +350,12 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
     @Override
     protected boolean displayTile(Tile tile) {
-        // PixelExperience: no permanent "Google" card above the homepage header. Google
-        // settings stay reachable from the Google app.
+        // PixelExperience: the "Google" card above the homepage header is only shown until
+        // the device setup is finished. Google settings stay reachable from the Google app.
         final ComponentName component = tile.getIntent().getComponent();
-        if (component != null && PE_HIDDEN_HOMEPAGE_TILE.equals(component.getClassName())) {
+        if (component != null && PE_SETUP_ONLY_HOMEPAGE_TILE.equals(component.getClassName())
+                && Settings.Secure.getInt(getContext().getContentResolver(),
+                        Settings.Secure.USER_SETUP_COMPLETE, 0) != 0) {
             return false;
         }
         return super.displayTile(tile);
