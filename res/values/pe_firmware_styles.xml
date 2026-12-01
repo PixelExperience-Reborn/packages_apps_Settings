@@ -68,4 +68,70 @@
         <item name="android:layout_marginTop">10dp</item>
         <item name="android:orientation">vertical</item>
     </style>
+
+    <style name="PeFirmwareTeamCard">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:background">@drawable/pe_firmware_team_card_bg</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">11dp</item>
+        <item name="android:minHeight">64dp</item>
+    </style>
+
+    <style name="PeFirmwareTeamName">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface</item>
+    </style>
+
+    <style name="PeFirmwareTeamRole">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/pe_firmware_primary</item>
+    </style>
+
+    <style name="PeFirmwareUsageRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/pe_firmware_tile_bg</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <style name="PeFirmwareUsagePercent">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/pe_firmware_primary</item>
+    </style>
+
+    <style name="PeFirmwareUsageBar" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">8dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:max">1000</item>
+        <item name="android:progressDrawable">@drawable/pe_firmware_usage_bar</item>
+        <item name="android:indeterminate">false</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
 </resources>

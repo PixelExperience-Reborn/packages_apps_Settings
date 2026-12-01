@@ -5,10 +5,9 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pe_firmware_build_date">Сборка от <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_maintainer">Сопровождающий</string>
     <string name="pe_firmware_cpu">Процессор</string>
     <string name="pe_firmware_ram">Оперативная память</string>
-    <string name="pe_firmware_storage">Память</string>
+    <string name="pe_firmware_storage">Хранилище</string>
     <string name="pe_firmware_display">Экран</string>
     <string name="pe_firmware_battery">Аккумулятор</string>
     <string name="pe_firmware_camera">Камера</string>
@@ -21,4 +20,5 @@
     <string name="pe_firmware_category_android_purpose">Версия Android и её обновления</string>
     <string name="pe_firmware_category_device">Устройство</string>
     <string name="pe_firmware_category_device_purpose">Модуль связи, ядро и сборка устройства</string>
+    <string name="pe_firmware_usage"><xliff:g id="total">%1$s</xliff:g> · занято <xliff:g id="used">%2$s</xliff:g></string>
 </resources>

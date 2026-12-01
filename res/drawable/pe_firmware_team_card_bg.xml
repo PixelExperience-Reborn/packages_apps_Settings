@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Team member: outlined card over the PE card gradient, with a ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <stroke android:width="1.5dp" android:color="@color/pe_firmware_outline" />
+            <solid android:color="@color/pe_firmware_team_fill" />
+        </shape>
+    </item>
+</ripple>

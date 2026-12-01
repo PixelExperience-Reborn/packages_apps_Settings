@@ -3,8 +3,9 @@
      SPDX-License-Identifier: Apache-2.0
 
      Top of the Android version screen: the PixelExperience card (logo,
-     version, build type, Android version, build date, security updates and
-     maintainer) and the device card. PeFirmwareHeader fills in the values. -->
+     version, build type, Android version, build date and the team) and the
+     device card (memory and storage in use, hardware). PeFirmwareHeader fills
+     in the values and refreshes the memory and storage in use. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/pe_firmware_header"
     android:layout_width="match_parent"
@@ -98,45 +99,71 @@
             android:textIsSelectable="true"
             android:textSize="13sp" />
 
+        <!-- The team (org.pixelexperience.team.N): name over role, opens a link. -->
         <LinearLayout
-            android:id="@+id/pe_maintainer"
+            android:id="@+id/pe_team"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:background="@drawable/pe_firmware_row_bg"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="12dp">
-
-            <TextView
-                android:id="@+id/pe_maintainer_avatar"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/pe_firmware_avatar_bg"
-                android:fontFamily="google-sans-medium"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:textColor="@color/pe_firmware_on_tertiary_container"
-                android:textSize="15sp" />
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <!-- Name with a link icon over the role, as an outlined card. -->
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:id="@+id/pe_team_0"
+                style="@style/PeFirmwareTeamCard">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/pe_team_0_name"
+                        style="@style/PeFirmwareTeamName" />
+
+                    <ImageView
+                        android:id="@+id/pe_team_0_link"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="5dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/pe_ic_open_link" />
+                </LinearLayout>
 
                 <TextView
-                    style="@style/PeFirmwareLabel"
-                    android:text="@string/pe_firmware_maintainer" />
+                    android:id="@+id/pe_team_0_role"
+                    style="@style/PeFirmwareTeamRole" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pe_team_1"
+                style="@style/PeFirmwareTeamCard"
+                android:layout_marginStart="10dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/pe_team_1_name"
+                        style="@style/PeFirmwareTeamName" />
+
+                    <ImageView
+                        android:id="@+id/pe_team_1_link"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="5dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/pe_ic_open_link" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/pe_maintainer_name"
-                    style="@style/PeFirmwareValue"
-                    android:textSize="16sp" />
+                    android:id="@+id/pe_team_1_role"
+                    style="@style/PeFirmwareTeamRole" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -195,30 +222,52 @@
                 android:src="@drawable/pe_ic_device_phone" />
         </LinearLayout>
 
+        <LinearLayout android:id="@+id/pe_usage_ram" style="@style/PeFirmwareUsageRow">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView style="@style/PeFirmwareSpecIcon" android:src="@drawable/pe_ic_spec_memory" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/PeFirmwareLabel" android:text="@string/pe_firmware_ram" />
+                    <TextView android:id="@+id/pe_usage_ram_value" style="@style/PeFirmwareValue" />
+                </LinearLayout>
+                <TextView android:id="@+id/pe_usage_ram_percent" style="@style/PeFirmwareUsagePercent" />
+            </LinearLayout>
+            <ProgressBar android:id="@+id/pe_usage_ram_bar" style="@style/PeFirmwareUsageBar" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/pe_usage_storage" style="@style/PeFirmwareUsageRow">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView style="@style/PeFirmwareSpecIcon" android:src="@drawable/pe_ic_spec_storage" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/PeFirmwareLabel" android:text="@string/pe_firmware_storage" />
+                    <TextView android:id="@+id/pe_usage_storage_value" style="@style/PeFirmwareValue" />
+                </LinearLayout>
+                <TextView android:id="@+id/pe_usage_storage_percent" style="@style/PeFirmwareUsagePercent" />
+            </LinearLayout>
+            <ProgressBar android:id="@+id/pe_usage_storage_bar" style="@style/PeFirmwareUsageBar" />
+        </LinearLayout>
         <LinearLayout style="@style/PeFirmwareSpecRow">
             <LinearLayout android:id="@+id/pe_spec_cpu" style="@style/PeFirmwareSpecTile">
                 <ImageView style="@style/PeFirmwareSpecIcon" android:src="@drawable/pe_ic_spec_cpu" />
                 <LinearLayout style="@style/PeFirmwareSpecText">
                     <TextView style="@style/PeFirmwareLabel" android:text="@string/pe_firmware_cpu" />
                     <TextView android:id="@+id/pe_spec_cpu_value" style="@style/PeFirmwareValue" />
-                </LinearLayout>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/pe_spec_ram" style="@style/PeFirmwareSpecTile"
-                android:layout_marginStart="8dp">
-                <ImageView style="@style/PeFirmwareSpecIcon" android:src="@drawable/pe_ic_spec_memory" />
-                <LinearLayout style="@style/PeFirmwareSpecText">
-                    <TextView style="@style/PeFirmwareLabel" android:text="@string/pe_firmware_ram" />
-                    <TextView android:id="@+id/pe_spec_ram_value" style="@style/PeFirmwareValue" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout style="@style/PeFirmwareSpecRow" android:layout_marginTop="8dp">
-            <LinearLayout android:id="@+id/pe_spec_storage" style="@style/PeFirmwareSpecTile">
-                <ImageView style="@style/PeFirmwareSpecIcon" android:src="@drawable/pe_ic_spec_storage" />
-                <LinearLayout style="@style/PeFirmwareSpecText">
-                    <TextView style="@style/PeFirmwareLabel" android:text="@string/pe_firmware_storage" />
-                    <TextView android:id="@+id/pe_spec_storage_value" style="@style/PeFirmwareValue" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout android:id="@+id/pe_spec_display" style="@style/PeFirmwareSpecTile"

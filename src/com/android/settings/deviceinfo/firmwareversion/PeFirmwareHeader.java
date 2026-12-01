@@ -6,11 +6,15 @@
 package com.android.settings.deviceinfo.firmwareversion;
 
 import android.app.ActivityManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.hardware.display.DisplayManager;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.os.SystemProperties;
 import android.os.storage.StorageManager;
 import android.text.TextUtils;
@@ -20,6 +24,7 @@ import android.util.Log;
 import android.util.Size;
 import android.view.Display;
 import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -28,7 +33,9 @@ import androidx.annotation.VisibleForTesting;
 import com.android.internal.os.PowerProfile;
 import com.android.settings.R;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.regex.Matcher;
@@ -46,6 +53,14 @@ public final class PeFirmwareHeader {
     private static final String PROP_BUILD_TYPE = "org.pixelexperience.build_type";
     private static final String PROP_BUILD_DATE_UTC = "org.pixelexperience.build_date_utc";
     private static final String PROP_MAINTAINER = "org.pixelexperience.maintainer";
+    // The team, org.pixelexperience.team.<n> = name|role|https link (vendor/aosp).
+    private static final String PROP_TEAM = "org.pixelexperience.team.";
+    private static final int[][] TEAM_VIEWS = {
+        {R.id.pe_team_0, R.id.pe_team_0_name, R.id.pe_team_0_role, R.id.pe_team_0_link},
+        {R.id.pe_team_1, R.id.pe_team_1_name, R.id.pe_team_1_role, R.id.pe_team_1_link},
+    };
+    // Memory and storage in use are refreshed while the screen is shown.
+    private static final long USAGE_REFRESH_MS = 3000;
     // Set by the device tree: what the system cannot find out by itself.
     private static final String PROP_DEVICE_ALT_NAME = "org.pixelexperience.device.alt_name";
     private static final String PROP_DEVICE_SOC = "org.pixelexperience.device.soc";
@@ -83,15 +98,66 @@ public final class PeFirmwareHeader {
                         formatDate(new Date(buildDate * 1000L)))
                 : "");
 
+        bindTeam(context, root);
+    }
+
+    /** The team members: name over role, the card opens the member's link. */
+    private static void bindTeam(Context context, View root) {
+        List<String[]> members = new ArrayList<>();
+        for (int i = 0; i < TEAM_VIEWS.length; i++) {
+            String[] member = SystemProperties.get(PROP_TEAM + i, "").split("\\|", -1);
+            if (member.length == 3 && !member[0].isEmpty()) {
+                members.add(member);
+            }
+        }
         String maintainer = SystemProperties.get(PROP_MAINTAINER, "");
-        View row = root.findViewById(R.id.pe_maintainer);
-        if (TextUtils.isEmpty(maintainer)) {
-            row.setVisibility(View.GONE);
-        } else {
-            row.setVisibility(View.VISIBLE);
-            ((TextView) root.findViewById(R.id.pe_maintainer_name)).setText(maintainer);
-            ((TextView) root.findViewById(R.id.pe_maintainer_avatar)).setText(
-                    initials(maintainer));
+        if (members.isEmpty() && !maintainer.isEmpty()) {
+            members.add(new String[] {maintainer, "maintainer", ""});
+        }
+        root.findViewById(R.id.pe_team).setVisibility(members.isEmpty() ? View.GONE : View.VISIBLE);
+        for (int i = 0; i < TEAM_VIEWS.length; i++) {
+            View card = root.findViewById(TEAM_VIEWS[i][0]);
+            if (i >= members.size()) {
+                card.setVisibility(View.GONE);
+                continue;
+            }
+            String[] member = members.get(i);
+            String url = member[2];
+            boolean link = url.startsWith("https://");
+            card.setVisibility(View.VISIBLE);
+            ((TextView) root.findViewById(TEAM_VIEWS[i][1])).setText(member[0]);
+            ((TextView) root.findViewById(TEAM_VIEWS[i][2])).setText(role(context, member[1]));
+            root.findViewById(TEAM_VIEWS[i][3]).setVisibility(link ? View.VISIBLE : View.GONE);
+            card.setClickable(link);
+            card.setOnClickListener(link ? v -> openLink(v.getContext(), url) : null);
+            card.setContentDescription(member[0] + ", " + role(context, member[1]));
+        }
+    }
+
+    /** The role of a team member, always in English (not translated). */
+    @VisibleForTesting
+    static CharSequence role(Context context, String role) {
+        switch (role) {
+            case "founder":
+                return context.getText(R.string.pe_team_founder);
+            case "developer":
+                return context.getText(R.string.pe_team_developer);
+            case "maintainer":
+                return context.getText(R.string.pe_team_maintainer);
+            case "tester":
+                return context.getText(R.string.pe_team_tester);
+            default:
+                return role;
+        }
+    }
+
+    private static void openLink(Context context, String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Log.w(TAG, "No browser for " + url);
         }
     }
 
@@ -106,8 +172,7 @@ public final class PeFirmwareHeader {
             soc = (Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL).trim();
         }
         setSpec(root, R.id.pe_spec_cpu, R.id.pe_spec_cpu_value, soc);
-        setSpec(root, R.id.pe_spec_ram, R.id.pe_spec_ram_value, memory(context));
-        setSpec(root, R.id.pe_spec_storage, R.id.pe_spec_storage_value, storage(context));
+        bindUsage(context, root);
         setSpec(root, R.id.pe_spec_display, R.id.pe_spec_display_value, display(context));
         setSpec(root, R.id.pe_spec_battery, R.id.pe_spec_battery_value, battery(context));
         setSpec(root, R.id.pe_spec_camera, R.id.pe_spec_camera_value, camera(context));
@@ -159,28 +224,82 @@ public final class PeFirmwareHeader {
         return (int) Math.ceil(gb);
     }
 
-    private static String memory(Context context) {
+    /** Memory and storage in use, refreshed while the header is attached. */
+    private static void bindUsage(Context context, View root) {
+        Runnable refresh = (Runnable) root.getTag(R.id.pe_usage_ram);
+        if (refresh == null) {
+            refresh = new Runnable() {
+                @Override
+                public void run() {
+                    if (root.isAttachedToWindow()) {
+                        updateUsage(context, root);
+                        root.postDelayed(this, USAGE_REFRESH_MS);
+                    }
+                }
+            };
+            root.setTag(R.id.pe_usage_ram, refresh);
+            final Runnable loop = refresh;
+            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                    v.removeCallbacks(loop);
+                    v.post(loop);
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    v.removeCallbacks(loop);
+                }
+            });
+        }
+        updateUsage(context, root);
+        if (root.isAttachedToWindow()) {
+            root.removeCallbacks(refresh);
+            root.postDelayed(refresh, USAGE_REFRESH_MS);
+        }
+    }
+
+    private static void updateUsage(Context context, View root) {
         ActivityManager am = context.getSystemService(ActivityManager.class);
-        if (am == null) {
-            return "";
+        long ramTotal = 0;
+        long ramUsed = 0;
+        if (am != null) {
+            ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(info);
+            ramTotal = info.totalMem;
+            ramUsed = info.totalMem - info.availMem;
         }
         // Not MemoryInfo.advertisedMem: without the DDR size from the bootloader Android
         // rounds the total memory up to a power of two, and shows 16 GB for 12 GB.
-        ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
-        am.getMemoryInfo(info);
-        return info.totalMem > 0
-                ? Formatter.formatShortFileSize(context,
-                        retailMemoryGb(info.totalMem) * 1_000_000_000L)
-                : "";
+        setUsage(context, root, R.id.pe_usage_ram, R.id.pe_usage_ram_value,
+                R.id.pe_usage_ram_percent, R.id.pe_usage_ram_bar,
+                ramTotal > 0 ? retailMemoryGb(ramTotal) * 1_000_000_000L : 0, ramUsed, ramTotal);
+
+        // As the storage settings: the rounded size of the primary storage, and what
+        // is not free on /data.
+        StorageManager sm = context.getSystemService(StorageManager.class);
+        long storageTotal = sm != null ? sm.getPrimaryStorageSize() : 0;
+        long storageUsed = storageTotal - Environment.getDataDirectory().getFreeSpace();
+        setUsage(context, root, R.id.pe_usage_storage, R.id.pe_usage_storage_value,
+                R.id.pe_usage_storage_percent, R.id.pe_usage_storage_bar,
+                storageTotal, storageUsed, storageTotal);
     }
 
-    private static String storage(Context context) {
-        StorageManager sm = context.getSystemService(StorageManager.class);
-        if (sm == null) {
-            return "";
+    private static void setUsage(Context context, View root, int rowId, int valueId,
+            int percentId, int barId, long shownTotal, long used, long total) {
+        View row = root.findViewById(rowId);
+        if (shownTotal <= 0 || total <= 0 || used < 0) {
+            row.setVisibility(View.GONE);
+            return;
         }
-        long bytes = sm.getPrimaryStorageSize();
-        return bytes > 0 ? Formatter.formatShortFileSize(context, bytes) : "";
+        row.setVisibility(View.VISIBLE);
+        int permille = (int) Math.min(1000, used * 1000 / total);
+        ((TextView) root.findViewById(valueId)).setText(context.getString(
+                R.string.pe_firmware_usage, Formatter.formatShortFileSize(context, shownTotal),
+                Formatter.formatShortFileSize(context, used)));
+        ((TextView) root.findViewById(percentId)).setText(context.getString(
+                R.string.pe_firmware_usage_percent, Math.round(permille / 10f)));
+        ((ProgressBar) root.findViewById(barId)).setProgress(permille);
     }
 
     private static String display(Context context) {

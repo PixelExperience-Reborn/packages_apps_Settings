@@ -5,7 +5,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pe_firmware_build_date">Compilación del <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_maintainer">Responsable</string>
     <string name="pe_firmware_cpu">Procesador</string>
     <string name="pe_firmware_ram">Memoria RAM</string>
     <string name="pe_firmware_storage">Almacenamiento</string>
@@ -21,4 +20,5 @@
     <string name="pe_firmware_category_android_purpose">Versión de Android y sus actualizaciones</string>
     <string name="pe_firmware_category_device">Dispositivo</string>
     <string name="pe_firmware_category_device_purpose">Módem, kernel y compilación del dispositivo</string>
+    <string name="pe_firmware_usage"><xliff:g id="total">%1$s</xliff:g> · <xliff:g id="used">%2$s</xliff:g> en uso</string>
 </resources>

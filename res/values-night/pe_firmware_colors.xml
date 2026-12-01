@@ -9,4 +9,6 @@
     <color name="pe_firmware_on_tertiary_container">@android:color/system_on_tertiary_container_dark</color>
     <color name="pe_firmware_on_surface">@android:color/system_on_surface_dark</color>
     <color name="pe_firmware_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
+    <color name="pe_firmware_track">@android:color/system_surface_container_highest_dark</color>
+    <color name="pe_firmware_outline">@android:color/system_outline_variant_dark</color>
 </resources>
