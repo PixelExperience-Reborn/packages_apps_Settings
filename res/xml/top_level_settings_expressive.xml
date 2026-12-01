@@ -82,7 +82,7 @@
             android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
             android:icon="@drawable/ic_homepage_modes"
             android:key="top_level_priority_modes"
-            android:order="-35"
+            android:order="-44"
             android:title="@string/zen_modes_list_title"
             settings:useAdminDisabledSummary="true"
             settings:highlightableMenuKey="@string/menu_key_priority_modes"
@@ -116,31 +116,32 @@
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
-
-    <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:order="-110"
-        android:key="top_level_system_info_category"
-        android:layout="@layout/settingslib_expressive_untitled_preference_category">
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-            android:icon="@drawable/ic_homepage_storage"
-            android:key="top_level_storage"
-            android:order="-50"
-            android:title="@string/storage_settings"
-            android:summary="@string/summary_placeholder"
-            settings:highlightableMenuKey="@string/menu_key_storage"
-            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
             android:icon="@drawable/ic_homepage_battery"
             android:key="top_level_battery"
-            android:order="-30"
+            android:order="-48"
             android:title="@string/power_usage_summary_title"
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_battery"
             settings:controller="com.android.settings.fuelgauge.TopLevelBatteryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
+            android:icon="@drawable/ic_homepage_storage"
+            android:key="top_level_storage"
+            android:order="-46"
+            android:title="@string/storage_settings"
+            android:summary="@string/summary_placeholder"
+            settings:highlightableMenuKey="@string/menu_key_storage"
+            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-90"
+        android:key="top_level_system_info_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.system.SystemDashboardFragment"
@@ -206,27 +207,6 @@
             settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.accounts.AccountDashboardFragment"
-            android:icon="@drawable/ic_homepage_accounts"
-            android:key="top_level_accounts"
-            android:order="-10"
-            android:summary="@string/summary_placeholder"
-            settings:highlightableMenuKey="@string/menu_key_accounts"
-            settings:controller="com.android.settings.accounts.TopLevelAccountEntryPreferenceController"/>
-
-        <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
-                is ready to display user's accounts instead of AccountDashboardFragment. -->
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
-            android:icon="@drawable/ic_homepage_accounts_and_backup"
-            android:key="top_level_accounts_and_backup"
-            android:order="-5"
-            android:title="@string/accounts_and_backup_title"
-            android:summary="@string/accounts_and_backup_summary"
-            settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
-            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
-
-        <com.android.settings.widget.HomepagePreference
             android:key="top_level_supervision"
             android:title="@string/supervision_settings_title"
             android:summary="@string/supervision_settings_summary"
@@ -235,15 +215,6 @@
             settings:highlightableMenuKey="@string/menu_key_supervision"
             settings:controller="com.android.settings.supervision.TopLevelSupervisionPreferenceController"/>
 
-        <com.android.settings.widget.HomepagePreference
-            android:key="top_level_emergency"
-            android:title="@string/emergency_settings_preference_title"
-            android:summary="@string/emergency_dashboard_summary"
-            android:icon="@drawable/ic_homepage_emergency"
-            android:order="10"
-            android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
-            settings:isPreferenceVisible="@bool/config_show_emergency_settings"
-            settings:highlightableMenuKey="@string/menu_key_emergency"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -269,6 +240,37 @@
             android:summary="@string/support_summary"
             settings:highlightableMenuKey="@string/menu_key_support"
             settings:controller="com.android.settings.support.SupportPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.accounts.AccountDashboardFragment"
+            android:icon="@drawable/ic_homepage_accounts"
+            android:key="top_level_accounts"
+            android:order="-50"
+            android:summary="@string/summary_placeholder"
+            settings:highlightableMenuKey="@string/menu_key_accounts"
+            settings:controller="com.android.settings.accounts.TopLevelAccountEntryPreferenceController"/>
+
+        <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
+                is ready to display user's accounts instead of AccountDashboardFragment. -->
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
+            android:icon="@drawable/ic_homepage_accounts_and_backup"
+            android:key="top_level_accounts_and_backup"
+            android:order="-45"
+            android:title="@string/accounts_and_backup_title"
+            android:summary="@string/accounts_and_backup_summary"
+            settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
+            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_emergency"
+            android:title="@string/emergency_settings_preference_title"
+            android:summary="@string/emergency_dashboard_summary"
+            android:icon="@drawable/ic_homepage_emergency"
+            android:order="-40"
+            android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
+            settings:isPreferenceVisible="@bool/config_show_emergency_settings"
+            settings:highlightableMenuKey="@string/menu_key_emergency"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- PixelExperience: Wallpaper & style, connections, display and sound at the top

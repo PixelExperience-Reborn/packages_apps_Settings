@@ -21,6 +21,7 @@ import static com.android.settingslib.search.SearchIndexable.MOBILE;
 
 import android.app.ActivityManager;
 import android.app.settings.SettingsEnums;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -65,6 +66,9 @@ import java.util.List;
 @SearchIndexable(forTarget = MOBILE)
 public class TopLevelSettings extends DashboardFragment implements SplitLayoutListener,
         PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
+
+    private static final String PE_HIDDEN_HOMEPAGE_TILE =
+            "com.google.android.gms.app.settings.GoogleSettingsIALink";
 
     private static final String TAG = "TopLevelSettings";
     private static final String SAVED_HIGHLIGHT_MIXIN = "highlight_mixin";
@@ -341,6 +345,17 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     @Override
     protected Preference createPreference(Tile tile) {
         return new HomepagePreference(getPrefContext());
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        // PixelExperience: no permanent "Google" card above the homepage header. Google
+        // settings stay reachable from the Google app.
+        final ComponentName component = tile.getIntent().getComponent();
+        if (component != null && PE_HIDDEN_HOMEPAGE_TILE.equals(component.getClassName())) {
+            return false;
+        }
+        return super.displayTile(tile);
     }
 
     void reloadHighlightMenuKey() {

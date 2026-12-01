@@ -15,37 +15,44 @@
      limitations under the License.
 -->
 
-<com.google.android.material.card.MaterialCardView
+<!-- PixelExperience homepage: the large title and a round search button. -->
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/SearchBarStyle_v2"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
 
-    <LinearLayout
-        android:id="@+id/search_action_bar"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/pe_homepage_title"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:minHeight="72dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:focusedByDefault="true"
-        android:background="@drawable/search_bar_selected_background">
+        android:layout_weight="1"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:accessibilityHeading="true"
+        android:fontFamily="@*android:string/config_headlineFontFamily"
+        android:text="@string/settings_label"
+        android:textColor="@color/materialColorOnSurface"
+        android:textSize="36sp"
+        android:maxLines="1"
+        android:ellipsize="end"/>
+
+    <!-- SearchFeatureProvider hides the parent of search_action_bar while search is unavailable. -->
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
 
         <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_homepage_search" />
-        <TextView
-            android:id="@+id/search_bar_title"
-            style="@style/TextAppearance.SearchBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:paddingEnd="8dp"
-            android:text="@string/homepage_search"/>
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+            android:id="@+id/search_action_bar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:scaleType="center"
+            android:focusable="true"
+            android:focusedByDefault="true"
+            android:background="@drawable/pe_homepage_search_bg"
+            android:contentDescription="@string/homepage_search"
+            android:src="@drawable/ic_homepage_search"/>
+    </FrameLayout>
+</LinearLayout>
