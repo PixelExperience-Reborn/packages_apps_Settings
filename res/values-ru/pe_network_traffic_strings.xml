@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="pe_network_traffic_title">Индикатор скорости сети</string>
+    <string name="pe_network_traffic_enabled">Показывать скорость сети</string>
+    <string name="pe_network_traffic_options">Отображение</string>
+    <string name="pe_network_traffic_arrows">Стрелки направления</string>
+    <string name="pe_network_traffic_arrows_summary">Показывать стрелки загрузки и отдачи рядом со скоростью</string>
+    <string name="pe_network_traffic_autohide">Скрывать в простое</string>
+    <string name="pe_network_traffic_autohide_summary">Скрывать индикатор, когда сеть не используется</string>
+    <string name="pe_network_traffic_unit">Единицы измерения</string>
+    <string name="pe_network_traffic_unit_bytes">Байты в секунду (МБ/с)</string>
+    <string name="pe_network_traffic_unit_bits">Биты в секунду (Мбит/с)</string>
+    <string name="pe_network_traffic_footer">Скорость всех сетей (Wi-Fi и мобильный интернет) показывается в строке состояния рядом со значками и обновляется каждую секунду, пока экран включён.</string>
+    <string name="pe_network_traffic_keywords">сеть, трафик, скорость, интернет, строка состояния</string>
+</resources>

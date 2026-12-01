@@ -61,6 +61,21 @@
 
     </PreferenceCategory>
 
+    <!-- PixelExperience: network speed indicator in the status bar, below the languages. -->
+    <PreferenceCategory
+        android:key="pe_network_traffic_category"
+        android:order="-385">
+
+        <Preference
+            android:key="pe_network_traffic_settings"
+            android:title="@string/pe_network_traffic_title"
+            android:icon="@drawable/pe_ic_network_traffic"
+            android:fragment="com.android.settings.system.networktraffic.PeNetworkTrafficSettings"
+            settings:keywords="@string/pe_network_traffic_keywords"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficPreferenceController"/>
+
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="interaction_category"
         android:title="@string/interaction_category_title"

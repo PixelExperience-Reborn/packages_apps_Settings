@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- System > Network speed indicator (system/networktraffic). -->
+<resources>
+    <string name="pe_network_traffic_title">Network speed indicator</string>
+    <string name="pe_network_traffic_enabled">Show network speed</string>
+    <string name="pe_network_traffic_options">Display</string>
+    <string name="pe_network_traffic_arrows">Direction arrows</string>
+    <string name="pe_network_traffic_arrows_summary">Show download and upload arrows next to the speed</string>
+    <string name="pe_network_traffic_autohide">Hide when idle</string>
+    <string name="pe_network_traffic_autohide_summary">Hide the indicator while the network is not in use</string>
+    <string name="pe_network_traffic_unit">Units</string>
+    <string name="pe_network_traffic_unit_bytes">Bytes per second (MB/s)</string>
+    <string name="pe_network_traffic_unit_bits">Bits per second (Mb/s)</string>
+    <string name="pe_network_traffic_footer">The speed of all networks (Wi-Fi and mobile data) is shown in the status bar next to the icons and is updated every second while the screen is on.</string>
+    <string name="pe_network_traffic_keywords">network, traffic, speed, internet, status bar</string>
+
+    <string-array name="pe_network_traffic_unit_entries" translatable="false">
+        <item>@string/pe_network_traffic_unit_bytes</item>
+        <item>@string/pe_network_traffic_unit_bits</item>
+    </string-array>
+    <!-- Settings.Secure pe_network_traffic_unit -->
+    <string-array name="pe_network_traffic_unit_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+</resources>

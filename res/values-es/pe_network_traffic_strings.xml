@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="pe_network_traffic_title">Indicador de velocidad de red</string>
+    <string name="pe_network_traffic_enabled">Mostrar velocidad de red</string>
+    <string name="pe_network_traffic_options">Visualización</string>
+    <string name="pe_network_traffic_arrows">Flechas de dirección</string>
+    <string name="pe_network_traffic_arrows_summary">Mostrar flechas de descarga y subida junto a la velocidad</string>
+    <string name="pe_network_traffic_autohide">Ocultar en reposo</string>
+    <string name="pe_network_traffic_autohide_summary">Ocultar el indicador cuando la red no se usa</string>
+    <string name="pe_network_traffic_unit">Unidades</string>
+    <string name="pe_network_traffic_unit_bytes">Bytes por segundo (MB/s)</string>
+    <string name="pe_network_traffic_unit_bits">Bits por segundo (Mb/s)</string>
+    <string name="pe_network_traffic_footer">La velocidad de todas las redes (Wi-Fi y datos móviles) se muestra en la barra de estado junto a los iconos y se actualiza cada segundo mientras la pantalla está encendida.</string>
+    <string name="pe_network_traffic_keywords">red, tráfico, velocidad, internet, barra de estado</string>
+</resources>

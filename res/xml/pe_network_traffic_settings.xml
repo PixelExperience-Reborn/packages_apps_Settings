@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     System > Network speed indicator. The keys are the Settings.Secure keys that
+     SystemUI (statusbar/policy/NetworkTraffic) reads. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_network_traffic_screen"
+    android:title="@string/pe_network_traffic_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="pe_network_traffic_enabled"
+        android:title="@string/pe_network_traffic_enabled"
+        settings:keywords="@string/pe_network_traffic_keywords"
+        settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+    <PreferenceCategory
+        android:key="pe_network_traffic_options"
+        android:title="@string/pe_network_traffic_options">
+
+        <SwitchPreferenceCompat
+            android:key="pe_network_traffic_arrows"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_arrows"
+            android:summary="@string/pe_network_traffic_arrows_summary"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_network_traffic_autohide"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_autohide"
+            android:summary="@string/pe_network_traffic_autohide_summary"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+        <ListPreference
+            android:key="pe_network_traffic_unit"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_unit"
+            android:dialogTitle="@string/pe_network_traffic_unit"
+            android:entries="@array/pe_network_traffic_unit_entries"
+            android:entryValues="@array/pe_network_traffic_unit_values"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficUnitController" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_network_traffic_footer"
+        android:title="@string/pe_network_traffic_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>
