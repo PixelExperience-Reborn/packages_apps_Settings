@@ -27,14 +27,9 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.internal.os.PowerProfile;
 import com.android.settings.R;
-import com.android.settingslib.DeviceInfoUtils;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -55,12 +50,13 @@ public final class PeFirmwareHeader {
     private static final String PROP_DEVICE_ALT_NAME = "org.pixelexperience.device.alt_name";
     private static final String PROP_DEVICE_SOC = "org.pixelexperience.device.soc";
     private static final String PROP_DEVICE_DISPLAY = "org.pixelexperience.device.display";
-    private static final String PROP_VENDOR_PATCH = "ro.vendor.build.security_patch";
 
     // PixelExperience_<device>-<platform version>-<date>-<time>-<build type>
     private static final Pattern PLATFORM_VERSION = Pattern.compile("-(\\d+\\.\\d+)-");
-    // Retail memory sizes in GB: the kernel reports less than the installed memory.
+    // Retail memory sizes in GB: the kernel reports less than the installed memory
+    // (about 11.4 GiB of 12 GB), and 12 GB is not a power of two.
     private static final int[] RAM_SIZES_GB = {2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 32};
+    private static final double GIB = 1024.0 * 1024.0 * 1024.0;
 
     private PeFirmwareHeader() {}
 
@@ -80,21 +76,12 @@ public final class PeFirmwareHeader {
         setTextOrHide(root, R.id.pe_chip_android, context.getString(
                 R.string.pe_firmware_android_chip, Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY));
 
-        List<String> meta = new ArrayList<>();
+        // Only the build date: the security updates are rows of the screen below.
         long buildDate = SystemProperties.getLong(PROP_BUILD_DATE_UTC, 0);
-        if (buildDate > 0) {
-            meta.add(context.getString(R.string.pe_firmware_build_date,
-                    formatDate(new Date(buildDate * 1000L))));
-        }
-        String patch = DeviceInfoUtils.getSecurityPatch();
-        if (!TextUtils.isEmpty(patch)) {
-            meta.add(context.getString(R.string.pe_firmware_security_patch, patch));
-        }
-        String vendorPatch = formatPatch(SystemProperties.get(PROP_VENDOR_PATCH, ""));
-        if (!TextUtils.isEmpty(vendorPatch)) {
-            meta.add(context.getString(R.string.pe_firmware_vendor_patch, vendorPatch));
-        }
-        setTextOrHide(root, R.id.pe_meta, TextUtils.join("\n", meta));
+        setTextOrHide(root, R.id.pe_meta, buildDate > 0
+                ? context.getString(R.string.pe_firmware_build_date,
+                        formatDate(new Date(buildDate * 1000L)))
+                : "");
 
         String maintainer = SystemProperties.get(PROP_MAINTAINER, "");
         View row = root.findViewById(R.id.pe_maintainer);
@@ -160,10 +147,10 @@ public final class PeFirmwareHeader {
         return TextUtils.join(", ", versions);
     }
 
-    /** The smallest retail size not below the memory the kernel reports. */
+    /** The smallest retail size (GB) not below the memory the kernel reports (GiB). */
     @VisibleForTesting
     static int retailMemoryGb(long totalBytes) {
-        double gb = totalBytes / 1e9;
+        double gb = totalBytes / GIB;
         for (int size : RAM_SIZES_GB) {
             if (gb <= size) {
                 return size;
@@ -177,11 +164,14 @@ public final class PeFirmwareHeader {
         if (am == null) {
             return "";
         }
+        // Not MemoryInfo.advertisedMem: without the DDR size from the bootloader Android
+        // rounds the total memory up to a power of two, and shows 16 GB for 12 GB.
         ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
         am.getMemoryInfo(info);
-        long bytes = info.advertisedMem > 0 ? info.advertisedMem
-                : retailMemoryGb(info.totalMem) * 1_000_000_000L;
-        return bytes > 0 ? Formatter.formatShortFileSize(context, bytes) : "";
+        return info.totalMem > 0
+                ? Formatter.formatShortFileSize(context,
+                        retailMemoryGb(info.totalMem) * 1_000_000_000L)
+                : "";
     }
 
     private static String storage(Context context) {
@@ -210,10 +200,12 @@ public final class PeFirmwareHeader {
         if (width == 0 || height == 0) {
             return "";
         }
-        String value = context.getString(R.string.pe_firmware_display_value,
-                Math.max(width, height), Math.min(width, height), Math.round(refreshRate));
+        String resolution = context.getString(R.string.pe_firmware_display_resolution,
+                Math.max(width, height), Math.min(width, height));
+        String refresh = context.getString(R.string.pe_firmware_display_refresh_rate,
+                Math.round(refreshRate));
         String panel = SystemProperties.get(PROP_DEVICE_DISPLAY, "");
-        return TextUtils.isEmpty(panel) ? value : value + "\n" + panel;
+        return resolution + "\n" + (TextUtils.isEmpty(panel) ? refresh : refresh + " · " + panel);
     }
 
     private static String battery(Context context) {
@@ -252,19 +244,6 @@ public final class PeFirmwareHeader {
     private static String formatDate(Date date) {
         String pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "dMMMMyyyy");
         return DateFormat.format(pattern, date).toString();
-    }
-
-    /** A yyyy-MM-dd security patch level in the long date format of the locale. */
-    private static String formatPatch(String patch) {
-        if (TextUtils.isEmpty(patch)) {
-            return "";
-        }
-        try {
-            Date date = new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).parse(patch);
-            return date != null ? formatDate(date) : patch;
-        } catch (ParseException e) {
-            return patch;
-        }
     }
 
     private static void setTextOrHide(View root, int id, @Nullable CharSequence text) {

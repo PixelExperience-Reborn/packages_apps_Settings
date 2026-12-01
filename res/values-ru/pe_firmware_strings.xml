@@ -5,8 +5,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pe_firmware_build_date">Сборка от <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_security_patch">Обновление безопасности Android: <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_vendor_patch">Обновление безопасности поставщика: <xliff:g id="date">%1$s</xliff:g></string>
     <string name="pe_firmware_maintainer">Сопровождающий</string>
     <string name="pe_firmware_cpu">Процессор</string>
     <string name="pe_firmware_ram">Оперативная память</string>
@@ -16,7 +14,8 @@
     <string name="pe_firmware_camera">Камера</string>
     <string name="pe_firmware_battery_value"><xliff:g id="capacity">%1$d</xliff:g> мА·ч</string>
     <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$d</xliff:g> Мп</string>
-    <string name="pe_firmware_display_value"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g> · <xliff:g id="refresh_rate">%3$d</xliff:g> Гц</string>
+    <string name="pe_firmware_display_resolution"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g></string>
+    <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Гц</string>
     <string name="pe_firmware_header_purpose">Версия PixelExperience, сопровождающий и характеристики устройства</string>
     <string name="pe_firmware_category_android">Android</string>
     <string name="pe_firmware_category_android_purpose">Версия Android и её обновления</string>

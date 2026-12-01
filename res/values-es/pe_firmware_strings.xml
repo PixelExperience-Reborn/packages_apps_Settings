@@ -5,8 +5,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pe_firmware_build_date">Compilación del <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_security_patch">Actualización de seguridad de Android: <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_vendor_patch">Actualización de seguridad del proveedor: <xliff:g id="date">%1$s</xliff:g></string>
     <string name="pe_firmware_maintainer">Responsable</string>
     <string name="pe_firmware_cpu">Procesador</string>
     <string name="pe_firmware_ram">Memoria RAM</string>
@@ -16,7 +14,8 @@
     <string name="pe_firmware_camera">Cámara</string>
     <string name="pe_firmware_battery_value"><xliff:g id="capacity">%1$d</xliff:g> mAh</string>
     <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$d</xliff:g> MP</string>
-    <string name="pe_firmware_display_value"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g> · <xliff:g id="refresh_rate">%3$d</xliff:g> Hz</string>
+    <string name="pe_firmware_display_resolution"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g></string>
+    <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Hz</string>
     <string name="pe_firmware_header_purpose">Versión de PixelExperience, responsable y hardware del dispositivo</string>
     <string name="pe_firmware_category_android">Android</string>
     <string name="pe_firmware_category_android_purpose">Versión de Android y sus actualizaciones</string>

@@ -7,8 +7,6 @@
     <string name="pe_firmware_reborn" translatable="false">REBORN</string>
     <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pe_firmware_build_date">Built on <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_security_patch">Android security update: <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="pe_firmware_vendor_patch">Vendor security update: <xliff:g id="date">%1$s</xliff:g></string>
     <string name="pe_firmware_maintainer">Maintainer</string>
     <string name="pe_firmware_cpu">Processor</string>
     <string name="pe_firmware_ram">Memory</string>
@@ -18,7 +16,8 @@
     <string name="pe_firmware_camera">Camera</string>
     <string name="pe_firmware_battery_value"><xliff:g id="capacity">%1$d</xliff:g> mAh</string>
     <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$d</xliff:g> MP</string>
-    <string name="pe_firmware_display_value"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g> · <xliff:g id="refresh_rate">%3$d</xliff:g> Hz</string>
+    <string name="pe_firmware_display_resolution"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g></string>
+    <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Hz</string>
     <string name="pe_firmware_header_purpose">Shows the PixelExperience version, the maintainer and the device hardware</string>
     <string name="pe_firmware_category_android">Android</string>
     <string name="pe_firmware_category_android_purpose">Android version and its updates</string>

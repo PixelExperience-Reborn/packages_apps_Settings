@@ -27,9 +27,9 @@
     <style name="PeFirmwareValue">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginTop">3dp</item>
         <item name="android:fontFamily">google-sans-text-medium</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:lineSpacingExtra">2sp</item>
         <item name="android:textColor">@color/pe_firmware_on_surface</item>
         <item name="android:textIsSelectable">true</item>
@@ -46,12 +46,12 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:orientation">horizontal</item>
+        <item name="android:orientation">vertical</item>
         <item name="android:background">@drawable/pe_firmware_tile_bg</item>
-        <item name="android:paddingStart">13dp</item>
-        <item name="android:paddingEnd">10dp</item>
-        <item name="android:paddingTop">13dp</item>
-        <item name="android:paddingBottom">14dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">16dp</item>
     </style>
 
     <style name="PeFirmwareSpecIcon">
@@ -63,10 +63,9 @@
     </style>
 
     <style name="PeFirmwareSpecText">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:layout_marginStart">11dp</item>
+        <item name="android:layout_marginTop">10dp</item>
         <item name="android:orientation">vertical</item>
     </style>
 </resources>
