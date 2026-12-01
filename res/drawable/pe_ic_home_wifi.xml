@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp" android:height="22dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@android:color/white" android:pathData="M12,21 L1,9.5Q3.4,7.1 6.1,5.9 8.9,4.6 12,4.6t5.9,1.3Q20.6,7.1 23,9.5Z" />
+</vector>

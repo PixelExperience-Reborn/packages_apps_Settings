@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Settings homepage header (layout/pe_homepage_header). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_home_personalize">Fondo de pantalla y estilo</string>
+    <string name="pe_home_connections">Conexiones</string>
+    <string name="pe_home_off">Desactivado</string>
+    <string name="pe_home_on">Activado</string>
+    <string name="pe_home_not_connected">Sin conexión</string>
+    <string name="pe_home_display">Pantalla</string>
+    <string name="pe_home_sound">Sonido y vibración</string>
+    <string name="pe_home_ring">Tono · <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_home_vibrate">Vibración</string>
+    <string name="pe_home_silent">Silencio</string>
+    <string name="pe_home_display_value"><xliff:g id="resolution">%1$s</xliff:g> · <xliff:g id="refresh_rate">%2$d</xliff:g> Hz</string>
+</resources>

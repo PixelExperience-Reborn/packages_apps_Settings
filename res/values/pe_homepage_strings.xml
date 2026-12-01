@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Settings homepage header (layout/pe_homepage_header). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_home_brand_pixel" translatable="false">Pixel</string>
+    <string name="pe_home_brand_experience" translatable="false">Experience</string>
+    <string name="pe_home_wifi" translatable="false">Wi‑Fi</string>
+    <string name="pe_home_bluetooth" translatable="false">Bluetooth</string>
+    <string name="pe_home_personalize">Wallpaper &amp; style</string>
+    <string name="pe_home_connections">Connections</string>
+    <string name="pe_home_off">Off</string>
+    <string name="pe_home_on">On</string>
+    <string name="pe_home_not_connected">Not connected</string>
+    <string name="pe_home_display">Display</string>
+    <string name="pe_home_sound">Sound &amp; vibration</string>
+    <string name="pe_home_ring">Ring · <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_home_vibrate">Vibrate</string>
+    <string name="pe_home_silent">Silent</string>
+    <string name="pe_home_display_value"><xliff:g id="resolution">%1$s</xliff:g> · <xliff:g id="refresh_rate">%2$d</xliff:g> Hz</string>
+</resources>

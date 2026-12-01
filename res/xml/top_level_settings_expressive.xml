@@ -270,5 +270,15 @@
             settings:highlightableMenuKey="@string/menu_key_support"
             settings:controller="com.android.settings.support.SupportPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
-</PreferenceScreen>
 
+    <!-- PixelExperience: Wallpaper & style, connections, display and sound at the top
+         (layout/pe_homepage_header). Last in the file so that its controller runs after
+         the controllers of the entries it replaces, which it hides. -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_homepage_header"
+        android:order="-135"
+        android:layout="@layout/pe_homepage_header"
+        android:selectable="false"
+        settings:searchable="false"
+        settings:controller="com.android.settings.homepage.PeHomepageHeaderController"/>
+</PreferenceScreen>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Wallpaper & style banner: soft Monet shapes, no picture. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/system_surface_container_high_dark" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:gradientRadius="200dp"
+                android:centerX="0.85" android:centerY="0.1"
+                android:startColor="@android:color/system_primary_container_dark"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:gradientRadius="180dp"
+                android:centerX="0.6" android:centerY="1.1"
+                android:startColor="@android:color/system_tertiary_container_dark"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+    <item android:width="104dp" android:height="104dp" android:gravity="top|end"
+        android:top="22dp" android:end="28dp">
+        <shape android:shape="oval">
+            <stroke android:width="2dp" android:color="@color/pe_home_ring" />
+        </shape>
+    </item>
+    <item android:width="56dp" android:height="56dp" android:gravity="top|end"
+        android:top="46dp" android:end="52dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/pe_home_ring" />
+        </shape>
+    </item>
+</layer-list>

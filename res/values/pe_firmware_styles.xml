@@ -134,4 +134,106 @@
         <item name="android:indeterminate">false</item>
         <item name="android:importantForAccessibility">no</item>
     </style>
+
+    <!-- Settings homepage header (layout/pe_homepage_header). -->
+    <style name="PeHomeBrand">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">google-sans</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+
+    <style name="PeHomeConnection">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="PeHomeConnectionIcon">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="PeHomeConnectionText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="PeHomeConnectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface</item>
+    </style>
+
+    <style name="PeHomeConnectionStatus">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/pe_firmware_on_surface_variant</item>
+    </style>
+
+    <style name="PeHomeTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">132dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+    </style>
+
+    <style name="PeHomeTileIcon">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:background">@drawable/pe_home_round_bg</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="PeHomeTileTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:fontFamily">google-sans-medium</item>
+        <item name="android:textSize">16.5sp</item>
+    </style>
+
+    <style name="PeHomeTileSummary">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:alpha">0.75</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textSize">12.5sp</item>
+    </style>
+
+    <style name="PeHomeBar">
+        <item name="android:layout_width">5dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:background">@drawable/pe_home_bar</item>
+    </style>
 </resources>

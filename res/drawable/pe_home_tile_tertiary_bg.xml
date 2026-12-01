@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display / sound tile: the tertiary container color with one soft arc. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/system_tertiary_container_light" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item android:width="110dp" android:height="110dp" android:gravity="bottom|end"
+        android:bottom="-34dp" android:end="-34dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/pe_home_arc_tertiary" />
+        </shape>
+    </item>
+</layer-list>

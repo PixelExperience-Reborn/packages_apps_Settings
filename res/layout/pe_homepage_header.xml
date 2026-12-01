@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Top of the Settings homepage: the Wallpaper & style banner, the connections
+     card (Wi-Fi and Bluetooth) and the display and sound tiles, in the Monet
+     colors. PeHomepageHeaderController fills in and refreshes the states. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_home_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="4dp">
+
+    <!-- Wallpaper & style -->
+    <FrameLayout
+        android:id="@+id/pe_home_personalize"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="@drawable/pe_home_hero_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/PeHomeBrand"
+                    android:text="@string/pe_home_brand_pixel"
+                    android:textColor="@color/pe_firmware_on_surface" />
+
+                <TextView
+                    style="@style/PeHomeBrand"
+                    android:text="@string/pe_home_brand_experience"
+                    android:textColor="@color/pe_firmware_primary" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="google-sans-text"
+                android:text="@string/pe_home_personalize"
+                android:textColor="@color/pe_firmware_on_surface_variant"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:background="@drawable/pe_home_go_bg"
+            android:importantForAccessibility="no"
+            android:padding="11dp"
+            android:src="@drawable/pe_ic_home_chevron"
+            android:tint="@color/pe_home_on_primary" />
+    </FrameLayout>
+
+    <!-- Connections -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/pe_firmware_card_bg"
+        android:orientation="vertical"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/pe_home_connections"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="google-sans-medium"
+                android:text="@string/pe_home_connections"
+                android:textColor="@color/pe_firmware_on_surface"
+                android:textSize="17sp" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/pe_ic_home_chevron"
+                android:tint="@color/pe_firmware_on_surface_variant" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <LinearLayout
+                android:id="@+id/pe_home_wifi"
+                style="@style/PeHomeConnection">
+
+                <ImageView
+                    android:id="@+id/pe_home_wifi_icon"
+                    style="@style/PeHomeConnectionIcon"
+                    android:src="@drawable/pe_ic_home_wifi" />
+
+                <LinearLayout style="@style/PeHomeConnectionText">
+                    <TextView
+                        style="@style/PeHomeConnectionTitle"
+                        android:text="@string/pe_home_wifi" />
+                    <TextView
+                        android:id="@+id/pe_home_wifi_status"
+                        style="@style/PeHomeConnectionStatus" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="40dp"
+                android:background="@drawable/pe_home_divider" />
+
+            <LinearLayout
+                android:id="@+id/pe_home_bluetooth"
+                style="@style/PeHomeConnection">
+
+                <ImageView
+                    android:id="@+id/pe_home_bluetooth_icon"
+                    style="@style/PeHomeConnectionIcon"
+                    android:src="@drawable/pe_ic_home_bluetooth" />
+
+                <LinearLayout style="@style/PeHomeConnectionText">
+                    <TextView
+                        style="@style/PeHomeConnectionTitle"
+                        android:text="@string/pe_home_bluetooth" />
+                    <TextView
+                        android:id="@+id/pe_home_bluetooth_status"
+                        style="@style/PeHomeConnectionStatus" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Display and sound -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/pe_home_display"
+            style="@style/PeHomeTile"
+            android:background="@drawable/pe_home_tile_primary_bg">
+
+            <ImageView
+                style="@style/PeHomeTileIcon"
+                android:src="@drawable/pe_ic_home_display"
+                android:tint="@color/pe_firmware_on_primary_container" />
+
+            <TextView
+                style="@style/PeHomeTileTitle"
+                android:text="@string/pe_home_display"
+                android:textColor="@color/pe_firmware_on_primary_container" />
+
+            <TextView
+                android:id="@+id/pe_home_display_summary"
+                style="@style/PeHomeTileSummary"
+                android:textColor="@color/pe_firmware_on_primary_container" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/pe_home_sound"
+                style="@style/PeHomeTile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/pe_home_tile_tertiary_bg">
+
+                <ImageView
+                    style="@style/PeHomeTileIcon"
+                    android:src="@drawable/pe_ic_home_volume"
+                    android:tint="@color/pe_home_on_tertiary_container" />
+
+                <TextView
+                    style="@style/PeHomeTileTitle"
+                    android:text="@string/pe_home_sound"
+                    android:textColor="@color/pe_home_on_tertiary_container" />
+
+                <TextView
+                    android:id="@+id/pe_home_sound_summary"
+                    style="@style/PeHomeTileSummary"
+                    android:textColor="@color/pe_home_on_tertiary_container" />
+            </LinearLayout>
+
+            <!-- Volume level bars (decoration). -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="16dp"
+                android:gravity="bottom"
+                android:importantForAccessibility="no"
+                android:orientation="horizontal">
+                <View style="@style/PeHomeBar" android:layout_height="10dp" />
+                <View style="@style/PeHomeBar" android:layout_height="17dp" />
+                <View style="@style/PeHomeBar" android:layout_height="24dp" />
+                <View style="@style/PeHomeBar" android:layout_height="30dp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
