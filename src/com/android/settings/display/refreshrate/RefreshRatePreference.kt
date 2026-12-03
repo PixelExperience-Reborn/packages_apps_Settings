@@ -53,19 +53,22 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
         if (newDot !== dot) {
             stopPulse()
             dot = newDot
-            RefreshRateViews.requestLowFrameRate(newDot)
-            newDot.addOnAttachStateChangeListener(
-                object : View.OnAttachStateChangeListener {
-                    override fun onViewAttachedToWindow(v: View) {
-                        if (v === dot) startPulse()
-                    }
+            // findViewById of PreferenceViewHolder is nullable
+            if (newDot != null) {
+                RefreshRateViews.requestLowFrameRate(newDot)
+                newDot.addOnAttachStateChangeListener(
+                    object : View.OnAttachStateChangeListener {
+                        override fun onViewAttachedToWindow(v: View) {
+                            if (v === dot) startPulse()
+                        }
 
-                    override fun onViewDetachedFromWindow(v: View) {
-                        if (v === dot) stopPulse()
+                        override fun onViewDetachedFromWindow(v: View) {
+                            if (v === dot) stopPulse()
+                        }
                     }
-                }
-            )
-            if (newDot.isAttachedToWindow) startPulse()
+                )
+                if (newDot.isAttachedToWindow) startPulse()
+            }
         }
         bindRate()
     }
