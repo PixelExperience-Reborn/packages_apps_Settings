@@ -95,21 +95,21 @@
     <color name="homepage_support_foreground">@color/homepage_purple_fg</color>
     <color name="homepage_support_background">@color/homepage_purple_bg</color>
     <color name="homepage_generic_icon_background">#1A73E8</color>
-    <!-- PixelExperience: the homepage icons in the Monet colors (primary and secondary
-         containers; the tertiary ones looked brighter than the rest) instead of the
-         fixed palette. -->
-    <color name="homepage_blue_variant_fg">@android:color/system_on_primary_container_light</color>
-    <color name="homepage_blue_variant_bg">@android:color/system_primary_container_light</color>
-    <color name="homepage_blue_fg">@android:color/system_on_primary_container_light</color>
-    <color name="homepage_blue_bg">@android:color/system_primary_container_light</color>
+    <!-- PixelExperience: the homepage icons in one Monet color, the secondary containers,
+         instead of the fixed palette. The primary containers (Apps and Battery) and the
+         tertiary ones looked brighter than the rest of the list. -->
+    <color name="homepage_blue_variant_fg">@android:color/system_on_secondary_container_light</color>
+    <color name="homepage_blue_variant_bg">@android:color/system_secondary_container_light</color>
+    <color name="homepage_blue_fg">@android:color/system_on_secondary_container_light</color>
+    <color name="homepage_blue_bg">@android:color/system_secondary_container_light</color>
     <color name="homepage_pink_fg">@android:color/system_on_secondary_container_light</color>
     <color name="homepage_pink_bg">@android:color/system_secondary_container_light</color>
     <color name="homepage_orange_fg">@android:color/system_on_secondary_container_light</color>
     <color name="homepage_orange_bg">@android:color/system_secondary_container_light</color>
     <color name="homepage_yellow_fg">@android:color/system_on_secondary_container_light</color>
     <color name="homepage_yellow_bg">@android:color/system_secondary_container_light</color>
-    <color name="homepage_green_fg">@android:color/system_on_primary_container_light</color>
-    <color name="homepage_green_bg">@android:color/system_primary_container_light</color>
+    <color name="homepage_green_fg">@android:color/system_on_secondary_container_light</color>
+    <color name="homepage_green_bg">@android:color/system_secondary_container_light</color>
     <color name="homepage_grey_fg">@android:color/system_on_secondary_container_light</color>
     <color name="homepage_grey_bg">@android:color/system_secondary_container_light</color>
     <color name="homepage_cyan_fg">@android:color/system_on_secondary_container_light</color>
