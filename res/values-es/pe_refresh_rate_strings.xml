@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Refresh rate screen (layout/pe_refresh_rate_settings) and its Display settings entry. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_refresh_rate_title">Frecuencia de actualización</string>
+    <string name="pe_refresh_rate_keywords">pantalla fluida, frecuencia de actualización, fotogramas, hz, 60, 90, 120</string>
+    <string name="pe_refresh_rate_summary_adaptive">Adaptativa · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_summary_fixed">Fija · <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_badge_description">Ahora <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_now">Ahora</string>
+    <string name="pe_refresh_rate_hz">Hz</string>
+    <string name="pe_refresh_rate_fixed">Fija</string>
+    <string name="pe_refresh_rate_adaptive">Adaptativa</string>
+    <string name="pe_refresh_rate_chip_adaptive">Adaptativa · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g></string>
+    <string name="pe_refresh_rate_status_fixed">Frecuencia fijada en <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_status_raised">Desplazamiento: frecuencia aumentada</string>
+    <string name="pe_refresh_rate_status_lowered">La imagen no cambia: frecuencia reducida</string>
+    <string name="pe_refresh_rate_range">%1$d–%2$d Hz</string>
+    <string name="pe_refresh_rate_value"><xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_adaptive_recommended">Recomendada · <xliff:g id="min">%1$d</xliff:g> en reposo, <xliff:g id="max">%2$d</xliff:g> en movimiento</string>
+    <string name="pe_refresh_rate_adaptive_saver">Ahorro de batería</string>
+    <string name="pe_refresh_rate_adaptive_smooth">Fluidez y respuesta rápida</string>
+    <string name="pe_refresh_rate_adaptive_other"><xliff:g id="min">%1$d</xliff:g> en reposo, <xliff:g id="max">%2$d</xliff:g> en movimiento</string>
+    <string name="pe_refresh_rate_fixed_lowest">Máximo ahorro de batería</string>
+    <string name="pe_refresh_rate_fixed_middle">Equilibrio entre fluidez y batería</string>
+    <string name="pe_refresh_rate_fixed_highest">Máxima fluidez</string>
+    <string name="pe_refresh_rate_footer">En el modo adaptativo, la pantalla aumenta la frecuencia al desplazarte y durante las animaciones, y la reduce cuando la imagen no cambia. A <xliff:g id="rate">%1$d</xliff:g> Hz la batería se agota más rápido.</string>
+</resources>

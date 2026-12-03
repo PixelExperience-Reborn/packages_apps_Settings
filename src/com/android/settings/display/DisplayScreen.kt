@@ -108,7 +108,8 @@ open class DisplayScreen :
                 R.string.category_name_display_controls,
             ) order -150 +=
                 {
-                    +PeakRefreshRateSwitchPreference()
+                    // PixelExperience-Reborn: "Refresh rate" (pe_refresh_rate) from the XML
+                    // replaces the Smooth display switch.
                     if (Flags.catalystScreensaver()) +ScreensaverScreen.KEY
                 }
         }

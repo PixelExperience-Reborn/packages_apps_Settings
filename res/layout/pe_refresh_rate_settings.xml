@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Refresh rate screen: live rate card, Fixed / Adaptive switch, the modes and a note. -->
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_refresh_rate_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:id="@+id/pe_refresh_rate_hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:background="@drawable/pe_refresh_rate_card"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/pe_refresh_rate_now"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pe_refresh_rate_now"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                        android:textColor="@color/settingslib_materialColorOnSurfaceVariant"
+                        android:textSize="13sp" />
+
+                    <!-- match_parent: a new rate must not resize the row. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="true"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/pe_refresh_rate_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@string/settingslib_config_headlineFontFamily"
+                            android:fontFeatureSettings="tnum"
+                            android:includeFontPadding="false"
+                            android:lineHeight="59sp"
+                            android:maxLines="1"
+                            android:textColor="@color/settingslib_materialColorPrimary"
+                            android:textFontWeight="500"
+                            android:textSize="56sp" />
+
+                        <TextView
+                            android:id="@+id/pe_refresh_rate_unit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:importantForAccessibility="no"
+                            android:maxLines="1"
+                            android:text="@string/pe_refresh_rate_hz"
+                            android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+                            android:textColor="@color/settingslib_materialColorSecondary"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/pe_refresh_rate_chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/pe_refresh_rate_chip"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                    android:textColor="@color/settingslib_materialColorOnSecondaryContainer"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <com.android.settings.display.refreshrate.RefreshRateTrailView
+                android:id="@+id/pe_refresh_rate_trail"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_marginTop="14dp" />
+
+            <com.android.settings.display.refreshrate.RefreshRateHistoryView
+                android:id="@+id/pe_refresh_rate_history"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp" />
+
+            <TextView
+                android:id="@+id/pe_refresh_rate_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                android:textColor="@color/settingslib_materialColorOnSurfaceVariant"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pe_refresh_rate_segments"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/pe_refresh_rate_segments"
+            android:clipToOutline="true"
+            android:foreground="@drawable/pe_refresh_rate_segments_stroke"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/pe_refresh_rate_segment_fixed"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/pe_refresh_rate_segment_fixed_check"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pe_ic_refresh_rate_check" />
+
+                <TextView
+                    android:id="@+id/pe_refresh_rate_segment_fixed_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/pe_refresh_rate_fixed"
+                    android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/settingslib_materialColorOutline" />
+
+            <LinearLayout
+                android:id="@+id/pe_refresh_rate_segment_adaptive"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/pe_refresh_rate_segment_adaptive_check"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginEnd="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pe_ic_refresh_rate_check" />
+
+                <TextView
+                    android:id="@+id/pe_refresh_rate_segment_adaptive_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/pe_refresh_rate_adaptive"
+                    android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pe_refresh_rate_options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/pe_ic_refresh_rate_info" />
+
+            <TextView
+                android:id="@+id/pe_refresh_rate_footer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineHeight="19sp"
+                android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                android:textColor="@color/pe_refresh_rate_footer"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Refresh rate screen (layout/pe_refresh_rate_settings) and its Display settings entry. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_refresh_rate_title">Refresh rate</string>
+    <string name="pe_refresh_rate_keywords">smooth display, refresh rate, frame rate, hz, 60, 90, 120</string>
+    <string name="pe_refresh_rate_summary_adaptive">Adaptive · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_summary_fixed">Fixed · <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_badge_description">Now <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_now">Now</string>
+    <string name="pe_refresh_rate_hz">Hz</string>
+    <string name="pe_refresh_rate_fixed">Fixed</string>
+    <string name="pe_refresh_rate_adaptive">Adaptive</string>
+    <string name="pe_refresh_rate_chip_adaptive">Adaptive · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g></string>
+    <string name="pe_refresh_rate_status_fixed">Refresh rate locked at <xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_status_raised">Scrolling — refresh rate raised</string>
+    <string name="pe_refresh_rate_status_lowered">Image is still — refresh rate lowered</string>
+    <string name="pe_refresh_rate_range">%1$d–%2$d Hz</string>
+    <string name="pe_refresh_rate_value"><xliff:g id="rate">%1$d</xliff:g> Hz</string>
+    <string name="pe_refresh_rate_adaptive_recommended">Recommended · <xliff:g id="min">%1$d</xliff:g> at rest, <xliff:g id="max">%2$d</xliff:g> in motion</string>
+    <string name="pe_refresh_rate_adaptive_saver">Battery saving</string>
+    <string name="pe_refresh_rate_adaptive_smooth">Smoothness and fast response</string>
+    <string name="pe_refresh_rate_adaptive_other"><xliff:g id="min">%1$d</xliff:g> at rest, <xliff:g id="max">%2$d</xliff:g> in motion</string>
+    <string name="pe_refresh_rate_fixed_lowest">Maximum battery saving</string>
+    <string name="pe_refresh_rate_fixed_middle">Balance of smoothness and battery</string>
+    <string name="pe_refresh_rate_fixed_highest">Maximum smoothness</string>
+    <string name="pe_refresh_rate_footer">In adaptive mode the screen raises the refresh rate while scrolling and during animations and lowers it when the image doesn\'t change. At <xliff:g id="rate">%1$d</xliff:g> Hz the battery drains faster.</string>
+</resources>

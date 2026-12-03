@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Refresh rate screen (layout/pe_refresh_rate_settings) and its Display settings entry. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_refresh_rate_title">Частота обновления</string>
+    <string name="pe_refresh_rate_keywords">плавный экран, частота обновления, частота кадров, гц, 60, 90, 120</string>
+    <string name="pe_refresh_rate_summary_adaptive">Адаптивная · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g> Гц</string>
+    <string name="pe_refresh_rate_summary_fixed">Постоянная · <xliff:g id="rate">%1$d</xliff:g> Гц</string>
+    <string name="pe_refresh_rate_badge_description">Сейчас <xliff:g id="rate">%1$d</xliff:g> Гц</string>
+    <string name="pe_refresh_rate_now">Сейчас</string>
+    <string name="pe_refresh_rate_hz">Гц</string>
+    <string name="pe_refresh_rate_fixed">Постоянная</string>
+    <string name="pe_refresh_rate_adaptive">Адаптивная</string>
+    <string name="pe_refresh_rate_chip_adaptive">Адаптивная · <xliff:g id="min">%1$d</xliff:g>–<xliff:g id="max">%2$d</xliff:g></string>
+    <string name="pe_refresh_rate_status_fixed">Частота зафиксирована на <xliff:g id="rate">%1$d</xliff:g> Гц</string>
+    <string name="pe_refresh_rate_status_raised">Прокрутка — частота повышена</string>
+    <string name="pe_refresh_rate_status_lowered">Изображение не меняется — частота снижена</string>
+    <string name="pe_refresh_rate_range">%1$d–%2$d Гц</string>
+    <string name="pe_refresh_rate_value"><xliff:g id="rate">%1$d</xliff:g> Гц</string>
+    <string name="pe_refresh_rate_adaptive_recommended">Рекомендуется · в покое <xliff:g id="min">%1$d</xliff:g>, в движении <xliff:g id="max">%2$d</xliff:g></string>
+    <string name="pe_refresh_rate_adaptive_saver">Экономия заряда</string>
+    <string name="pe_refresh_rate_adaptive_smooth">Плавность и быстрый отклик</string>
+    <string name="pe_refresh_rate_adaptive_other">В покое <xliff:g id="min">%1$d</xliff:g>, в движении <xliff:g id="max">%2$d</xliff:g></string>
+    <string name="pe_refresh_rate_fixed_lowest">Максимальная экономия заряда</string>
+    <string name="pe_refresh_rate_fixed_middle">Баланс плавности и заряда</string>
+    <string name="pe_refresh_rate_fixed_highest">Максимальная плавность</string>
+    <string name="pe_refresh_rate_footer">В адаптивном режиме экран сам повышает частоту при прокрутке и анимации и снижает её, когда изображение не меняется. На <xliff:g id="rate">%1$d</xliff:g> Гц заряд расходуется быстрее.</string>
+</resources>
