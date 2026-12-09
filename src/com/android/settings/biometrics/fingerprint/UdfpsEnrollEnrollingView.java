@@ -37,6 +37,7 @@ import android.view.LayoutInflater;
 import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityManager;
@@ -50,6 +51,7 @@ import android.widget.TextView;
 import androidx.annotation.ColorInt;
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.settings.R;
@@ -84,6 +86,29 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
 
     private ObjectAnimator mHeaderScrollAnimator;
 
+    @Nullable
+    private View.OnHoverListener mOnHoverListener;
+
+    // When the sensor sits where the footer bar would be laid out, the bottom of the screen is
+    // kept for the sensor and its progress ring only, and the footer bar is laid out above it.
+    // See updateSensorArea().
+    @Nullable
+    private FrameLayout mSensorArea;
+    private boolean mSensorAreaUpdatePending;
+    private final ViewTreeObserver.OnPreDrawListener mSensorAreaPreDrawListener =
+            new ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    if (!mSensorAreaUpdatePending) {
+                        return true;
+                    }
+                    mSensorAreaUpdatePending = false;
+                    updateSensorArea();
+                    // When the sensor area changed, lay the screen out again before drawing it.
+                    return !isLayoutRequested();
+                }
+            };
+
     public UdfpsEnrollEnrollingView(Context context, AttributeSet attrs) {
         super(context, attrs);
         mContext = context;
@@ -103,6 +128,27 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         super.onFinishInflate();
         mHeaderView = findViewById(com.google.android.setupdesign.R.id.sud_landscape_header_area);
         mUdfpsEnrollView = findViewById(R.id.udfps_animation_view);
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        // Only in the natural orientation the sensor is at the bottom of the screen.
+        if (mRotation == Surface.ROTATION_0) {
+            getViewTreeObserver().addOnPreDrawListener(mSensorAreaPreDrawListener);
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(mSensorAreaPreDrawListener);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        super.onLayout(changed, left, top, right, bottom);
+        mSensorAreaUpdatePending = true;
     }
 
     @Override
@@ -163,6 +209,11 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
     }
 
     void adjustUdfpsVieWithFooterBar() {
+        if (mSensorArea != null) {
+            // The footer bar is laid out above the sensor area, and the ring is already fitted
+            // in it.
+            return;
+        }
         final FrameLayout allContent = findViewById(R.id.suc_layout_status);
         final ImageView udfpsProgressView = findViewById(
                 R.id.udfps_enroll_animation_fp_progress_view);
@@ -369,7 +420,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
     private void setOnHoverListener() {
         if (!mAccessibilityManager.isEnabled()) return;
 
-        final View.OnHoverListener onHoverListener = (v, event) -> {
+        mOnHoverListener = (v, event) -> {
             // Map the touch to portrait mode if the device is in
             // landscape mode.
             final Point scaledTouch =
@@ -393,7 +444,92 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         findManagedViewById(mIsLandscape
                 ? com.google.android.setupdesign.R.id.sud_landscape_content_area
                 : com.google.android.setupdesign.R.id.sud_layout_content
-        ).setOnHoverListener(onHoverListener);
+        ).setOnHoverListener(mOnHoverListener);
+    }
+
+    /**
+     * Keeps the sensor clear on panels where it sits where the footer bar would be laid out, close
+     * to the bottom edge of the display. There the footer bar and its full width button covered
+     * the sensor, the enroll view was cut off at the bottom of the content area, its progress ring
+     * did not fit on the screen, and a finger resting on the sensor could press the button: the
+     * overlay of SystemUI only takes the touches inside the sensor.
+     *
+     * <p>The bottom of the screen is then kept for the sensor and its progress ring only: the
+     * enroll view moves into an area below the footer bar, which is laid out above the ring, and
+     * the ring is fitted between the sensor and the navigation bar. Where the sensor is above the
+     * footer bar, the layout is left as it is.
+     */
+    private void updateSensorArea() {
+        final UdfpsOverlayParams params =
+                mUdfpsEnrollView != null ? mUdfpsEnrollView.getOverlayParams() : null;
+        final FooterBarMixin footerBarMixin = getMixin(FooterBarMixin.class);
+        final LinearLayout footerBar =
+                footerBarMixin != null ? footerBarMixin.getButtonContainer() : null;
+        if (params == null || footerBar == null
+                || !(footerBar.getParent() instanceof LinearLayout)) {
+            return;
+        }
+        final LinearLayout templateContent = (LinearLayout) footerBar.getParent();
+        final int[] location = new int[2];
+        templateContent.getLocationOnScreen(location);
+        final int contentBottom = location[1] + templateContent.getHeight()
+                - templateContent.getPaddingBottom();
+        final Rect sensor = params.getSensorBounds();
+
+        if (mSensorArea == null) {
+            final boolean footerBarAtBottom =
+                    templateContent.getOrientation() == LinearLayout.VERTICAL
+                    && templateContent.indexOfChild(footerBar)
+                            == templateContent.getChildCount() - 1;
+            if (!footerBarAtBottom || footerBar.getVisibility() == View.GONE
+                    || sensor.bottom <= contentBottom - footerBar.getHeight()) {
+                return;
+            }
+            createSensorArea(templateContent);
+        }
+
+        // The ring is drawn at the edge of the enroll view, which extends by the radius of the
+        // progress bar around the sensor: fit it above the navigation bar, but never closer to
+        // the sensor than its width, where it would cover the sensor.
+        final WindowInsets insets = getRootWindowInsets();
+        final int navigationBarHeight = insets != null
+                ? insets.getInsets(WindowInsets.Type.navigationBars()).bottom : 0;
+        final View root = getRootView();
+        root.getLocationOnScreen(location);
+        final int bottom = Math.min(contentBottom,
+                location[1] + root.getHeight() - navigationBarHeight);
+        final int radius = Math.max(mUdfpsEnrollView.getProgressBarStrokeWidth(),
+                bottom - sensor.bottom);
+        mUdfpsEnrollView.setProgressBarRadiusLimit(radius);
+
+        final int margin = getResources().getDimensionPixelSize(
+                R.dimen.udfps_enroll_sensor_area_margin);
+        final int height = Math.max(0, contentBottom - (sensor.top - radius - margin));
+        final ViewGroup.LayoutParams layoutParams = mSensorArea.getLayoutParams();
+        if (layoutParams.height != height) {
+            layoutParams.height = height;
+            mSensorArea.setLayoutParams(layoutParams);
+        }
+        mUdfpsEnrollView.updateSensorPosition();
+    }
+
+    private void createSensorArea(LinearLayout templateContent) {
+        mSensorArea = new FrameLayout(mContext);
+        mSensorArea.setClipChildren(false);
+        if (mOnHoverListener != null) {
+            mSensorArea.setOnHoverListener(mOnHoverListener);
+        }
+        templateContent.addView(mSensorArea,
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
+
+        // The content area ends above the footer bar and would cut the enroll view off. The
+        // paddings of its images compensated for the top padding of its container in there.
+        ((ViewGroup) mUdfpsEnrollView.getParent()).removeView(mUdfpsEnrollView);
+        mSensorArea.addView(mUdfpsEnrollView);
+        mUdfpsEnrollView.findViewById(R.id.udfps_enroll_animation_fp_progress_view)
+                .setPadding(0, 0, 0, 0);
+        mUdfpsEnrollView.findViewById(R.id.udfps_enroll_animation_fp_view)
+                .setPadding(0, 0, 0, 0);
     }
 
     private void swapHeaderAndContent() {

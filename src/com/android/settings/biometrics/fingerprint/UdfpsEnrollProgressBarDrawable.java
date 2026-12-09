@@ -179,6 +179,11 @@ public class UdfpsEnrollProgressBarDrawable extends Drawable {
         };
     }
 
+    /** Width of the ring, in pixels. */
+    float getStrokeWidth() {
+        return mStrokeWidthPx;
+    }
+
     void onEnrollmentProgress(int remaining, int totalSteps) {
         mAfterFirstTouch = true;
         updateState(remaining, totalSteps, false /* showingHelp */);
