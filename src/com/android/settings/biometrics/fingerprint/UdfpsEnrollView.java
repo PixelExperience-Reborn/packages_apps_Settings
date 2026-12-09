@@ -52,6 +52,8 @@ public class UdfpsEnrollView extends FrameLayout implements UdfpsEnrollHelper.Li
     private ImageView mFingerprintProgressView;
 
     private int mProgressBarRadius;
+    // Upper bound of mProgressBarRadius, or -1 when the radius is not limited.
+    private int mProgressBarRadiusLimit = -1;
 
     // sensorRect may be bigger than the sensor. True sensor dimensions are defined in
     // overlayParams.sensorBounds
@@ -116,13 +118,48 @@ public class UdfpsEnrollView extends FrameLayout implements UdfpsEnrollHelper.Li
         mOverlayParams = params;
 
         post(() -> {
-            mProgressBarRadius =
-                    (int) (mOverlayParams.getScaleFactor() * getContext().getResources().getInteger(
-                            R.integer.config_udfpsEnrollProgressBar));
+            mProgressBarRadius = getLimitedProgressBarRadius();
             mSensorRect = new Rect(mOverlayParams.getSensorBounds());
 
             onSensorRectUpdated();
         });
+    }
+
+    /**
+     * Limits the radius of the progress bar, so that the ring fits in the area that is kept clear
+     * for the sensor when the sensor is close to the bottom of the display.
+     */
+    void setProgressBarRadiusLimit(int limit) {
+        if (limit == mProgressBarRadiusLimit) {
+            return;
+        }
+        mProgressBarRadiusLimit = limit;
+        // Before the overlay params are applied, the limit is applied together with them.
+        if (mSensorRect != null) {
+            mProgressBarRadius = getLimitedProgressBarRadius();
+            onSensorRectUpdated();
+        }
+    }
+
+    /** Width of the progress bar ring, in pixels. */
+    int getProgressBarStrokeWidth() {
+        return (int) Math.ceil(mFingerprintProgressDrawable.getStrokeWidth());
+    }
+
+    /**
+     * Positions the view around the sensor again, after its parent moved. Lays the view out again
+     * only when its position changed.
+     */
+    void updateSensorPosition() {
+        if (mSensorRect != null) {
+            updateDimensions();
+        }
+    }
+
+    private int getLimitedProgressBarRadius() {
+        final int radius = (int) (mOverlayParams.getScaleFactor()
+                * getContext().getResources().getInteger(R.integer.config_udfpsEnrollProgressBar));
+        return mProgressBarRadiusLimit < 0 ? radius : Math.min(radius, mProgressBarRadiusLimit);
     }
 
     /**
