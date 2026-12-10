@@ -11,6 +11,11 @@
     <color name="pe_firmware_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
     <color name="pe_firmware_track">@android:color/system_surface_container_highest_dark</color>
     <color name="pe_firmware_outline">@android:color/system_outline_variant_dark</color>
+    <!-- Live background of the PixelExperience card (PeHeroBackground): the card color
+         and the two spots, as drawable-night/pe_firmware_hero_bg. -->
+    <color name="pe_firmware_hero_base">@android:color/system_surface_container_high_dark</color>
+    <color name="pe_firmware_hero_primary">@android:color/system_primary_container_dark</color>
+    <color name="pe_firmware_hero_tertiary">@android:color/system_tertiary_container_dark</color>
     <color name="pe_home_on_primary">@android:color/system_on_primary_dark</color>
     <color name="pe_home_on_tertiary_container">@android:color/system_on_tertiary_container_dark</color>
 </resources>

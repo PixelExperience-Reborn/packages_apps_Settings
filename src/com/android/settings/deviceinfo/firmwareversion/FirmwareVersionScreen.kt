@@ -70,8 +70,10 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
-            // PixelExperience: the PE and device cards, then the Android and the
-            // device rows in two groups (layout/pe_firmware_header).
+            // PixelExperience: the PixelExperience, device and system cards
+            // (layout/pe_firmware_header). The system card shows the Android and the
+            // device rows, which stay in two hidden groups for the search and the
+            // device state.
             +PeFirmwareHeaderPreference()
             +PeFirmwareAndroidCategory() += {
                 +FirmwareVersionDetailPreference()

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
-<!-- PixelExperience and device cards of the Android version screen. -->
+<!-- PixelExperience, device and system cards of the Android version screen. -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_firmware_brand" translatable="false">PixelExperience</string>
     <string name="pe_firmware_reborn" translatable="false">REBORN</string>
-    <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="pe_firmware_build_date">Built on <xliff:g id="date">%1$s</xliff:g></string>
     <string name="pe_firmware_cpu">Processor</string>
     <string name="pe_firmware_ram">Memory</string>
     <string name="pe_firmware_storage">Storage</string>
@@ -14,16 +12,27 @@
     <string name="pe_firmware_battery">Battery</string>
     <string name="pe_firmware_camera">Camera</string>
     <string name="pe_firmware_battery_value"><xliff:g id="capacity">%1$d</xliff:g> mAh</string>
-    <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$d</xliff:g> MP</string>
+    <!-- Megapixels of the rear cameras, as "64 + 8 + 2". -->
+    <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$s</xliff:g> MP</string>
+    <string name="pe_firmware_camera_front">Front <xliff:g id="megapixels">%1$d</xliff:g> MP</string>
+    <string name="pe_firmware_charging">Up to <xliff:g id="watts">%1$d</xliff:g> W charging</string>
+    <!-- Diagonal of the display in inches, as 6.67″. -->
+    <string name="pe_firmware_display_size" translatable="false"><xliff:g id="inches">%1$s</xliff:g>″</string>
     <string name="pe_firmware_display_resolution"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g></string>
     <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Hz</string>
-    <string name="pe_firmware_header_purpose">Shows the PixelExperience version, the maintainer and the device hardware</string>
+    <string name="pe_firmware_usage_used"><xliff:g id="used">%1$s</xliff:g> used</string>
+    <string name="pe_firmware_usage_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_firmware_system">System</string>
+    <string name="pe_firmware_security_patch">Security patch</string>
+    <string name="pe_firmware_google_play" translatable="false">Google Play</string>
+    <string name="pe_firmware_build">Build</string>
+    <string name="pe_firmware_modem">Modem</string>
+    <string name="pe_firmware_kernel">Kernel</string>
+    <string name="pe_firmware_header_purpose">Shows the PixelExperience version and team, the device hardware and the system versions</string>
     <string name="pe_firmware_category_android">Android</string>
     <string name="pe_firmware_category_android_purpose">Android version and its updates</string>
     <string name="pe_firmware_category_device">Device</string>
     <string name="pe_firmware_category_device_purpose">Modem, kernel and build of the device</string>
-    <string name="pe_firmware_usage"><xliff:g id="total">%1$s</xliff:g> · <xliff:g id="used">%2$s</xliff:g> used</string>
-    <string name="pe_firmware_usage_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <!-- Team roles: always in English, as the names. -->
     <string name="pe_team_founder" translatable="false">Founder</string>
     <string name="pe_team_developer" translatable="false">Developer</string>

@@ -21,7 +21,9 @@
     android:title="@string/firmware_version"
     settings:keywords="@string/keywords_android_version">
 
-    <!-- PixelExperience: the PE and device cards (layout/pe_firmware_header). -->
+    <!-- PixelExperience: the PixelExperience, device and system cards
+         (layout/pe_firmware_header). The system card shows the rows below, which stay
+         hidden for the search and their controllers. -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="pe_firmware_header"
         android:layout="@layout/pe_firmware_header"
@@ -31,6 +33,7 @@
 
     <PreferenceCategory
         android:key="pe_firmware_android"
+        settings:isPreferenceVisible="false"
         android:title="@string/pe_firmware_category_android">
 
     <!-- Android version -->
@@ -61,6 +64,7 @@
 
     <PreferenceCategory
         android:key="pe_firmware_device"
+        settings:isPreferenceVisible="false"
         android:title="@string/pe_firmware_category_device">
 
     <!-- Baseband -->

@@ -11,9 +11,10 @@ import com.android.settings.R
 import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.preference.PreferenceBinding
+import com.android.settingslib.preference.PreferenceCategoryBinding
 import com.android.settingslib.widget.LayoutPreference
 
-/** PixelExperience and device cards of the Android version screen (catalyst screen). */
+/** PixelExperience, device and system cards of the Android version screen (catalyst screen). */
 class PeFirmwareHeaderPreference : PreferenceMetadata, PreferenceBinding {
 
     override val key: String
@@ -38,9 +39,25 @@ class PeFirmwareHeaderPreference : PreferenceMetadata, PreferenceBinding {
     }
 }
 
+/**
+ * A group of AOSP rows that the system card of the header shows: it stays for the search
+ * and the device state, hidden on the screen.
+ */
+abstract class PeFirmwareHiddenCategory(key: String, purpose: Int, title: Int) :
+    PreferenceCategory(key, purpose, title), PreferenceCategoryBinding {
+
+    override fun createWidget(context: Context) =
+        super.createWidget(context).apply { isVisible = false }
+
+    override fun bind(preference: Preference, metadata: PreferenceMetadata) {
+        super.bind(preference, metadata)
+        preference.isVisible = false
+    }
+}
+
 /** Android version, its security update and the Google Play system update. */
 class PeFirmwareAndroidCategory :
-    PreferenceCategory(
+    PeFirmwareHiddenCategory(
         key = "pe_firmware_android",
         purpose = R.string.pe_firmware_category_android_purpose,
         title = R.string.pe_firmware_category_android,
@@ -48,7 +65,7 @@ class PeFirmwareAndroidCategory :
 
 /** Baseband, kernel and build number. */
 class PeFirmwareDeviceCategory :
-    PreferenceCategory(
+    PeFirmwareHiddenCategory(
         key = "pe_firmware_device",
         purpose = R.string.pe_firmware_category_device_purpose,
         title = R.string.pe_firmware_category_device,

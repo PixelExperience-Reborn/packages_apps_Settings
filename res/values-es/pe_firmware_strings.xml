@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
-<!-- PixelExperience and device cards of the Android version screen. -->
+<!-- PixelExperience, device and system cards of the Android version screen. -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="pe_firmware_android_chip">Android <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="pe_firmware_build_date">Compilación del <xliff:g id="date">%1$s</xliff:g></string>
     <string name="pe_firmware_cpu">Procesador</string>
     <string name="pe_firmware_ram">Memoria RAM</string>
     <string name="pe_firmware_storage">Almacenamiento</string>
@@ -12,13 +10,20 @@
     <string name="pe_firmware_battery">Batería</string>
     <string name="pe_firmware_camera">Cámara</string>
     <string name="pe_firmware_battery_value"><xliff:g id="capacity">%1$d</xliff:g> mAh</string>
-    <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$d</xliff:g> MP</string>
+    <string name="pe_firmware_camera_value"><xliff:g id="megapixels">%1$s</xliff:g> MP</string>
+    <string name="pe_firmware_camera_front">Frontal de <xliff:g id="megapixels">%1$d</xliff:g> MP</string>
+    <string name="pe_firmware_charging">Carga de hasta <xliff:g id="watts">%1$d</xliff:g> W</string>
     <string name="pe_firmware_display_resolution"><xliff:g id="height">%1$d</xliff:g> × <xliff:g id="width">%2$d</xliff:g></string>
     <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Hz</string>
-    <string name="pe_firmware_header_purpose">Versión de PixelExperience, responsable y hardware del dispositivo</string>
+    <string name="pe_firmware_usage_used"><xliff:g id="used">%1$s</xliff:g> en uso</string>
+    <string name="pe_firmware_system">Sistema</string>
+    <string name="pe_firmware_security_patch">Parche de seguridad</string>
+    <string name="pe_firmware_build">Compilación</string>
+    <string name="pe_firmware_modem">Módem</string>
+    <string name="pe_firmware_kernel">Kernel</string>
+    <string name="pe_firmware_header_purpose">Versión y equipo de PixelExperience, hardware del dispositivo y versiones del sistema</string>
     <string name="pe_firmware_category_android">Android</string>
     <string name="pe_firmware_category_android_purpose">Versión de Android y sus actualizaciones</string>
     <string name="pe_firmware_category_device">Dispositivo</string>
     <string name="pe_firmware_category_device_purpose">Módem, kernel y compilación del dispositivo</string>
-    <string name="pe_firmware_usage"><xliff:g id="total">%1$s</xliff:g> · <xliff:g id="used">%2$s</xliff:g> en uso</string>
 </resources>

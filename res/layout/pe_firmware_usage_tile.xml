@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Memory or storage in use on the device card (layout/pe_firmware_header): icon and
+     share in use, then the size, the bar and what is in use. PeFirmwareHeader fills it in. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/pe_firmware_tile_bg"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/pe_tile_icon"
+            style="@style/PeFirmwareTileIcon" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/pe_tile_percent"
+            style="@style/PeFirmwareUsagePercent" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/pe_tile_label"
+        style="@style/PeFirmwareLabel"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/pe_tile_value"
+        style="@style/PeFirmwareUsageValue" />
+
+    <ProgressBar
+        android:id="@+id/pe_tile_bar"
+        style="@style/PeFirmwareUsageBar" />
+
+    <TextView
+        android:id="@+id/pe_tile_detail"
+        style="@style/PeFirmwareDetail"
+        android:layout_marginTop="7dp" />
+</LinearLayout>
