@@ -17,6 +17,7 @@
     <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Hz</string>
     <string name="pe_firmware_usage_used"><xliff:g id="used">%1$s</xliff:g> en uso</string>
     <string name="pe_firmware_system">Sistema</string>
+    <string name="pe_firmware_android_version">Versión de Android</string>
     <string name="pe_firmware_security_patch">Parche de seguridad</string>
     <string name="pe_firmware_build">Compilación</string>
     <string name="pe_firmware_modem">Módem</string>

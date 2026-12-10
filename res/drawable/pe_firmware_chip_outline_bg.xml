@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Release chip of the PE card: outlined as the team cards, over the live background. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/pe_firmware_team_fill" />
+    <stroke android:width="1.5dp" android:color="@color/pe_firmware_outline" />
+    <corners android:radius="999dp" />
+</shape>

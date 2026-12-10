@@ -50,6 +50,7 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.DeviceInfoUtils;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -64,7 +65,7 @@ import java.util.regex.Pattern;
  * Fills the Android version screen (layout/pe_firmware_header) with the values of the
  * running system: the PixelExperience card over its live background, the device card and
  * the system card. The rows of the system card show what the AOSP rows of the screen show
- * (those stay, hidden, for the search and the device state) and open the same pages.
+ * (those stay, hidden, for the search and the device state) and do what they do.
  */
 public final class PeFirmwareHeader {
     private static final String TAG = "PeFirmwareHeader";
@@ -72,6 +73,8 @@ public final class PeFirmwareHeader {
     // Set by vendor/aosp/config/branding.mk.
     private static final String PROP_VERSION = "org.pixelexperience.version.display";
     private static final String PROP_BUILD_TYPE = "org.pixelexperience.build_type";
+    // Release of PixelExperience Reborn, as 1.0: the version input of the build.
+    private static final String PROP_RELEASE = "org.pixelexperience.version.release";
     private static final String PROP_MAINTAINER = "org.pixelexperience.maintainer";
     // The team, org.pixelexperience.team.<n> = name|role|https link (vendor/aosp).
     private static final String PROP_TEAM = "org.pixelexperience.team.";
@@ -127,6 +130,11 @@ public final class PeFirmwareHeader {
         if (root == null) {
             return;
         }
+        // With the expressive theme the settings list insets its items by itself
+        // (SettingsPreferenceGroupAdapter): the cards keep only that inset then.
+        if (SettingsThemeHelper.isExpressiveTheme(root.getContext())) {
+            root.setPaddingRelative(0, root.getPaddingTop(), 0, root.getPaddingBottom());
+        }
         bindPixelExperience(context, root);
         bindDevice(context, root);
         bindSystem(context, root);
@@ -139,19 +147,21 @@ public final class PeFirmwareHeader {
         }
 
         String version = platformVersion(SystemProperties.get(PROP_VERSION, ""));
-        TextView versionChip = root.findViewById(R.id.pe_chip_version);
-        setTextOrHide(versionChip, version.isEmpty()
+        setTextOrHide(root.findViewById(R.id.pe_chip_version), version.isEmpty()
                 ? Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY : version);
-        versionChip.setOnClickListener(new EasterEgg());
         setTextOrHide(root.findViewById(R.id.pe_chip_type),
                 SystemProperties.get(PROP_BUILD_TYPE, ""));
+        String release = SystemProperties.get(PROP_RELEASE, "");
+        setTextOrHide(root.findViewById(R.id.pe_chip_release), release.isEmpty()
+                ? "" : context.getString(R.string.pe_firmware_release_chip, release));
 
         bindTeam(context, root);
     }
 
     /**
-     * Three quick taps on the version open the Android easter egg, as on the Android version
-     * row of AOSP (FirmwareVersionDetailPreferenceController), unless fun is disallowed.
+     * Three quick taps on the Android version open the Android easter egg, as on the Android
+     * version row of AOSP (FirmwareVersionDetailPreferenceController), unless fun is
+     * disallowed.
      */
     private static final class EasterEgg implements View.OnClickListener {
         private static final int TAPS = 3;
@@ -514,6 +524,10 @@ public final class PeFirmwareHeader {
     private static void bindSystem(Context context, View root) {
         PackageManager pm = context.getPackageManager();
 
+        // The Android version; three quick taps open the Android easter egg.
+        setRow(root, R.id.pe_sys_android_version, R.string.pe_firmware_android_version,
+                Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY, null, new EasterEgg(), false);
+
         // The date of the security patch; opens the Android security bulletins.
         Intent bulletins = new Intent(Intent.ACTION_VIEW, SECURITY_BULLETINS);
         setRow(root, R.id.pe_sys_security_patch, R.string.pe_firmware_security_patch,
@@ -573,6 +587,14 @@ public final class PeFirmwareHeader {
      */
     private static void setRow(View root, int rowId, int labelRes, @Nullable CharSequence value,
             @Nullable CharSequence full, @Nullable Intent intent) {
+        setRow(root, rowId, labelRes, value, full,
+                intent != null ? v -> startActivity(v.getContext(), intent) : null,
+                intent != null);
+    }
+
+    /** As above, with a tap handled by {@code click} and a chevron when it opens a page. */
+    private static void setRow(View root, int rowId, int labelRes, @Nullable CharSequence value,
+            @Nullable CharSequence full, @Nullable View.OnClickListener click, boolean opens) {
         View row = root.findViewById(rowId);
         if (TextUtils.isEmpty(value)) {
             row.setVisibility(View.GONE);
@@ -582,18 +604,17 @@ public final class PeFirmwareHeader {
         CharSequence label = row.getContext().getText(labelRes);
         ((TextView) row.findViewById(R.id.pe_row_label)).setText(label);
         ((TextView) row.findViewById(R.id.pe_row_value)).setText(value);
-        row.findViewById(R.id.pe_row_chevron).setVisibility(
-                intent != null ? View.VISIBLE : View.GONE);
+        row.findViewById(R.id.pe_row_chevron).setVisibility(opens ? View.VISIBLE : View.GONE);
 
         TextView fullView = row.findViewById(R.id.pe_row_full);
-        boolean expandable = intent == null && !TextUtils.isEmpty(full)
+        boolean expandable = click == null && !TextUtils.isEmpty(full)
                 && !TextUtils.equals(full, value);
         fullView.setText(full);
         if (!expandable) {
             fullView.setVisibility(View.GONE);
         }
-        if (intent != null) {
-            row.setOnClickListener(v -> startActivity(v.getContext(), intent));
+        if (click != null) {
+            row.setOnClickListener(click);
         } else if (expandable) {
             row.setOnClickListener(v -> fullView.setVisibility(
                     fullView.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));

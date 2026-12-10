@@ -17,6 +17,7 @@
     <string name="pe_firmware_display_refresh_rate"><xliff:g id="refresh_rate">%1$d</xliff:g> Гц</string>
     <string name="pe_firmware_usage_used">занято <xliff:g id="used">%1$s</xliff:g></string>
     <string name="pe_firmware_system">Система</string>
+    <string name="pe_firmware_android_version">Версия Android</string>
     <string name="pe_firmware_security_patch">Патч безопасности</string>
     <string name="pe_firmware_build">Сборка</string>
     <string name="pe_firmware_modem">Модуль связи</string>
