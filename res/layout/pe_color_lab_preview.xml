@@ -3,11 +3,15 @@
      SPDX-License-Identifier: Apache-2.0
 
      The reference images of the color screen: two scenes drawn in code and the wallpaper.
-     The one touched last is shown larger, with a ring. -->
+     The one touched last is shown larger, with a ring.
+
+     LayoutPreference inflates this layout without a parent, which drops the size given to the
+     root: the images take their height from PeColorLab.Preview. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/pe_color_lab_previews"
     android:layout_width="match_parent"
-    android:layout_height="108dp"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
     android:orientation="horizontal"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"

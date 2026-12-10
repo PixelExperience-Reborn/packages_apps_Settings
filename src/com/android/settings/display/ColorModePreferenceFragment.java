@@ -56,6 +56,7 @@ import com.android.settings.display.colorlab.GamutDiagramView;
 import com.android.settings.display.colorlab.LabRangeView;
 import com.android.settings.display.colorlab.LabSliderView;
 import com.android.settings.display.colorlab.PreviewSceneView;
+import com.android.settings.display.colorlab.SharedTextSize;
 import com.android.settings.display.colorlab.WhitePointPadView;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
@@ -405,6 +406,7 @@ public class ColorModePreferenceFragment extends SettingsPreferenceFragment impl
             mModeContainer.addView(button, lp);
             mModeButtons.put(mode, button);
         }
+        SharedTextSize.apply(mModeContainer);
     }
 
     private String getModeButtonLabel(int mode, String name) {
@@ -535,6 +537,7 @@ public class ColorModePreferenceFragment extends SettingsPreferenceFragment impl
         }
         mCustomChip = preference.findViewById(R.id.pe_color_lab_preset_custom);
         mCustomChip.setAccessibilityDelegate(new SelectableDelegate(RadioButton.class));
+        SharedTextSize.apply(preference.findViewById(R.id.pe_color_lab_presets));
         mCustomChip.setOnClickListener(v -> {
             if (findPreset(mCct, mTint) >= 0 && hasCustomPoint()) {
                 setWhitePoint(mPrefs.getInt(PREF_CUSTOM_CCT, DisplayCalibration.CCT_DEFAULT),

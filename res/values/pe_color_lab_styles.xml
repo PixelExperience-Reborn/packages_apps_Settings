@@ -67,36 +67,34 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    <!-- A color mode button; added in code. -->
+    <!-- A color mode button; added in code. The buttons of a row share one text size, which
+         the screen makes smaller where a name does not fit. -->
     <style name="PeColorLab.Segment">
         <item name="android:background">@drawable/pe_color_lab_segment_bg</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">8dp</item>
         <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:fontFamily">google-sans-text-medium</item>
         <item name="android:textColor">@color/pe_lab_segment_text</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:autoSizeTextType">uniform</item>
-        <item name="android:autoSizeMinTextSize">10sp</item>
-        <item name="android:autoSizeMaxTextSize">14sp</item>
     </style>
 
+    <!-- A white balance preset. The presets share one text size, as the color modes do. -->
     <style name="PeColorLab.Chip">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">40dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:background">@drawable/pe_color_lab_chip_bg</item>
         <item name="android:gravity">center</item>
-        <item name="android:paddingStart">6dp</item>
-        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
         <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:fontFamily">google-sans-text-medium</item>
         <item name="android:textColor">@color/pe_lab_chip_text</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:autoSizeTextType">uniform</item>
-        <item name="android:autoSizeMinTextSize">10sp</item>
-        <item name="android:autoSizeMaxTextSize">14sp</item>
     </style>
 
     <style name="PeColorLab.PreviewLabel">
@@ -116,9 +114,11 @@
         <item name="android:textSize">12sp</item>
     </style>
 
+    <!-- A reference image. Its height is its own: the root of the row loses the one it is
+         given when LayoutPreference inflates it. -->
     <style name="PeColorLab.Preview">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_height">@dimen/pe_color_lab_preview_height</item>
         <item name="android:layout_weight">1</item>
         <item name="android:foreground">@drawable/pe_color_lab_preview_ring</item>
         <item name="android:clickable">true</item>

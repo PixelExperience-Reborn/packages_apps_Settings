@@ -14,6 +14,7 @@ import android.graphics.DashPathEffect;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -52,6 +53,9 @@ public class GamutDiagramView extends View {
     private static final float ASPECT = 0.82f;
     private static final long MORPH_DURATION_MS = 250;
     private static final long ACCESSIBILITY_COMPARE_MS = 3000;
+    /** Space around a gamut name in its background, in dp. */
+    private static final float LABEL_PADDING_X = 6f;
+    private static final float LABEL_PADDING_Y = 2f;
 
     private final float mDensity;
     private final int mTouchSlop;
@@ -64,7 +68,9 @@ public class GamutDiagramView extends View {
     private final Paint mHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mDashedHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mLabel = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint mLabelHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mLabelBackground = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF mActiveLabelBounds = new RectF();
+    private final RectF mOtherLabelBounds = new RectF();
     private final Paint mWhiteFill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mWhiteRing = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mWhiteHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -139,11 +145,8 @@ public class GamutDiagramView extends View {
                 getResources().getDisplayMetrics()));
         mLabel.setTypeface(Typeface.create("google-sans-text-medium", Typeface.NORMAL));
         mLabel.setColor(line);
-        mLabelHalo.set(mLabel);
-        mLabelHalo.setStyle(Paint.Style.STROKE);
-        mLabelHalo.setStrokeWidth(3f * mDensity);
-        mLabelHalo.setStrokeJoin(Paint.Join.ROUND);
-        mLabelHalo.setColor(halo);
+        // Under a name, so that no line runs through it.
+        mLabelBackground.setColor((halo & 0x00ffffff) | 0xe6000000);
 
         mWhiteHalo.setColor(halo);
         mWhiteRing.setStyle(Paint.Style.STROKE);
@@ -304,11 +307,20 @@ public class GamutDiagramView extends View {
             canvas.drawPath(mTriangle, mHalo);
             canvas.drawPath(mTriangle, mLine);
         }
+        if (mHasGamut) {
+            placeLabel(mActiveLabel, mActive, mActiveLabelBounds);
+        }
         if (mOther != null && mOtherLabel != null) {
-            drawVertexLabel(canvas, mOtherLabel, mOther);
+            placeLabel(mOtherLabel, mOther, mOtherLabelBounds);
+            if (mHasGamut && RectF.intersects(mActiveLabelBounds, mOtherLabelBounds)) {
+                // Green primaries close together: the other name goes above.
+                mOtherLabelBounds.offset(0f, mActiveLabelBounds.top - 2f * mDensity
+                        - mOtherLabelBounds.bottom);
+            }
+            drawLabel(canvas, mOtherLabel, mOtherLabelBounds);
         }
         if (mHasGamut) {
-            drawVertexLabel(canvas, mActiveLabel, mActive);
+            drawLabel(canvas, mActiveLabel, mActiveLabelBounds);
         }
 
         final float wx = toX(mWhiteX);
@@ -326,13 +338,27 @@ public class GamutDiagramView extends View {
         mTriangle.close();
     }
 
-    /** Names a gamut next to its green primary, where the gamuts are furthest apart. */
-    private void drawVertexLabel(Canvas canvas, CharSequence label, float[] primaries) {
-        final float x = toX(primaries[2]) + 6f * mDensity;
+    /**
+     * Places the name of a gamut over its green primary, where the gamuts are furthest apart:
+     * that primary is the top of the triangle, so the name covers none of its lines.
+     */
+    private void placeLabel(CharSequence label, float[] primaries, RectF bounds) {
         final Paint.FontMetrics metrics = mLabel.getFontMetrics();
-        final float y = toY(primaries[3]) - (metrics.ascent + metrics.descent) / 2f;
-        canvas.drawText(label, 0, label.length(), x, y, mLabelHalo);
-        canvas.drawText(label, 0, label.length(), x, y, mLabel);
+        final float width = mLabel.measureText(label, 0, label.length())
+                + 2f * LABEL_PADDING_X * mDensity;
+        final float height = metrics.descent - metrics.ascent + 2f * LABEL_PADDING_Y * mDensity;
+        final float left = Math.min(toX(primaries[2]) + 2f * mDensity,
+                getWidth() - getPaddingRight() - width);
+        final float top = Math.max(0f, toY(primaries[3]) - 4f * mDensity - height);
+        bounds.set(left, top, left + width, top + height);
+    }
+
+    private void drawLabel(Canvas canvas, CharSequence label, RectF bounds) {
+        final float radius = bounds.height() / 2f;
+        canvas.drawRoundRect(bounds, radius, radius, mLabelBackground);
+        final Paint.FontMetrics metrics = mLabel.getFontMetrics();
+        canvas.drawText(label, 0, label.length(), bounds.left + LABEL_PADDING_X * mDensity,
+                bounds.centerY() - (metrics.ascent + metrics.descent) / 2f, mLabel);
     }
 
     @Override
