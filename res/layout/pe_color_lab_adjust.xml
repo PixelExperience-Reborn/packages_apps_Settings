@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     The adjustments card of the color screen, applied on top of the color mode while the
+     switch is on: the gain of each channel, the hue and the saturation. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_color_lab_adjust_frame"
+    style="@style/PeColorLab.Frame">
+
+    <LinearLayout style="@style/PeColorLab.Card">
+
+        <LinearLayout
+            android:id="@+id/pe_color_lab_adjust_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PeColorLab.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pe_color_lab_adjust_title" />
+
+                <TextView
+                    style="@style/PeColorLab.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/pe_color_lab_adjust_summary" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/pe_color_lab_adjust_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:background="@null"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:saveEnabled="false"
+                android:theme="@style/Theme.Material3.DynamicColors.DayNight" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <com.android.settings.display.colorlab.ChannelGainView
+                android:id="@+id/pe_color_lab_red"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <com.android.settings.display.colorlab.ChannelGainView
+                android:id="@+id/pe_color_lab_green"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1" />
+
+            <com.android.settings.display.colorlab.ChannelGainView
+                android:id="@+id/pe_color_lab_blue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pe_color_lab_hue_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/PeColorLab.SliderLabel"
+                android:text="@string/pe_color_lab_hue" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_hue_value"
+                style="@style/PeColorLab.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <com.android.settings.display.colorlab.LabSliderView
+            android:id="@+id/pe_color_lab_hue"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="2dp" />
+
+        <LinearLayout
+            android:id="@+id/pe_color_lab_saturation_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/PeColorLab.SliderLabel"
+                android:text="@string/pe_color_lab_saturation" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_saturation_value"
+                style="@style/PeColorLab.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <com.android.settings.display.colorlab.LabSliderView
+            android:id="@+id/pe_color_lab_saturation"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/pe_color_lab_adjust_reset"
+            style="@style/PeColorLab.TextButton"
+            android:layout_gravity="end"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="-12dp"
+            android:text="@string/pe_color_lab_reset_adjustments" />
+    </LinearLayout>
+</LinearLayout>

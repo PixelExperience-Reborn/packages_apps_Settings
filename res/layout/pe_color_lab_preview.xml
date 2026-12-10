@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     The reference images of the color screen: two scenes drawn in code and the wallpaper.
+     The one touched last is shown larger, with a ring. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_color_lab_previews"
+    android:layout_width="match_parent"
+    android:layout_height="108dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:id="@+id/pe_color_lab_preview_citrus"
+        style="@style/PeColorLab.Preview">
+
+        <com.android.settings.display.colorlab.PreviewSceneView
+            android:id="@+id/pe_color_lab_scene_citrus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/PeColorLab.PreviewLabel"
+            android:importantForAccessibility="no"
+            android:text="@string/pe_color_lab_preview_citrus" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/pe_color_lab_preview_dusk"
+        style="@style/PeColorLab.Preview"
+        android:layout_marginStart="8dp">
+
+        <com.android.settings.display.colorlab.PreviewSceneView
+            android:id="@+id/pe_color_lab_scene_dusk"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/PeColorLab.PreviewLabel"
+            android:importantForAccessibility="no"
+            android:text="@string/pe_color_lab_preview_dusk" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/pe_color_lab_preview_wallpaper"
+        style="@style/PeColorLab.Preview"
+        android:layout_marginStart="8dp">
+
+        <com.android.settings.display.colorlab.PreviewSceneView
+            android:id="@+id/pe_color_lab_scene_wallpaper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/PeColorLab.PreviewLabel"
+            android:importantForAccessibility="no"
+            android:text="@string/pe_color_lab_preview_wallpaper" />
+    </FrameLayout>
+</LinearLayout>

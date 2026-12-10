@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Monet colors of the color screen (Display > Colors). -->
+<resources>
+    <color name="pe_lab_card">@android:color/system_surface_container_high_dark</color>
+    <color name="pe_lab_tile">@android:color/system_surface_container_highest_dark</color>
+    <color name="pe_lab_track">@android:color/system_surface_container_highest_dark</color>
+    <color name="pe_lab_title">@android:color/system_primary_dark</color>
+    <color name="pe_lab_accent">@android:color/system_primary_dark</color>
+    <color name="pe_lab_on_surface">@android:color/system_on_surface_dark</color>
+    <color name="pe_lab_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
+    <color name="pe_lab_outline">@android:color/system_outline_variant_dark</color>
+    <color name="pe_lab_selected">@android:color/system_primary_container_dark</color>
+    <color name="pe_lab_on_selected">@android:color/system_on_primary_container_dark</color>
+    <color name="pe_lab_chip_selected">@android:color/system_secondary_container_dark</color>
+    <color name="pe_lab_on_chip_selected">@android:color/system_on_secondary_container_dark</color>
+    <color name="pe_lab_diagram_line">#ffffffff</color>
+    <color name="pe_lab_diagram_halo">#b3101114</color>
+    <color name="pe_lab_diagram_veil">#38000000</color>
+    <color name="pe_lab_red">#ffff8a80</color>
+    <color name="pe_lab_green">#ff8bd99f</color>
+    <color name="pe_lab_blue">#ff9db8ff</color>
+</resources>

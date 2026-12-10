@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Accessibility actions of the white balance pad on the color screen. -->
+<resources>
+    <item type="id" name="pe_color_lab_action_warmer" />
+    <item type="id" name="pe_color_lab_action_cooler" />
+    <item type="id" name="pe_color_lab_action_magenta" />
+    <item type="id" name="pe_color_lab_action_green" />
+</resources>

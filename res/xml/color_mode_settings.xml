@@ -15,7 +15,42 @@
   limitations under the License.
   -->
 
+<!-- PixelExperience: the color screen is a set of cards that ColorModePreferenceFragment
+     binds: reference images, the gamut diagram with the color modes, the white balance and
+     the adjustments. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="api_color_mode_settings"
-    android:title="@string/color_mode_title" />
+    android:title="@string/color_mode_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_color_lab_preview"
+        android:layout="@layout/pe_color_lab_preview"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_color_lab_gamut"
+        android:layout="@layout/pe_color_lab_gamut"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_color_lab_white"
+        android:layout="@layout/pe_color_lab_white"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_color_lab_adjust"
+        android:layout="@layout/pe_color_lab_adjust"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_color_lab_footer"
+        android:selectable="false"
+        android:title="@string/pe_color_lab_footer"
+        settings:searchable="false" />
+</PreferenceScreen>

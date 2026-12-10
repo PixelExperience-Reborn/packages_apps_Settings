@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     The white balance card of the color screen: the temperature and tint pad, the value with
+     a reset, the presets and, where the device has a color sensor, adapting to the ambient
+     light. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_color_lab_white_frame"
+    style="@style/PeColorLab.Frame">
+
+    <LinearLayout style="@style/PeColorLab.Card">
+
+        <TextView
+            style="@style/PeColorLab.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/pe_color_lab_white_title" />
+
+        <com.android.settings.display.colorlab.WhitePointPadView
+            android:id="@+id/pe_color_lab_pad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:baselineAligned="true"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/pe_color_lab_kelvin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="google-sans-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:textColor="@color/pe_lab_on_surface"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/pe_color_lab_tint"
+                    style="@style/PeColorLab.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pe_color_lab_white_reset"
+                style="@style/PeColorLab.TextButton"
+                android:layout_marginEnd="-12dp"
+                android:text="@string/pe_color_lab_reset" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/pe_color_lab_preset_warm"
+                style="@style/PeColorLab.Chip"
+                android:text="@string/pe_color_lab_preset_warm" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_preset_standard"
+                style="@style/PeColorLab.Chip"
+                android:layout_marginStart="8dp"
+                android:text="@string/pe_color_lab_preset_standard" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_preset_cool"
+                style="@style/PeColorLab.Chip"
+                android:layout_marginStart="8dp"
+                android:text="@string/pe_color_lab_preset_cool" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_preset_custom"
+                style="@style/PeColorLab.Chip"
+                android:layout_marginStart="8dp"
+                android:text="@string/pe_color_lab_preset_custom" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pe_color_lab_adaptive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:background="@color/pe_lab_outline" />
+
+            <LinearLayout
+                android:id="@+id/pe_color_lab_adaptive_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="72dp"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PeColorLab.RowTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pe_color_lab_adaptive_title" />
+
+                    <TextView
+                        style="@style/PeColorLab.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/pe_color_lab_adaptive_summary" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/pe_color_lab_adaptive_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:background="@null"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no"
+                    android:saveEnabled="false"
+                    android:theme="@style/Theme.Material3.DynamicColors.DayNight" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

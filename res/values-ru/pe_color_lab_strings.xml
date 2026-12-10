@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_color_lab_preview_citrus">Цитрусы</string>
+    <string name="pe_color_lab_preview_dusk">Сумерки</string>
+    <string name="pe_color_lab_preview_wallpaper">Обои</string>
+    <string name="pe_color_lab_gamut_title">Охват и белая точка</string>
+    <string name="pe_color_lab_gamut_panel">Панель</string>
+    <string name="pe_color_lab_white_point">белая точка <xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <string name="pe_color_lab_comparing">без баланса белого и поправок</string>
+    <string name="pe_color_lab_legend_active">включён</string>
+    <string name="pe_color_lab_legend_other">другой охват</string>
+    <string name="pe_color_lab_legend_white">белая точка</string>
+    <string name="pe_color_lab_mode_natural">Естественные</string>
+    <string name="pe_color_lab_mode_boosted">Яркие</string>
+    <string name="pe_color_lab_mode_automatic">Адаптивные</string>
+    <string name="pe_color_lab_mode_natural_summary">Точные цвета: обычный контент в sRGB, фото и видео с широким охватом — в DCI-P3</string>
+    <string name="pe_color_lab_mode_boosted_summary">Те же точные оттенки, насыщенность выше на 10%</string>
+    <string name="pe_color_lab_mode_native_summary">Весь охват панели без пересчёта цветов — самые сочные цвета</string>
+    <string name="pe_color_lab_mode_automatic_summary">Цвета подстраиваются под содержимое экрана</string>
+    <string name="pe_color_lab_diagram_description">Диаграмма охвата. Нажмите и удерживайте, чтобы увидеть экран без баланса белого и поправок</string>
+    <string name="pe_color_lab_compare_action">Сравнить на несколько секунд</string>
+    <string name="pe_color_lab_white_title">Баланс белого</string>
+    <string name="pe_color_lab_warmer">Теплее</string>
+    <string name="pe_color_lab_cooler">Холоднее</string>
+    <string name="pe_color_lab_magenta">Пурпурнее</string>
+    <string name="pe_color_lab_green_tint">Зеленее</string>
+    <string name="pe_color_lab_kelvin"><xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <string name="pe_color_lab_tint">· оттенок <xliff:g id="tint">%1$s</xliff:g></string>
+    <string name="pe_color_lab_pad_description">Белая точка <xliff:g id="kelvin">%1$d</xliff:g> K, оттенок <xliff:g id="tint">%2$s</xliff:g></string>
+    <string name="pe_color_lab_reset">Сбросить</string>
+    <string name="pe_color_lab_preset_warm">Тёплый</string>
+    <string name="pe_color_lab_preset_standard">Стандарт</string>
+    <string name="pe_color_lab_preset_cool">Холодный</string>
+    <string name="pe_color_lab_preset_custom">Свой</string>
+    <string name="pe_color_lab_adaptive_title">Под освещение</string>
+    <string name="pe_color_lab_adaptive_summary">Подстраивать по датчику цвета окружающего света</string>
+    <string name="pe_color_lab_adjust_title">Поправки</string>
+    <string name="pe_color_lab_adjust_summary">Поверх выбранного режима</string>
+    <string name="pe_color_lab_red">красный</string>
+    <string name="pe_color_lab_green">зелёный</string>
+    <string name="pe_color_lab_blue">синий</string>
+    <string name="pe_color_lab_hue">Тон</string>
+    <string name="pe_color_lab_saturation">Насыщенность</string>
+    <string name="pe_color_lab_degrees"><xliff:g id="degrees">%1$s</xliff:g>°</string>
+    <string name="pe_color_lab_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_color_lab_reset_adjustments">Сбросить поправки</string>
+    <string name="pe_color_lab_footer">Всё применяется ко всему экрану сразу. Нажмите и удерживайте диаграмму, чтобы увидеть экран без баланса белого и поправок.</string>
+</resources>

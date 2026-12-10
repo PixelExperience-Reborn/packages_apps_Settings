@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Monet colors of the color screen (Display > Colors). -->
+<resources>
+    <color name="pe_lab_card">@android:color/system_surface_bright_light</color>
+    <color name="pe_lab_tile">@android:color/system_surface_container_light</color>
+    <color name="pe_lab_track">@android:color/system_surface_container_highest_light</color>
+    <color name="pe_lab_title">@android:color/system_primary_light</color>
+    <color name="pe_lab_accent">@android:color/system_primary_light</color>
+    <color name="pe_lab_on_surface">@android:color/system_on_surface_light</color>
+    <color name="pe_lab_on_surface_variant">@android:color/system_on_surface_variant_light</color>
+    <color name="pe_lab_outline">@android:color/system_outline_variant_light</color>
+    <color name="pe_lab_selected">@android:color/system_primary_container_light</color>
+    <color name="pe_lab_on_selected">@android:color/system_on_primary_container_light</color>
+    <color name="pe_lab_chip_selected">@android:color/system_secondary_container_light</color>
+    <color name="pe_lab_on_chip_selected">@android:color/system_on_secondary_container_light</color>
+    <!-- Lines of the gamut diagram and their halo, over the colored locus. -->
+    <color name="pe_lab_diagram_line">#ff1b1b1f</color>
+    <color name="pe_lab_diagram_halo">#b3ffffff</color>
+    <!-- Veil over the locus colors; none in the light theme. -->
+    <color name="pe_lab_diagram_veil">#00000000</color>
+    <!-- Channel colors of the red, green and blue gains. -->
+    <color name="pe_lab_red">#ffc8403a</color>
+    <color name="pe_lab_green">#ff2e8b4e</color>
+    <color name="pe_lab_blue">#ff3b6fd6</color>
+</resources>

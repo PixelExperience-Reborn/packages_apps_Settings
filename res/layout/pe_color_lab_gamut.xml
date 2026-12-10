@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     The gamut card of the color screen: the chromaticity diagram with the gamut of the
+     selected mode and the white point, its legend, the color mode buttons (added in code)
+     and what the selected mode shows. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pe_color_lab_gamut_frame"
+    style="@style/PeColorLab.Frame">
+
+    <LinearLayout style="@style/PeColorLab.Card">
+
+        <TextView
+            style="@style/PeColorLab.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/pe_color_lab_gamut_title" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.android.settings.display.colorlab.GamutDiagramView
+                android:id="@+id/pe_color_lab_diagram"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/pe_color_lab_diagram_description" />
+
+            <!-- Right, not end: the diagram is not mirrored, its free corner is on the right. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|right"
+                android:gravity="right"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/pe_color_lab_gamut_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="google-sans-medium"
+                    android:maxLines="1"
+                    android:textColor="@color/pe_lab_on_surface"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/pe_color_lab_gamut_white"
+                    style="@style/PeColorLab.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="right"
+                    android:maxWidth="180dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/PeColorLab.Legend"
+                android:drawableStart="@drawable/pe_color_lab_legend_solid"
+                android:text="@string/pe_color_lab_legend_active" />
+
+            <TextView
+                android:id="@+id/pe_color_lab_legend_other"
+                style="@style/PeColorLab.Legend"
+                android:layout_marginStart="8dp"
+                android:drawableStart="@drawable/pe_color_lab_legend_dashed"
+                android:text="@string/pe_color_lab_legend_other" />
+
+            <TextView
+                style="@style/PeColorLab.Legend"
+                android:layout_marginStart="8dp"
+                android:drawableStart="@drawable/pe_color_lab_legend_white"
+                android:text="@string/pe_color_lab_legend_white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pe_color_lab_modes"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/pe_color_lab_mode_summary"
+            style="@style/PeColorLab.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_horizontal"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

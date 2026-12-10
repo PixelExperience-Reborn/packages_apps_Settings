@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Strings of the color screen (Display > Colors). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Reference images at the top of the screen. -->
+    <string name="pe_color_lab_preview_citrus">Citrus</string>
+    <string name="pe_color_lab_preview_dusk">Dusk</string>
+    <string name="pe_color_lab_preview_wallpaper">Wallpaper</string>
+
+    <string name="pe_color_lab_gamut_title">Gamut and white point</string>
+    <!-- Names of the gamuts on the diagram. -->
+    <string name="pe_color_lab_gamut_srgb" translatable="false">sRGB</string>
+    <string name="pe_color_lab_gamut_p3" translatable="false">DCI-P3</string>
+    <string name="pe_color_lab_gamut_panel">Panel</string>
+    <!-- Under the gamut name: the white point the display uses. -->
+    <string name="pe_color_lab_white_point">white point <xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <!-- Under the gamut name while the diagram is held. -->
+    <string name="pe_color_lab_comparing">without your white balance and adjustments</string>
+    <string name="pe_color_lab_legend_active">in use</string>
+    <string name="pe_color_lab_legend_other">other gamut</string>
+    <string name="pe_color_lab_legend_white">white point</string>
+    <!-- Short names of the color modes on the buttons. -->
+    <string name="pe_color_lab_mode_natural">Natural</string>
+    <string name="pe_color_lab_mode_boosted">Boosted</string>
+    <string name="pe_color_lab_mode_automatic">Adaptive</string>
+    <!-- What each color mode shows. -->
+    <string name="pe_color_lab_mode_natural_summary">Accurate colors: sRGB for everyday content, DCI-P3 for wide-gamut photos and videos</string>
+    <string name="pe_color_lab_mode_boosted_summary">The same accurate hues, 10% more saturated</string>
+    <string name="pe_color_lab_mode_native_summary">The full gamut of the panel, without color mapping: the most vivid colors</string>
+    <string name="pe_color_lab_mode_automatic_summary">Colors adapt to what is on the screen</string>
+    <string name="pe_color_lab_diagram_description">Gamut diagram. Touch and hold to see the screen without your white balance and adjustments</string>
+    <string name="pe_color_lab_compare_action">Compare for a few seconds</string>
+
+    <string name="pe_color_lab_white_title">White balance</string>
+    <string name="pe_color_lab_warmer">Warmer</string>
+    <string name="pe_color_lab_cooler">Cooler</string>
+    <string name="pe_color_lab_magenta">Magenta</string>
+    <string name="pe_color_lab_green_tint">Green</string>
+    <string name="pe_color_lab_kelvin"><xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <string name="pe_color_lab_tint">· tint <xliff:g id="tint">%1$s</xliff:g></string>
+    <string name="pe_color_lab_pad_description">White point <xliff:g id="kelvin">%1$d</xliff:g> K, tint <xliff:g id="tint">%2$s</xliff:g></string>
+    <string name="pe_color_lab_reset">Reset</string>
+    <string name="pe_color_lab_preset_warm">Warm</string>
+    <string name="pe_color_lab_preset_standard">Standard</string>
+    <string name="pe_color_lab_preset_cool">Cool</string>
+    <string name="pe_color_lab_preset_custom">Custom</string>
+    <string name="pe_color_lab_adaptive_title">Adapt to lighting</string>
+    <string name="pe_color_lab_adaptive_summary">Adjust to the color of the ambient light</string>
+
+    <string name="pe_color_lab_adjust_title">Adjustments</string>
+    <string name="pe_color_lab_adjust_summary">On top of the selected mode</string>
+    <string name="pe_color_lab_red">red</string>
+    <string name="pe_color_lab_green">green</string>
+    <string name="pe_color_lab_blue">blue</string>
+    <string name="pe_color_lab_hue">Hue</string>
+    <string name="pe_color_lab_saturation">Saturation</string>
+    <string name="pe_color_lab_degrees"><xliff:g id="degrees">%1$s</xliff:g>°</string>
+    <string name="pe_color_lab_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_color_lab_reset_adjustments">Reset adjustments</string>
+
+    <string name="pe_color_lab_footer">Everything applies to the whole screen at once. Touch and hold the diagram to see the screen without your white balance and adjustments.</string>
+</resources>

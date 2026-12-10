@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_color_lab_preview_citrus">Cítricos</string>
+    <string name="pe_color_lab_preview_dusk">Atardecer</string>
+    <string name="pe_color_lab_preview_wallpaper">Fondo</string>
+    <string name="pe_color_lab_gamut_title">Gama y punto blanco</string>
+    <string name="pe_color_lab_gamut_panel">Panel</string>
+    <string name="pe_color_lab_white_point">punto blanco <xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <string name="pe_color_lab_comparing">sin tu balance de blancos ni tus ajustes</string>
+    <string name="pe_color_lab_legend_active">activa</string>
+    <string name="pe_color_lab_legend_other">otra gama</string>
+    <string name="pe_color_lab_legend_white">punto blanco</string>
+    <string name="pe_color_lab_mode_natural">Naturales</string>
+    <string name="pe_color_lab_mode_boosted">Mejorados</string>
+    <string name="pe_color_lab_mode_automatic">Adaptativos</string>
+    <string name="pe_color_lab_mode_natural_summary">Colores precisos: sRGB para el contenido habitual y DCI-P3 para fotos y vídeos de gama amplia</string>
+    <string name="pe_color_lab_mode_boosted_summary">Los mismos tonos precisos, un 10% más saturados</string>
+    <string name="pe_color_lab_mode_native_summary">Toda la gama del panel, sin conversión de color: los colores más intensos</string>
+    <string name="pe_color_lab_mode_automatic_summary">Los colores se adaptan a lo que hay en la pantalla</string>
+    <string name="pe_color_lab_diagram_description">Diagrama de gama. Mantén pulsado para ver la pantalla sin tu balance de blancos ni tus ajustes</string>
+    <string name="pe_color_lab_compare_action">Comparar unos segundos</string>
+    <string name="pe_color_lab_white_title">Balance de blancos</string>
+    <string name="pe_color_lab_warmer">Más cálido</string>
+    <string name="pe_color_lab_cooler">Más frío</string>
+    <string name="pe_color_lab_magenta">Más magenta</string>
+    <string name="pe_color_lab_green_tint">Más verde</string>
+    <string name="pe_color_lab_kelvin"><xliff:g id="kelvin">%1$d</xliff:g> K</string>
+    <string name="pe_color_lab_tint">· matiz <xliff:g id="tint">%1$s</xliff:g></string>
+    <string name="pe_color_lab_pad_description">Punto blanco <xliff:g id="kelvin">%1$d</xliff:g> K, matiz <xliff:g id="tint">%2$s</xliff:g></string>
+    <string name="pe_color_lab_reset">Restablecer</string>
+    <string name="pe_color_lab_preset_warm">Cálido</string>
+    <string name="pe_color_lab_preset_standard">Estándar</string>
+    <string name="pe_color_lab_preset_cool">Frío</string>
+    <string name="pe_color_lab_preset_custom">Propio</string>
+    <string name="pe_color_lab_adaptive_title">Adaptar a la luz</string>
+    <string name="pe_color_lab_adaptive_summary">Ajustar según el color de la luz ambiental</string>
+    <string name="pe_color_lab_adjust_title">Ajustes finos</string>
+    <string name="pe_color_lab_adjust_summary">Sobre el modo seleccionado</string>
+    <string name="pe_color_lab_red">rojo</string>
+    <string name="pe_color_lab_green">verde</string>
+    <string name="pe_color_lab_blue">azul</string>
+    <string name="pe_color_lab_hue">Tono</string>
+    <string name="pe_color_lab_saturation">Saturación</string>
+    <string name="pe_color_lab_degrees"><xliff:g id="degrees">%1$s</xliff:g>°</string>
+    <string name="pe_color_lab_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="pe_color_lab_reset_adjustments">Restablecer ajustes finos</string>
+    <string name="pe_color_lab_footer">Todo se aplica a toda la pantalla al instante. Mantén pulsado el diagrama para ver la pantalla sin tu balance de blancos ni tus ajustes.</string>
+</resources>

@@ -17,11 +17,8 @@ package com.android.settings.display;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.content.Context;
@@ -33,7 +30,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.settingslib.widget.CandidateInfo;
+import com.android.settingslib.search.SearchIndexableRaw;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -53,8 +50,7 @@ public class ColorModePreferenceFragmentTest {
     @UiThreadTest
     public void setup() {
         mContext = spy(ApplicationProvider.getApplicationContext());
-        mFragment = spy(new ColorModePreferenceFragment());
-        doNothing().when(mFragment).setColorMode(anyInt());
+        mFragment = new ColorModePreferenceFragment();
     }
 
     @Test
@@ -64,188 +60,39 @@ public class ColorModePreferenceFragmentTest {
     }
 
     @Test
-    @UiThreadTest
-    public void getCandidates_all() {
-        final Resources res = spy(mContext.getResources());
-        when(res.getIntArray(com.android.internal.R.array.config_availableColorModes)).thenReturn(
-                new int[]{
-                        ColorDisplayManager.COLOR_MODE_NATURAL,
-                        ColorDisplayManager.COLOR_MODE_BOOSTED,
-                        ColorDisplayManager.COLOR_MODE_SATURATED,
-                        ColorDisplayManager.COLOR_MODE_AUTOMATIC
-                });
-        doReturn(res).when(mContext).getResources();
-        mFragment.onAttach(mContext);
-        doReturn(mContext).when(mFragment).getContext();
+    public void searchIndex_listsModesWhiteBalanceAndAdjustments() {
+        setAvailableColorModes(
+                ColorDisplayManager.COLOR_MODE_NATURAL,
+                ColorDisplayManager.COLOR_MODE_BOOSTED,
+                ColorDisplayManager.COLOR_MODE_SATURATED);
 
-        final List<? extends CandidateInfo> candidates = mFragment.getCandidates();
+        final List<SearchIndexableRaw> raw = ColorModePreferenceFragment
+                .SEARCH_INDEX_DATA_PROVIDER.getRawDataToIndex(mContext, true /* enabled */);
 
-        assertThat(candidates.size()).isEqualTo(4);
-        assertThat(candidates.get(0).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_NATURAL));
-        assertThat(candidates.get(1).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_BOOSTED));
-        assertThat(candidates.get(2).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_SATURATED));
-        assertThat(candidates.get(3).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_AUTOMATIC));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getCandidates_none() {
-        final Resources res = spy(mContext.getResources());
-        when(res.getIntArray(com.android.internal.R.array.config_availableColorModes)).thenReturn(
-                new int[]{
-                });
-        doReturn(res).when(mContext).getResources();
-        mFragment.onAttach(mContext);
-        doReturn(mContext).when(mFragment).getContext();
-
-        List<? extends CandidateInfo> candidates = mFragment.getCandidates();
-
-        assertThat(candidates.size()).isEqualTo(0);
-    }
-
-    @Test
-    @UiThreadTest
-    public void getCandidates_withAutomatic() {
-        final Resources res = spy(mContext.getResources());
-        when(res.getIntArray(com.android.internal.R.array.config_availableColorModes)).thenReturn(
-                new int[]{
-                        ColorDisplayManager.COLOR_MODE_NATURAL,
-                        ColorDisplayManager.COLOR_MODE_AUTOMATIC
-                });
-        doReturn(res).when(mContext).getResources();
-        mFragment.onAttach(mContext);
-        doReturn(mContext).when(mFragment).getContext();
-
-        List<? extends CandidateInfo> candidates = mFragment.getCandidates();
-
-        assertThat(candidates.size()).isEqualTo(2);
-        assertThat(candidates.get(0).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_NATURAL));
-        assertThat(candidates.get(1).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_AUTOMATIC));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getCandidates_withoutAutomatic() {
-        final Resources res = spy(mContext.getResources());
-        when(res.getIntArray(com.android.internal.R.array.config_availableColorModes)).thenReturn(
-                new int[]{
-                        ColorDisplayManager.COLOR_MODE_NATURAL,
-                        ColorDisplayManager.COLOR_MODE_BOOSTED,
-                        ColorDisplayManager.COLOR_MODE_SATURATED
-                });
-        doReturn(res).when(mContext).getResources();
-        mFragment.onAttach(mContext);
-        doReturn(mContext).when(mFragment).getContext();
-
-        List<? extends CandidateInfo> candidates = mFragment.getCandidates();
-
-        assertThat(candidates.size()).isEqualTo(3);
-        assertThat(candidates.get(0).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_NATURAL));
-        assertThat(candidates.get(1).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_BOOSTED));
-        assertThat(candidates.get(2).getKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_SATURATED));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getKey_natural() {
-        doReturn(ColorDisplayManager.COLOR_MODE_NATURAL).when(mFragment).getColorMode();
-        mFragment.onAttach(mContext);
-
-        assertThat(mFragment.getDefaultKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_NATURAL));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getKey_boosted() {
-        doReturn(ColorDisplayManager.COLOR_MODE_BOOSTED).when(mFragment).getColorMode();
-        mFragment.onAttach(mContext);
-
-        assertThat(mFragment.getDefaultKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_BOOSTED));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getKey_saturated() {
-        doReturn(ColorDisplayManager.COLOR_MODE_SATURATED).when(mFragment).getColorMode();
-        mFragment.onAttach(mContext);
-
-        assertThat(mFragment.getDefaultKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_SATURATED));
-    }
-
-    @Test
-    @UiThreadTest
-    public void getKey_automatic() {
-        doReturn(ColorDisplayManager.COLOR_MODE_AUTOMATIC).when(mFragment).getColorMode();
-        mFragment.onAttach(mContext);
-
-        assertThat(mFragment.getDefaultKey())
-                .isEqualTo(mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_AUTOMATIC));
-    }
-
-    @Test
-    @UiThreadTest
-    public void setKey_natural() {
-        mFragment.onAttach(mContext);
-
-        mFragment.setDefaultKey(
-                mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_NATURAL));
-
-        verify(mFragment).setColorMode(ColorDisplayManager.COLOR_MODE_NATURAL);
-    }
-
-    @Test
-    @UiThreadTest
-    public void setKey_boosted() {
-        mFragment.onAttach(mContext);
-
-        mFragment.setDefaultKey(
-                mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_BOOSTED));
-
-        verify(mFragment).setColorMode(ColorDisplayManager.COLOR_MODE_BOOSTED);
-    }
-
-    @Test
-    @UiThreadTest
-    public void setKey_saturated() {
-        mFragment.onAttach(mContext);
-
-        mFragment.setDefaultKey(
-                mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_SATURATED));
-
-        verify(mFragment).setColorMode(ColorDisplayManager.COLOR_MODE_SATURATED);
-    }
-
-    @Test
-    @UiThreadTest
-    public void setKey_automatic() {
-        mFragment.onAttach(mContext);
-
-        mFragment.setDefaultKey(
-                mFragment.getKeyForColorMode(ColorDisplayManager.COLOR_MODE_AUTOMATIC));
-
-        verify(mFragment).setColorMode(ColorDisplayManager.COLOR_MODE_AUTOMATIC);
-    }
-
-    @Test
-    @UiThreadTest
-    public void checkViewPagerTotalCount() throws Throwable {
-        final ArrayList<Integer> viewPagerResList = mFragment.getViewPagerResource();
-
-        assertThat(viewPagerResList.size()).isEqualTo(3);
-        for (int idx = 0; idx < viewPagerResList.size(); idx++) {
-            assertThat(viewPagerResList.get(idx) > 0).isTrue();
+        final List<String> keys = new ArrayList<>();
+        for (SearchIndexableRaw entry : raw) {
+            keys.add(entry.key);
         }
+        assertThat(keys).containsExactly(
+                "color_mode_" + ColorDisplayManager.COLOR_MODE_NATURAL,
+                "color_mode_" + ColorDisplayManager.COLOR_MODE_BOOSTED,
+                "color_mode_" + ColorDisplayManager.COLOR_MODE_SATURATED,
+                "pe_color_lab_white",
+                "pe_color_lab_adjust").inOrder();
+    }
+
+    @Test
+    public void searchIndex_noColorModes_isEmpty() {
+        setAvailableColorModes();
+
+        assertThat(ColorModePreferenceFragment.SEARCH_INDEX_DATA_PROVIDER
+                .getRawDataToIndex(mContext, true /* enabled */)).isEmpty();
+    }
+
+    private void setAvailableColorModes(int... modes) {
+        final Resources res = spy(mContext.getResources());
+        when(res.getIntArray(com.android.internal.R.array.config_availableColorModes))
+                .thenReturn(modes);
+        doReturn(res).when(mContext).getResources();
     }
 }
