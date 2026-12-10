@@ -51,6 +51,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 @SmallTest
 @RunWith(RobolectricTestRunner.class)
@@ -126,7 +127,8 @@ public class CustomizableLockScreenQuickAffordancesPreferenceControllerTest {
         setSelectedAffordanceNames();
         final Preference preference = invokeDisplayPreference();
 
-        verify(preference).setSummary(null);
+        verify(preference).setSummary(ApplicationProvider.getApplicationContext()
+                .getText(R.string.unlock_set_unlock_mode_off));
     }
 
     @Test
@@ -139,6 +141,34 @@ public class CustomizableLockScreenQuickAffordancesPreferenceControllerTest {
 
     @Test
     public void getSummary_whenTwoAreSelected() {
+        setSelectedAffordanceNames("one", "two");
+        final Preference preference = invokeDisplayPreference();
+
+        verify(preference).setSummary("one, two");
+    }
+
+    /** The "one" form of the Russian translation names two shortcuts. */
+    @Test
+    @Config(qualifiers = "ru")
+    public void getSummary_whenOneIsSelected_inRussian() {
+        setSelectedAffordanceNames("one");
+        final Preference preference = invokeDisplayPreference();
+
+        verify(preference).setSummary("one");
+    }
+
+    @Test
+    @Config(qualifiers = "ru")
+    public void getSummary_whenNoneAreSelected_inRussian() {
+        setSelectedAffordanceNames();
+        final Preference preference = invokeDisplayPreference();
+
+        verify(preference).setSummary("Нет");
+    }
+
+    @Test
+    @Config(qualifiers = "ru")
+    public void getSummary_whenTwoAreSelected_inRussian() {
         setSelectedAffordanceNames("one", "two");
         final Preference preference = invokeDisplayPreference();
 

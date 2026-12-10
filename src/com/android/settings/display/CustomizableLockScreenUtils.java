@@ -144,20 +144,24 @@ public final class CustomizableLockScreenUtils {
                 }
             }
 
-            // We don't display more than the first two items.
-            final int usableAffordanceNameCount = Math.min(2, affordanceNames.size());
-            final List<String> arguments = new ArrayList<>(usableAffordanceNameCount);
-            if (!affordanceNames.isEmpty()) {
-                arguments.add(affordanceNames.get(0));
+            // Only the form of lockscreen_quick_affordances_summary for two names is complete
+            // in every language. The "one" form of many translations (ru, uk, fr, hi, pt-rBR
+            // and others) names two shortcuts, and no language picks the "zero" form for 0
+            // except Arabic and Latvian, so formatting one or no name threw and the summary
+            // was left empty. One name is shown as it is, and no name as "None".
+            if (affordanceNames.isEmpty()) {
+                return context.getResources().getText(R.string.unlock_set_unlock_mode_off);
             }
-            if (affordanceNames.size() > 1) {
-                arguments.add(affordanceNames.get(1));
+            if (affordanceNames.size() == 1) {
+                return affordanceNames.get(0);
             }
 
+            // We don't display more than the first two items.
             return context.getResources().getQuantityString(
                     R.plurals.lockscreen_quick_affordances_summary,
-                    usableAffordanceNameCount,
-                    arguments.toArray());
+                    2,
+                    affordanceNames.get(0),
+                    affordanceNames.get(1));
         } catch (Exception e) {
             Log.e(TAG, "Exception while querying quick affordance content provider", e);
             return null;
