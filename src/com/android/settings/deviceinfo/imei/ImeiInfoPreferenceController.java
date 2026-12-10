@@ -35,6 +35,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.deviceinfo.PePrivateValuePreference;
 import com.android.settings.deviceinfo.PhoneNumberUtil;
 import com.android.settings.deviceinfo.simstatus.SlotSimStatus;
 import com.android.settings.flags.Flags;
@@ -253,6 +254,10 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
 
     @VisibleForTesting
     Preference createNewPreference(Context context) {
-        return new Preference(context);
+        // The IMEI is hidden until shown; shown, a tap opens its details
+        // (handlePreferenceTreeClick).
+        PePrivateValuePreference preference = new PePrivateValuePreference(context);
+        preference.getPrivateValue().setHasClickAction(true);
+        return preference;
     }
 }

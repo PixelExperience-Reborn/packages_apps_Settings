@@ -50,8 +50,8 @@
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.BrandedAccountPreferenceController"/>
 
-        <!-- Phone number -->
-        <Preference
+        <!-- Phone number, hidden until shown (PePrivateValue) -->
+        <com.android.settings.deviceinfo.PePrivateValuePreference
             android:key="phone_number"
             android:order="3"
             android:title="@string/status_number"
@@ -159,8 +159,8 @@
         android:key="device_identifiers_category"
         android:title="@string/my_device_info_device_identifiers_category_title">
 
-        <!--IP address -->
-        <Preference
+        <!--IP address, hidden until shown (PePrivateValue) -->
+        <com.android.settings.deviceinfo.PePrivateValuePreference
             android:key="wifi_ip_address"
             android:order="44"
             android:title="@string/wifi_ip_address"
@@ -177,8 +177,8 @@
             android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
             settings:enableCopying="false"/>
 
-        <!-- Factory Wi-Fi MAC address -->
-        <Preference
+        <!-- Factory Wi-Fi MAC address, hidden until shown (PePrivateValue) -->
+        <com.android.settings.deviceinfo.PePrivateValuePreference
             android:key="wifi_mac_address"
             android:order="46"
             android:title="@string/status_device_wifi_mac_address"
@@ -186,8 +186,8 @@
             android:selectable="false"
             settings:enableCopying="true"/>
 
-        <!-- Bluetooth address -->
-        <Preference
+        <!-- Bluetooth address, hidden until shown (PePrivateValue) -->
+        <com.android.settings.deviceinfo.PePrivateValuePreference
             android:key="bt_address"
             android:order="47"
             android:title="@string/status_bt_address"

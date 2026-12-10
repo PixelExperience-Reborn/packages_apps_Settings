@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Private values of the About phone screen (PePrivateValue). -->
+<resources>
+    <!-- Read by accessibility services in place of a hidden value (phone number, IMEI...). -->
+    <string name="pe_private_value_hidden">Hidden</string>
+    <!-- Description of the eye that shows a hidden value. -->
+    <string name="pe_private_value_show">Show</string>
+    <!-- Description of the eye that hides a shown value. -->
+    <string name="pe_private_value_hide">Hide</string>
+</resources>

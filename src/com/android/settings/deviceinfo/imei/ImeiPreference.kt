@@ -21,6 +21,7 @@ import android.util.Log
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.deviceinfo.PePrivateValuePreference
 import com.android.settings.deviceinfo.PhoneNumberUtil
 import com.android.settings.wifi.utils.activeModemCount
 import com.android.settings.wifi.utils.isAdminUser
@@ -83,6 +84,9 @@ class ImeiPreference(
     override fun storage(context: Context): KeyValueStore = createSummaryStorage(context, key)
 
     override fun getSummary(context: Context): CharSequence? = getFormattedSummary()
+
+    // The IMEI is hidden until shown (PePrivateValue); shown, a tap opens its details.
+    override fun createWidget(context: Context): Preference = PePrivateValuePreference(context)
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)

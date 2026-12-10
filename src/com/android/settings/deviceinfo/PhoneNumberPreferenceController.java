@@ -104,10 +104,17 @@ public class PhoneNumberPreferenceController extends BasePreferenceController {
         final Preference simStatusPreference = mPreferenceList.get(simSlot);
         final SubscriptionInfo subscriptionInfo = getSubscriptionInfo(simSlot);
         simStatusPreference.setEnabled(subscriptionInfo != null);
+        // The number is a private value of the row (PePrivateValuePreference), hidden until
+        // shown; a status (not available, unknown) is set from its resource and stays visible.
         if (subscriptionInfo == null) {
-            simStatusPreference.setSummary(mContext.getString(R.string.device_info_not_available));
+            simStatusPreference.setSummary(R.string.device_info_not_available);
+            return;
+        }
+        final String phoneNumber = getFormattedPhoneNumber(subscriptionInfo);
+        if (TextUtils.equals(phoneNumber, mContext.getString(R.string.device_info_default))) {
+            simStatusPreference.setSummary(R.string.device_info_default);
         } else {
-            simStatusPreference.setSummary(getFormattedPhoneNumber(subscriptionInfo));
+            simStatusPreference.setSummary(phoneNumber);
         }
     }
 
@@ -141,6 +148,6 @@ public class PhoneNumberPreferenceController extends BasePreferenceController {
 
     @VisibleForTesting
     protected Preference createNewPreference(Context context) {
-        return new Preference(context);
+        return new PePrivateValuePreference(context);
     }
 }

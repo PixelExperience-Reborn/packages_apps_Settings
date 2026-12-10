@@ -17,10 +17,16 @@ package com.android.settings.deviceinfo.simstatus
 
 import android.content.Context
 import android.util.AttributeSet
+import androidx.preference.PreferenceViewHolder
+import com.android.settings.deviceinfo.PePrivateValue
 import com.android.settings.flags.Flags
 import com.android.settingslib.CustomDialogPreferenceCompat
 
-class SimEidInfoPreference : CustomDialogPreferenceCompat {
+/**
+ * The EID row of the About phone screen: the EID is hidden until shown (PePrivateValue); shown,
+ * a tap opens its dialog.
+ */
+class SimEidInfoPreference : CustomDialogPreferenceCompat, PePrivateValue.Host {
     constructor(
         context: Context, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int
     ) : super(context, attrs, defStyleAttr, defStyleRes)
@@ -35,11 +41,61 @@ class SimEidInfoPreference : CustomDialogPreferenceCompat {
 
     constructor(context: Context) : super(context)
 
+    // Null while the constructor of the superclass runs: the overrides act as it does then.
+    private var privateState: PePrivateValue? = null
+
     init {
         isPersistent = false
+        privateState = PePrivateValue(this, this, true /* hasClickAction */)
+    }
+
+    override fun getPrivateValue(): PePrivateValue = privateState!!
+
+    override fun applyPrivateValue(
+        summary: CharSequence?,
+        copyingEnabled: Boolean,
+        selectable: Boolean,
+    ) {
+        super.setSummary(summary)
+        super.setCopyingEnabled(copyingEnabled)
+        super.setSelectable(selectable)
+        notifyChanged()
+    }
+
+    override fun setSummary(summary: CharSequence?) {
+        val state = privateState
+        if (state == null) super.setSummary(summary) else state.setValue(summary)
+    }
+
+    override fun setSummary(summaryResId: Int) {
+        val state = privateState
+        if (state == null) {
+            super.setSummary(summaryResId)
+        } else {
+            state.setStatus(context.getString(summaryResId))
+        }
+    }
+
+    override fun setCopyingEnabled(enabled: Boolean) {
+        val state = privateState
+        if (state == null) super.setCopyingEnabled(enabled) else state.setCopyingEnabled(enabled)
+    }
+
+    override fun setSelectable(selectable: Boolean) {
+        val state = privateState
+        if (state == null) super.setSelectable(selectable) else state.setSelectable(selectable)
+    }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        privateState?.onBindViewHolder(holder)
     }
 
     protected override fun onClick() {
+        // A tap on the hidden EID shows it; the dialog opens on the next tap.
+        if (privateState?.onClick(true) == true) {
+            return
+        }
         if (!Flags.catalystMyDeviceInfoPrefScreen()) {
             super.onClick()
         }

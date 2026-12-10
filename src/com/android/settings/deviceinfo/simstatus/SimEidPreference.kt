@@ -23,6 +23,7 @@ import android.telephony.euicc.EuiccManager
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.deviceinfo.PePrivateValuePreference
 import com.android.settings.deviceinfo.PhoneNumberUtil
 import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.metadata.PersistentPreference
@@ -81,6 +82,9 @@ class SimEidPreference(private val context: Context) :
 
     override fun getSummary(context: Context): CharSequence? =
         eidMetadata?.let { PhoneNumberUtil.expandByTts(it.eid).toString() }
+
+    // The EID is hidden until shown (PePrivateValue); shown, a tap opens its dialog.
+    override fun createWidget(context: Context): Preference = PePrivateValuePreference(context)
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
