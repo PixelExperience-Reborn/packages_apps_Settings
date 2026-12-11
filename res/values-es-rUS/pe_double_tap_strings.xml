@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display > Tap to sleep (PeDoubleTapToSleepPreferenceController), next to Tap to wake. -->
+<resources>
+    <string name="pe_double_tap_to_sleep_title">Presionar para apagar</string>
+    <string name="pe_double_tap_to_sleep_summary">Presiona dos veces un espacio vacío de la pantalla principal para apagar la pantalla</string>
+    <string name="pe_double_tap_to_sleep_keywords">doble toque, presionar dos veces, apagar pantalla, bloquear</string>
+</resources>

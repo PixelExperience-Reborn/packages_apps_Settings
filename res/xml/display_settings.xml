@@ -211,6 +211,15 @@
             android:title="@string/tap_to_wake"
             android:summary="@string/tap_to_wake_summary"/>
 
+        <!-- PixelExperience-Reborn: a double tap on an empty area of the home screen turns off
+             the screen (Launcher3), on by default. -->
+        <SwitchPreferenceCompat
+            android:key="pe_double_tap_to_sleep"
+            android:title="@string/pe_double_tap_to_sleep_title"
+            android:summary="@string/pe_double_tap_to_sleep_summary"
+            settings:keywords="@string/pe_double_tap_to_sleep_keywords"
+            settings:controller="com.android.settings.display.PeDoubleTapToSleepPreferenceController"/>
+
         <ListPreference
             android:key="theme"
             android:title="@string/device_theme"
