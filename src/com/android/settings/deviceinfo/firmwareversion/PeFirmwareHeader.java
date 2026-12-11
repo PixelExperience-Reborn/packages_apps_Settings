@@ -105,7 +105,9 @@ public final class PeFirmwareHeader {
     private static final String PROP_BASEBAND = "gsm.version.baseband";
     private static final String KEY_MODULE_VERSION = "module_version";
 
-    // PixelExperience_<device>-<platform version>-<date>-<time>-<build type>
+    // PixelExperience-Reborn-v<release>_<device>-<platform version>-<date>-<time>-<build type>
+    // (vendor/aosp config/branding.mk): the release follows a "v", so the first match
+    // is the platform version.
     private static final Pattern PLATFORM_VERSION = Pattern.compile("-(\\d+\\.\\d+)-");
     // Retail memory sizes in GB: the kernel reports less than the installed memory
     // (about 11.4 GiB of 12 GB), and 12 GB is not a power of two.
