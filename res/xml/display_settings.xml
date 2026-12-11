@@ -206,19 +206,14 @@
             android:key="lift_to_wake"
             android:title="@string/lift_to_wake_title"/>
 
+        <!-- PixelExperience-Reborn: one switch (Settings.Secure.DOUBLE_TAP_TO_WAKE) for double
+             tap to wake and double tap to sleep on the lock screen (SystemUI) and on the home
+             screen (Launcher3). -->
         <SwitchPreferenceCompat
             android:key="tap_to_wake"
-            android:title="@string/tap_to_wake"
-            android:summary="@string/tap_to_wake_summary"/>
-
-        <!-- PixelExperience-Reborn: a double tap on an empty area of the home screen turns off
-             the screen (Launcher3), on by default. -->
-        <SwitchPreferenceCompat
-            android:key="pe_double_tap_to_sleep"
-            android:title="@string/pe_double_tap_to_sleep_title"
-            android:summary="@string/pe_double_tap_to_sleep_summary"
-            settings:keywords="@string/pe_double_tap_to_sleep_keywords"
-            settings:controller="com.android.settings.display.PeDoubleTapToSleepPreferenceController"/>
+            android:title="@string/pe_double_tap_title"
+            android:summary="@string/pe_double_tap_summary"
+            settings:keywords="@string/pe_double_tap_keywords"/>
 
         <ListPreference
             android:key="theme"

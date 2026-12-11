@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
-<!-- Display > Tap to sleep (PeDoubleTapToSleepPreferenceController), next to Tap to wake. -->
+<!-- Display > Double tap (tap_to_wake, Settings.Secure.DOUBLE_TAP_TO_WAKE): one switch for double
+     tap to wake and double tap to sleep on the lock screen and the home screen. -->
 <resources>
-    <string name="pe_double_tap_to_sleep_title">Tap to sleep</string>
-    <string name="pe_double_tap_to_sleep_summary">Double-tap an empty area of the home screen to turn off the screen</string>
-    <string name="pe_double_tap_to_sleep_keywords">double tap, turn off screen, screen off, sleep, lock</string>
+    <string name="pe_double_tap_title">Double tap</string>
+    <string name="pe_double_tap_summary">Double-tap to turn on the screen, or an empty area of the lock screen or home screen to turn it off</string>
+    <string name="pe_double_tap_keywords">double tap, tap to wake, wake screen, turn on screen, turn off screen, screen off, sleep, lock</string>
 </resources>

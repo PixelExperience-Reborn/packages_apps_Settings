@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
-<!-- Display > Tap to sleep (PeDoubleTapToSleepPreferenceController), next to Tap to wake. -->
+<!-- Display > Double tap (tap_to_wake, Settings.Secure.DOUBLE_TAP_TO_WAKE): one switch for double
+     tap to wake and double tap to sleep on the lock screen and the home screen. -->
 <resources>
-    <string name="pe_double_tap_to_sleep_title">Выключение нажатием</string>
-    <string name="pe_double_tap_to_sleep_summary">Дважды нажмите на пустое место главного экрана, чтобы выключить экран</string>
-    <string name="pe_double_tap_to_sleep_keywords">двойное нажатие, двойное касание, выключить экран, погасить экран, заблокировать</string>
+    <string name="pe_double_tap_title">Двойное касание</string>
+    <string name="pe_double_tap_summary">Двойное касание включает экран, а на пустом месте экрана блокировки или главного экрана — выключает</string>
+    <string name="pe_double_tap_keywords">двойное касание, двойное нажатие, включить экран, выключить экран, погасить экран, разбудить, заблокировать</string>
 </resources>
