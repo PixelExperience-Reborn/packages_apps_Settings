@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="pe_touch_polling_title">Alta frecuencia de muestreo táctil</string>
+    <string name="pe_touch_polling_standard">Estándar</string>
+    <string name="pe_touch_polling_high">Alta</string>
+    <string name="pe_touch_polling_summary">Aumenta la frecuencia de muestreo de la pantalla táctil: los toques y los gestos se procesan más rápido.</string>
+</resources>

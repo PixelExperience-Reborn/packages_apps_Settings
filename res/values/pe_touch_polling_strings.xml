@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- High touch polling rate, under the modes of the refresh rate screen
+     (layout/pe_refresh_rate_settings). -->
+<resources>
+    <string name="pe_touch_polling_title">High touch polling rate</string>
+    <string name="pe_touch_polling_standard">Standard</string>
+    <string name="pe_touch_polling_high">High</string>
+    <string name="pe_touch_polling_summary">Increases the touchscreen polling rate: touches and gestures are processed faster.</string>
+</resources>

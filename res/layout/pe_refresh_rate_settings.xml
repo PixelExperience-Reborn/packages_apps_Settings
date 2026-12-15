@@ -204,6 +204,133 @@
             android:layout_marginHorizontal="16dp"
             android:orientation="vertical" />
 
+        <!-- High touch polling rate: Standard / High (config_pe_supportsHighTouchPollingRate). -->
+        <LinearLayout
+            android:id="@+id/pe_touch_polling"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/pe_touch_polling_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginEnd="22dp"
+                android:layout_marginBottom="10dp"
+                android:accessibilityHeading="true"
+                android:text="@string/pe_touch_polling_title"
+                android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                android:textColor="@color/settingslib_materialColorPrimary"
+                android:textFontWeight="500"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/pe_touch_polling_segments"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginHorizontal="16dp"
+                android:background="@drawable/pe_refresh_rate_segments"
+                android:clipToOutline="true"
+                android:foreground="@drawable/pe_refresh_rate_segments_stroke"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/pe_touch_polling_segment_standard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/pe_touch_polling_segment_standard_check"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="6dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/pe_ic_refresh_rate_check" />
+
+                    <TextView
+                        android:id="@+id/pe_touch_polling_segment_standard_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/pe_touch_polling_standard"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/settingslib_materialColorOutline" />
+
+                <LinearLayout
+                    android:id="@+id/pe_touch_polling_segment_high"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/pe_touch_polling_segment_high_check"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="6dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/pe_ic_refresh_rate_check" />
+
+                    <TextView
+                        android:id="@+id/pe_touch_polling_segment_high_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/pe_touch_polling_high"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.BodyLarge"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginEnd="12dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pe_ic_touch_polling" />
+
+                <TextView
+                    android:id="@+id/pe_touch_polling_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:lineHeight="19sp"
+                    android:text="@string/pe_touch_polling_summary"
+                    android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                    android:textColor="@color/pe_refresh_rate_footer"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

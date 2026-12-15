@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- The device applies persist.sys.pe.touch_high_polling_rate (1: high touch polling rate)
+         to its touchscreen: the refresh rate screen then offers the choice. A device overlay sets
+         it with the service that does so. -->
+    <bool name="config_pe_supportsHighTouchPollingRate">false</bool>
+</resources>

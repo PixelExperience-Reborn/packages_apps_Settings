@@ -64,6 +64,9 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
     private lateinit var segmentAdaptive: View
     private lateinit var options: LinearLayout
     private val optionRows = mutableListOf<OptionRow>()
+    private var touchPolling: View? = null
+    private lateinit var touchStandard: View
+    private lateinit var touchHigh: View
 
     private var cardColor = 0
     private var selectedCardColor = 0
@@ -157,6 +160,16 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
             getString(R.string.pe_refresh_rate_footer, modes.highest)
         segmentFixed.setOnClickListener { selectKind(fixed = true) }
         segmentAdaptive.setOnClickListener { selectKind(fixed = false) }
+        if (TouchPollingRate.isSupported(context)) {
+            val section = view.requireViewById<View>(R.id.pe_touch_polling)
+            section.visibility = View.VISIBLE
+            touchPolling = section
+            touchStandard = view.requireViewById(R.id.pe_touch_polling_segment_standard)
+            touchHigh = view.requireViewById(R.id.pe_touch_polling_segment_high)
+            touchStandard.setOnClickListener { selectTouchPolling(high = false) }
+            touchHigh.setOnClickListener { selectTouchPolling(high = true) }
+            updateTouchPolling()
+        }
         status.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
             if (right - left != oldRight - oldLeft) reserveStatusHeight()
         }
@@ -185,6 +198,7 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
             settingsObserver,
         )
         syncWithSettings()
+        updateTouchPolling()
         monitor.start()
         trail.setRunning(true)
         handler.removeCallbacks(sampler)
@@ -206,6 +220,7 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
 
     override fun onDestroyView() {
         root = null
+        touchPolling = null
         optionRows.clear()
         super.onDestroyView()
     }
@@ -325,6 +340,21 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
             R.id.pe_refresh_rate_segment_fixed_text, showFixed)
         bindSegment(segmentAdaptive, R.id.pe_refresh_rate_segment_adaptive_check,
             R.id.pe_refresh_rate_segment_adaptive_text, !showFixed)
+    }
+
+    private fun selectTouchPolling(high: Boolean) {
+        if (high != TouchPollingRate.isHigh()) TouchPollingRate.setHigh(high)
+        updateTouchPolling()
+    }
+
+    /** Shows the stored choice, also when it changed while the screen was away. */
+    private fun updateTouchPolling() {
+        if (touchPolling == null) return
+        val high = TouchPollingRate.isHigh()
+        bindSegment(touchStandard, R.id.pe_touch_polling_segment_standard_check,
+            R.id.pe_touch_polling_segment_standard_text, !high)
+        bindSegment(touchHigh, R.id.pe_touch_polling_segment_high_check,
+            R.id.pe_touch_polling_segment_high_text, high)
     }
 
     private fun bindSegment(segment: View, checkId: Int, textId: Int, selected: Boolean) {
