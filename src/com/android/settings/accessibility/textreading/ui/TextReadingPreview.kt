@@ -93,6 +93,7 @@ internal class TextReadingPreview(
                         previewPreference.context,
                         fontSize.values,
                         displaySize.values,
+                        displaySize.values.getOrElse(displaySize.currentIndex) { 0 },
                     )
                     .apply {
                         setPreviewLayer(
@@ -119,14 +120,24 @@ internal class TextReadingPreview(
         context: Context,
         fontSizes: FloatArray,
         displaySizes: IntArray,
+        chosenDisplaySize: Int,
     ): PreviewPagerAdapter {
-        val isLayoutRtl =
-            context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        val configuration = context.resources.configuration
+        val isLayoutRtl = configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        // The display sizes are in units of the default density of the display. When the density
+        // follows a lower or higher screen resolution, the density of the configuration is the
+        // chosen display size scaled by the resolution: scale the previews the same way.
+        val previewScale =
+            if (chosenDisplaySize > 0) configuration.densityDpi.toFloat() / chosenDisplaySize
+            else 1f
+        val previewDisplaySizes =
+            if (previewScale == 1f) displaySizes
+            else IntArray(displaySizes.size) { Math.round(displaySizes[it] * previewScale) }
         return PreviewPagerAdapter(
             context,
             isLayoutRtl,
             getPreviewSamples(context),
-            createConfig(context.resources.configuration, fontSizes, displaySizes),
+            createConfig(configuration, fontSizes, previewDisplaySizes),
         )
     }
 
