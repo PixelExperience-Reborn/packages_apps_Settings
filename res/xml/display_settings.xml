@@ -180,7 +180,6 @@
         <com.android.settings.display.refreshrate.RefreshRatePreference
             android:key="pe_refresh_rate"
             android:title="@string/pe_refresh_rate_title"
-            android:icon="@drawable/pe_ic_refresh_rate"
             android:fragment="com.android.settings.display.refreshrate.RefreshRateSettingsFragment"
             settings:keywords="@string/pe_refresh_rate_keywords"
             settings:controller="com.android.settings.display.refreshrate.RefreshRatePreferenceController"/>
