@@ -166,6 +166,8 @@
         <item name="android:textSize">27sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">-0.015</item>
+        <!-- Two lines, PixelExperience and Reborn, set tight -->
+        <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="PeHomeConnection">

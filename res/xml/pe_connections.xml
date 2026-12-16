@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Connections, opened from the connections card of the homepage header, which takes the
+     place of the two homepage entries below: Network & internet and Connected devices, with
+     the controllers and summaries those entries have on the homepage. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_connections_screen"
+    android:title="@string/pe_home_connections">
+
+    <Preference
+        android:key="pe_connections_network"
+        android:fragment="com.android.settings.network.NetworkDashboardFragment"
+        android:icon="@drawable/ic_settings_wireless"
+        android:title="@string/network_dashboard_title"
+        android:summary="@string/summary_placeholder"
+        settings:controller="com.android.settings.network.TopLevelNetworkEntryPreferenceController" />
+
+    <Preference
+        android:key="pe_connections_devices"
+        android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
+        android:icon="@drawable/ic_devices_other"
+        android:title="@string/connected_devices_dashboard_title"
+        android:summary="@string/connected_devices_dashboard_default_summary"
+        settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController" />
+</PreferenceScreen>

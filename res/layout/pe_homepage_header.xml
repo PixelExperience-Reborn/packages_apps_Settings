@@ -14,11 +14,13 @@
     android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
     android:paddingBottom="4dp">
 
-    <!-- Wallpaper & style -->
+    <!-- Wallpaper & style. The background is PeBreathingHeroDrawable, the same banner
+         breathing; this one stands until it is set. It grows past 150dp with large fonts. -->
     <FrameLayout
         android:id="@+id/pe_home_personalize"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
+        android:layout_height="wrap_content"
+        android:minHeight="150dp"
         android:background="@drawable/pe_home_hero_bg"
         android:clipToOutline="true"
         android:clickable="true"
@@ -29,7 +31,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="22dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="22dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -49,9 +52,14 @@
             </LinearLayout>
 
             <TextView
+                style="@style/PeHomeBrand"
+                android:text="@string/pe_home_brand_reborn"
+                android:textColor="@color/pe_home_brand_reborn" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:fontFamily="google-sans-text"
                 android:text="@string/pe_home_personalize"
                 android:textColor="@color/pe_firmware_on_surface_variant"

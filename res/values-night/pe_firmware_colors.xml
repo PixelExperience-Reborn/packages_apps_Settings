@@ -17,5 +17,7 @@
     <color name="pe_firmware_hero_primary">@android:color/system_primary_container_dark</color>
     <color name="pe_firmware_hero_tertiary">@android:color/system_tertiary_container_dark</color>
     <color name="pe_home_on_primary">@android:color/system_on_primary_dark</color>
+    <!-- Reborn, under PixelExperience in the homepage banner -->
+    <color name="pe_home_brand_reborn">@android:color/system_tertiary_dark</color>
     <color name="pe_home_on_tertiary_container">@android:color/system_on_tertiary_container_dark</color>
 </resources>

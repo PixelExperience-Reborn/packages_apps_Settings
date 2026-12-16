@@ -18,6 +18,9 @@ import android.hardware.display.DisplayManager;
 import android.media.AudioManager;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
+import android.os.PowerManager;
+import android.os.UserHandle;
+import android.os.UserManager;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Display;
@@ -32,26 +35,42 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.DisplaySettings;
 import com.android.settings.R;
-import com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment;
+import com.android.settings.activityembedding.ActivityEmbeddingUtils;
+import com.android.settings.connecteddevice.BluetoothDashboardFragment;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.SubSettingLauncher;
-import com.android.settings.network.NetworkDashboardFragment;
+import com.android.settings.display.TopLevelWallpaperPreferenceController;
 import com.android.settings.network.NetworkProviderSettings;
 import com.android.settings.notification.SoundSettings;
+import com.android.settingslib.RestrictedLockUtils;
+import com.android.settingslib.RestrictedLockUtilsInternal;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
 import com.android.settingslib.widget.LayoutPreference;
 
 /**
- * Top of the Settings homepage (PixelExperience): the Wallpaper & style banner, the
- * connections card (Wi-Fi and Bluetooth with their states) and the display and sound
- * tiles. It replaces the homepage entries it leads to, so they are hidden from the list.
+ * Top of the Settings homepage (PixelExperience): the Wallpaper & style banner with its
+ * breathing background (PeBreathingHeroDrawable), the connections card (Wi-Fi and Bluetooth
+ * with their states) and the display and sound tiles. It replaces the homepage entries it
+ * leads to, so they are hidden from the list, and each part opens the page of what it shows:
+ * <ul>
+ * <li>the banner: Wallpaper &amp; style, as the homepage entry does
+ *     (TopLevelWallpaperPreferenceController);
+ * <li>the title of the card: Connections (PeConnectionsFragment), which leads to Network &amp;
+ *     internet and Connected devices, the two homepage entries the card replaces;
+ * <li>Wi-Fi: Internet (NetworkProviderSettings), the page of ACTION_WIFI_SETTINGS;
+ * <li>Bluetooth: the Bluetooth page with its switch (BluetoothDashboardFragment);
+ * <li>the tiles: Display and Sound &amp; vibration.
+ * </ul>
  */
 public class PeHomepageHeaderController extends BasePreferenceController
         implements LifecycleObserver, OnStart, OnStop {
     private static final String TAG = "PeHomepageHeader";
     private static final String THEME_PICKER = "com.android.wallpaper";
+    /** As the homepage entry, for the wallpaper picker to know where it was opened from. */
+    private static final String WALLPAPER_KEY = "top_level_wallpaper";
+    private static final String LAUNCHED_SETTINGS = "app_launched_settings";
     private static final String VOLUME_CHANGED_ACTION = "android.media.VOLUME_CHANGED_ACTION";
 
     /** Homepage entries the header leads to; the connectivity category is then empty. */
@@ -63,12 +82,17 @@ public class PeHomepageHeaderController extends BasePreferenceController
 
     @Nullable private View mRoot;
     @Nullable private PreferenceScreen mScreen;
+    @Nullable private PeBreathingHeroDrawable mHero;
     private boolean mRegistered;
 
     private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            updateStates();
+            if (PowerManager.ACTION_POWER_SAVE_MODE_CHANGED.equals(intent.getAction())) {
+                refreshHero();
+            } else {
+                updateStates();
+            }
         }
     };
 
@@ -90,6 +114,7 @@ public class PeHomepageHeaderController extends BasePreferenceController
             return;
         }
         mRoot = preference.findViewById(R.id.pe_home_header);
+        setUpHero();
         bindClicks();
         hideReplaced();
         updateStates();
@@ -115,10 +140,13 @@ public class PeHomepageHeaderController extends BasePreferenceController
         filter.addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED);
         filter.addAction(VOLUME_CHANGED_ACTION);
         filter.addAction(AudioManager.RINGER_MODE_CHANGED_ACTION);
-        // Protected system broadcasts only (Wi-Fi, Bluetooth, audio); they refresh the UI.
+        filter.addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED);
+        // Protected system broadcasts only (Wi-Fi, Bluetooth, audio, battery saver); they
+        // refresh the UI.
         mContext.registerReceiver(mReceiver, filter, Context.RECEIVER_EXPORTED);
         mRegistered = true;
         updateStates();
+        refreshHero();
     }
 
     @Override
@@ -141,18 +169,38 @@ public class PeHomepageHeaderController extends BasePreferenceController
         }
     }
 
+    /** The breathing background of the banner, in the Monet colors of this theme. */
+    private void setUpHero() {
+        View hero = mRoot != null ? mRoot.findViewById(R.id.pe_home_personalize) : null;
+        if (hero == null) {
+            return;
+        }
+        if (!(hero.getBackground() instanceof PeBreathingHeroDrawable)) {
+            hero.setBackground(new PeBreathingHeroDrawable(hero.getContext()));
+        }
+        mHero = (PeBreathingHeroDrawable) hero.getBackground();
+    }
+
+    private void refreshHero() {
+        if (mHero != null) {
+            mHero.refresh();
+        }
+    }
+
     private void bindClicks() {
         if (mRoot == null) {
             return;
         }
-        mRoot.findViewById(R.id.pe_home_personalize).setOnClickListener(v -> openThemePicker());
+        mRoot.findViewById(R.id.pe_home_personalize).setOnClickListener(
+                v -> openWallpaper(v.getContext()));
         mRoot.findViewById(R.id.pe_home_connections).setOnClickListener(
-                v -> open(NetworkDashboardFragment.class.getName(), R.string.pe_home_connections));
+                v -> open(PeConnectionsFragment.class.getName(), R.string.pe_home_connections));
         mRoot.findViewById(R.id.pe_home_wifi).setOnClickListener(
-                v -> open(NetworkProviderSettings.class.getName(), R.string.pe_home_wifi));
+                v -> open(NetworkProviderSettings.class.getName(),
+                        R.string.provider_internet_settings));
         mRoot.findViewById(R.id.pe_home_bluetooth).setOnClickListener(
-                v -> open(ConnectedDeviceDashboardFragment.class.getName(),
-                        R.string.connected_devices_dashboard_title));
+                v -> open(BluetoothDashboardFragment.class.getName(),
+                        R.string.bluetooth_settings_title));
         mRoot.findViewById(R.id.pe_home_display).setOnClickListener(
                 v -> open(DisplaySettings.class.getName(), R.string.pe_home_display));
         mRoot.findViewById(R.id.pe_home_sound).setOnClickListener(
@@ -167,16 +215,45 @@ public class PeHomepageHeaderController extends BasePreferenceController
                 .launch();
     }
 
-    /** Wallpaper & style (ThemePicker), or the wallpaper picker of the device. */
-    private void openThemePicker() {
+    /**
+     * Wallpaper & style, as the homepage entry opens it (TopLevelWallpaperPreferenceController):
+     * the picker the Settings configuration names, unless an admin forbids changing the
+     * wallpaper. Without that picker, ThemePicker or any wallpaper picker. Started from the
+     * context of the banner, the activity, as the homepage entry starts it from its own.
+     */
+    private void openWallpaper(Context context) {
+        RestrictedLockUtils.EnforcedAdmin admin =
+                RestrictedLockUtilsInternal.checkIfRestrictionEnforced(context,
+                        UserManager.DISALLOW_SET_WALLPAPER, UserHandle.myUserId());
+        if (admin != null) {
+            RestrictedLockUtils.sendShowAdminSupportDetailsIntent(context, admin);
+            return;
+        }
+        TopLevelWallpaperPreferenceController wallpaper =
+                new TopLevelWallpaperPreferenceController(context, WALLPAPER_KEY);
+        if (wallpaper.getAvailabilityStatus() == AVAILABLE_UNSEARCHABLE) {
+            Intent intent = new Intent().setComponent(wallpaper.getComponentName()).putExtra(
+                    context.getString(R.string.config_wallpaper_picker_launch_extra),
+                    LAUNCHED_SETTINGS);
+            if (wallpaper.areStylesAvailable()
+                    && !ActivityEmbeddingUtils.isEmbeddingActivityEnabled(context)) {
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            }
+            try {
+                context.startActivity(intent);
+                return;
+            } catch (ActivityNotFoundException e) {
+                Log.w(TAG, "Cannot open " + wallpaper.getComponentName(), e);
+            }
+        }
         Intent intent = new Intent(Intent.ACTION_SET_WALLPAPER)
                 .setPackage(THEME_PICKER)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
-            mContext.startActivity(intent);
+            context.startActivity(intent);
         } catch (ActivityNotFoundException e) {
             try {
-                mContext.startActivity(intent.setPackage(null));
+                context.startActivity(intent.setPackage(null));
             } catch (ActivityNotFoundException e2) {
                 Log.w(TAG, "No wallpaper picker", e2);
             }
