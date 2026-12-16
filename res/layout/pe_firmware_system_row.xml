@@ -4,18 +4,19 @@
 
      A row of the system card (layout/pe_firmware_header): the name and the short value on
      one line, a chevron when the row opens something, and the full value under them once
-     the row is expanded. PeFirmwareHeader fills it in. -->
+     the row is expanded. PeFirmwareHeader fills it in. The row reaches 8dp from the card
+     edges, so that its rounded highlight (pe_row_ripple) has room around the text. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
+    android:background="@drawable/pe_row_ripple"
     android:focusable="true"
     android:minHeight="48dp"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:paddingStart="4dp"
+    android:paddingStart="12dp"
     android:paddingTop="12dp"
-    android:paddingEnd="4dp"
+    android:paddingEnd="12dp"
     android:paddingBottom="12dp">
 
     <LinearLayout

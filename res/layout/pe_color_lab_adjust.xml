@@ -8,16 +8,27 @@
     android:id="@+id/pe_color_lab_adjust_frame"
     style="@style/PeColorLab.Frame">
 
-    <LinearLayout style="@style/PeColorLab.Card">
+    <!-- The switch row reaches into the card padding for its rounded highlight. -->
+    <LinearLayout
+        style="@style/PeColorLab.Card"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:id="@+id/pe_color_lab_adjust_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?android:attr/selectableItemBackground"
+            android:layout_marginStart="-12dp"
+            android:layout_marginTop="-8dp"
+            android:layout_marginEnd="-12dp"
+            android:layout_marginBottom="-8dp"
+            android:background="@drawable/pe_row_ripple"
             android:gravity="center_vertical"
-            android:minHeight="56dp"
-            android:orientation="horizontal">
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp">
 
             <LinearLayout
                 android:layout_width="0dp"
