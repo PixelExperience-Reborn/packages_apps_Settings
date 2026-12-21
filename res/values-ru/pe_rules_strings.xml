@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_rules_title">Правила</string>
+    <string name="pe_rules_keywords">правила, автоматизация, сценарии, Wi-Fi, Bluetooth, зарядка, наушники, расписание, не беспокоить, режим звонка, энергосбережение, тёмная тема</string>
+    <string name="pe_rules_summary_none">Настройки меняются сами</string>
+    <string name="pe_rules_summary_off">Все правила выключены</string>
+    <plurals name="pe_rules_summary_on">
+        <item quantity="one">Включено <xliff:g id="count">%d</xliff:g> правило</item>
+        <item quantity="few">Включено <xliff:g id="count">%d</xliff:g> правила</item>
+        <item quantity="many">Включено <xliff:g id="count">%d</xliff:g> правил</item>
+        <item quantity="other">Включено <xliff:g id="count">%d</xliff:g> правила</item>
+    </plurals>
+
+    <string name="pe_rules_intro">Настройки меняются сами, когда что-то происходит: например, при подключении к сети Wi\u2011Fi или к зарядке.</string>
+    <string name="pe_rules_list_title">Ваши правила</string>
+    <string name="pe_rules_create">Создать правило</string>
+    <string name="pe_rules_footer">Когда правило перестаёт действовать, изменённые им настройки возвращаются, если вы не поменяли их сами. Если два правила меняют одну настройку, действует то, что ниже в списке.</string>
+
+    <string name="pe_rules_new">Новое правило</string>
+    <string name="pe_rules_edit">Изменить правило</string>
+
+    <string name="pe_rules_when">Когда</string>
+    <string name="pe_rules_then">Что сделать</string>
+    <string name="pe_rules_trigger">Условие</string>
+    <string name="pe_rules_trigger_wifi">Подключение к сети Wi\u2011Fi</string>
+    <string name="pe_rules_trigger_bluetooth">Подключение к устройству Bluetooth</string>
+    <string name="pe_rules_trigger_charging">Зарядка</string>
+    <string name="pe_rules_trigger_headphones">Подключены наушники</string>
+    <string name="pe_rules_trigger_schedule">Расписание</string>
+
+    <string name="pe_rules_wifi_network">Сеть Wi\u2011Fi</string>
+    <string name="pe_rules_wifi_enter">Ввести название сети</string>
+    <string name="pe_rules_wifi_name_hint">Название сети</string>
+    <string name="pe_rules_bluetooth_device">Устройство Bluetooth</string>
+    <string name="pe_rules_bluetooth_none">Сопряжённых устройств нет. Включите Bluetooth и подключите устройство в разделе «Подключенные устройства».</string>
+    <string name="pe_rules_choose">Выбрать</string>
+
+    <string name="pe_rules_start">Начало</string>
+    <string name="pe_rules_end">Конец</string>
+    <string name="pe_rules_end_next_day"><xliff:g id="time">%s</xliff:g> следующего дня</string>
+    <string name="pe_rules_days">Дни</string>
+    <string name="pe_rules_days_every">Каждый день</string>
+    <string name="pe_rules_days_weekdays">По будням</string>
+    <string name="pe_rules_days_weekends">По выходным</string>
+    <string name="pe_rules_days_none">Выберите хотя бы один день</string>
+
+    <string name="pe_rules_title_connected">Подключение к <xliff:g id="name">%s</xliff:g></string>
+    <string name="pe_rules_title_schedule"><xliff:g id="start">%1$s</xliff:g> \u2013 <xliff:g id="end">%2$s</xliff:g> · <xliff:g id="days">%3$s</xliff:g></string>
+    <string name="pe_rules_incomplete">Не готово: выберите, что изменить</string>
+
+    <string name="pe_rules_action_ringer">Режим звонка</string>
+    <string name="pe_rules_action_dnd">Не беспокоить</string>
+    <string name="pe_rules_action_battery_saver">Энергосбережение</string>
+    <string name="pe_rules_action_dark_theme">Тёмная тема</string>
+    <string name="pe_rules_action_auto_rotate">Автоповорот экрана</string>
+    <string name="pe_rules_action_media_volume">Громкость мультимедиа</string>
+
+    <string name="pe_rules_no_change">Не менять</string>
+    <string name="pe_rules_turn_on">Включить</string>
+    <string name="pe_rules_turn_off">Выключить</string>
+    <string name="pe_rules_ringer_sound">Звук</string>
+    <string name="pe_rules_ringer_vibrate">Вибрация</string>
+    <string name="pe_rules_ringer_silent">Без звука</string>
+    <string name="pe_rules_volume_mute">Без звука</string>
+    <string name="pe_rules_percent"><xliff:g id="percent">%d</xliff:g>\u00a0%%</string>
+
+    <string name="pe_rules_does_ringer_sound">Звук включён</string>
+    <string name="pe_rules_does_on"><xliff:g id="setting">%s</xliff:g>: вкл.</string>
+    <string name="pe_rules_does_off"><xliff:g id="setting">%s</xliff:g>: выкл.</string>
+    <string name="pe_rules_does_volume">Громкость мультимедиа <xliff:g id="percent">%d</xliff:g>\u00a0%%</string>
+    <string name="pe_rules_separator">" · "</string>
+    <string name="pe_rules_list_separator">", "</string>
+
+    <string name="pe_rules_restore">Возвращать настройки</string>
+    <string name="pe_rules_restore_summary">Когда правило перестаёт действовать, вернуть изменённые настройки как было</string>
+    <string name="pe_rules_delete">Удалить правило</string>
+    <string name="pe_rules_delete_title">Удалить правило?</string>
+    <string name="pe_rules_delete_message">Если правило сейчас действует, оно остановится.</string>
+    <string name="pe_rules_hint">Выберите, когда срабатывает правило, и хотя бы одно действие. Правило сохранится, когда будет готово.</string>
+    <string name="pe_rules_not_saved">Правило не сохранено: оно пока ничего не меняет</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Side padding of the field in the network name dialog of Rules. -->
+    <dimen name="pe_rules_dialog_padding">24dp</dimen>
+</resources>

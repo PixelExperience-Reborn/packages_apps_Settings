@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- System > Rules (system/rules): settings that change when something happens. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The entry in System, under Automation & Intelligence. [CHAR LIMIT=30] -->
+    <string name="pe_rules_title">Rules</string>
+    <!-- Search keywords for Rules. -->
+    <string name="pe_rules_keywords">rules, automation, routine, Wi-Fi, Bluetooth, charging, headphones, schedule, Do Not Disturb, ringer, battery saver, dark theme</string>
+    <!-- Summary of the entry when there are no rules. -->
+    <string name="pe_rules_summary_none">Change settings automatically</string>
+    <!-- Summary of the entry when every rule is off. -->
+    <string name="pe_rules_summary_off">All rules are off</string>
+    <!-- Summary of the entry: how many rules are on. -->
+    <plurals name="pe_rules_summary_on">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> rule on</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> rules on</item>
+    </plurals>
+
+    <string name="pe_rules_intro">Change settings automatically when something happens, like connecting to a Wi\u2011Fi network or plugging in your phone.</string>
+    <string name="pe_rules_list_title">Your rules</string>
+    <string name="pe_rules_create">Create rule</string>
+    <string name="pe_rules_footer">When a rule stops, the settings it changed go back, unless you changed them yourself while it ran. If two rules change the same setting, the one lower in the list wins.</string>
+
+    <!-- Titles of the rule screen. [CHAR LIMIT=30] -->
+    <string name="pe_rules_new">New rule</string>
+    <string name="pe_rules_edit">Edit rule</string>
+
+    <string name="pe_rules_when">When</string>
+    <string name="pe_rules_then">Then</string>
+    <string name="pe_rules_trigger">Trigger</string>
+    <string name="pe_rules_trigger_wifi">Connected to a Wi\u2011Fi network</string>
+    <string name="pe_rules_trigger_bluetooth">Connected to a Bluetooth device</string>
+    <string name="pe_rules_trigger_charging">Charging</string>
+    <string name="pe_rules_trigger_headphones">Headphones connected</string>
+    <string name="pe_rules_trigger_schedule">Schedule</string>
+
+    <string name="pe_rules_wifi_network">Wi\u2011Fi network</string>
+    <string name="pe_rules_wifi_enter">Enter network name</string>
+    <string name="pe_rules_wifi_name_hint">Network name</string>
+    <string name="pe_rules_bluetooth_device">Bluetooth device</string>
+    <string name="pe_rules_bluetooth_none">No paired devices found. Turn on Bluetooth and pair a device in Connected devices first.</string>
+    <!-- Summary of a row that still needs a choice. -->
+    <string name="pe_rules_choose">Choose</string>
+
+    <string name="pe_rules_start">Start</string>
+    <string name="pe_rules_end">End</string>
+    <!-- End of a schedule that runs past midnight, e.g. "7:00 AM next day". -->
+    <string name="pe_rules_end_next_day"><xliff:g id="time">%s</xliff:g> next day</string>
+    <string name="pe_rules_days">Days</string>
+    <string name="pe_rules_days_every">Every day</string>
+    <string name="pe_rules_days_weekdays">Weekdays</string>
+    <string name="pe_rules_days_weekends">Weekends</string>
+    <string name="pe_rules_days_none">Choose at least one day</string>
+
+    <!-- Title of a rule row, e.g. "Connected to Home". -->
+    <string name="pe_rules_title_connected">Connected to <xliff:g id="name">%s</xliff:g></string>
+    <!-- Title of a schedule rule row, e.g. "10:00 PM – 7:00 AM · Every day". -->
+    <string name="pe_rules_title_schedule"><xliff:g id="start">%1$s</xliff:g> \u2013 <xliff:g id="end">%2$s</xliff:g> · <xliff:g id="days">%3$s</xliff:g></string>
+    <!-- Summary of a rule that has nothing to change yet. -->
+    <string name="pe_rules_incomplete">Not finished: choose what the rule changes</string>
+
+    <string name="pe_rules_action_ringer">Ringer</string>
+    <string name="pe_rules_action_dnd">Do Not Disturb</string>
+    <string name="pe_rules_action_battery_saver">Battery Saver</string>
+    <string name="pe_rules_action_dark_theme">Dark theme</string>
+    <string name="pe_rules_action_auto_rotate">Auto-rotate</string>
+    <string name="pe_rules_action_media_volume">Media volume</string>
+
+    <string name="pe_rules_no_change">Don\u2019t change</string>
+    <string name="pe_rules_turn_on">Turn on</string>
+    <string name="pe_rules_turn_off">Turn off</string>
+    <string name="pe_rules_ringer_sound">Sound</string>
+    <string name="pe_rules_ringer_vibrate">Vibrate</string>
+    <string name="pe_rules_ringer_silent">Silent</string>
+    <string name="pe_rules_volume_mute">Mute</string>
+    <!-- A volume, e.g. "50%". -->
+    <string name="pe_rules_percent"><xliff:g id="percent">%d</xliff:g>%%</string>
+
+    <!-- What a rule does, in the summary of its row. -->
+    <string name="pe_rules_does_ringer_sound">Sound on</string>
+    <!-- e.g. "Do Not Disturb on". -->
+    <string name="pe_rules_does_on"><xliff:g id="setting">%s</xliff:g> on</string>
+    <!-- e.g. "Auto-rotate off". -->
+    <string name="pe_rules_does_off"><xliff:g id="setting">%s</xliff:g> off</string>
+    <string name="pe_rules_does_volume">Media volume <xliff:g id="percent">%d</xliff:g>%%</string>
+    <string name="pe_rules_separator">" · "</string>
+    <string name="pe_rules_list_separator">", "</string>
+
+    <string name="pe_rules_restore">Put settings back</string>
+    <string name="pe_rules_restore_summary">When the rule stops, return the settings it changed to how they were</string>
+    <string name="pe_rules_delete">Delete rule</string>
+    <string name="pe_rules_delete_title">Delete this rule?</string>
+    <string name="pe_rules_delete_message">If the rule is running, it stops now.</string>
+    <string name="pe_rules_hint">Choose when the rule runs and at least one thing it changes. The rule is saved once it\u2019s ready.</string>
+    <!-- Toast when leaving a new rule that isn't finished. -->
+    <string name="pe_rules_not_saved">Rule not saved: it changes nothing yet</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Rules: a trigger (ring) leading by an arrow to a setting (square). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M7,3.5a3.5,3.5 0,1 1,0 7a3.5,3.5 0,1 1,0 -7zM7,5a2,2 0,1 0,0 4a2,2 0,1 0,0 -4z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M6.25,10.5h1.5v5.75h3.25v1.5h-4.75z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M10.5,14.5l2.5,2.5l-2.5,2.5z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M15,13.5h4a1.5,1.5 0,0 1,1.5 1.5v4a1.5,1.5 0,0 1,-1.5 1.5h-4a1.5,1.5 0,0 1,-1.5 -1.5v-4a1.5,1.5 0,0 1,1.5 -1.5zM15,15v4h4v-4z" />
+</vector>

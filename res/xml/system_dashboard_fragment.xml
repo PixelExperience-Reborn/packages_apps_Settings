@@ -141,6 +141,16 @@
         android:title="@string/automation_intelligence_category_title"
         android:order="-370"
         settings:controller="com.android.settings.widget.SystemCategoryController">
+
+        <!-- PixelExperience: rules that change settings when something happens. -->
+        <Preference
+            android:key="pe_rules"
+            android:title="@string/pe_rules_title"
+            android:icon="@drawable/pe_ic_rules"
+            android:fragment="com.android.settings.system.rules.PeRulesSettings"
+            settings:keywords="@string/pe_rules_keywords"
+            settings:controller="com.android.settings.system.rules.PeRulesPreferenceController"/>
+
     </PreferenceCategory>
 
     <PreferenceCategory
