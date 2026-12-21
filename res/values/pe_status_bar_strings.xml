@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- System > Status bar (system/statusbar). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_status_bar_title">Status bar</string>
+    <!-- Summary of the Status bar entry, e.g. "Notification icons: All". -->
+    <string name="pe_status_bar_summary">Notification icons: <xliff:g id="mode" example="All">%1$s</xliff:g></string>
+    <string name="pe_status_bar_notification_icons">Notification icons</string>
+    <string name="pe_status_bar_notification_icons_all">All</string>
+    <string name="pe_status_bar_notification_icons_all_summary">Show icons for all notifications</string>
+    <string name="pe_status_bar_notification_icons_priority">Priority only</string>
+    <string name="pe_status_bar_notification_icons_priority_summary">Hide icons for silent notifications</string>
+    <string name="pe_status_bar_notification_icons_none">None</string>
+    <string name="pe_status_bar_notification_icons_none_summary">Don\u2019t show notification icons</string>
+    <string name="pe_status_bar_system_icons">System icons</string>
+    <string name="pe_status_bar_mute">Mute</string>
+    <string name="pe_status_bar_mute_summary">Show an icon when the ringer is silent</string>
+    <string name="pe_status_bar_vibrate">Vibrate</string>
+    <string name="pe_status_bar_vibrate_summary">Show an icon when the ringer is set to vibrate</string>
+    <string name="pe_status_bar_keywords">status bar, icons, notification icons, mute, silent, vibrate, battery percentage</string>
+</resources>

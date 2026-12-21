@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_status_bar_title">Строка состояния</string>
+    <string name="pe_status_bar_summary">Значки уведомлений: <xliff:g id="mode" example="Все">%1$s</xliff:g></string>
+    <string name="pe_status_bar_notification_icons">Значки уведомлений</string>
+    <string name="pe_status_bar_notification_icons_all">Все</string>
+    <string name="pe_status_bar_notification_icons_all_summary">Показывать значки всех уведомлений</string>
+    <string name="pe_status_bar_notification_icons_priority">Только приоритетные</string>
+    <string name="pe_status_bar_notification_icons_priority_summary">Не показывать значки беззвучных уведомлений</string>
+    <string name="pe_status_bar_notification_icons_none">Нет</string>
+    <string name="pe_status_bar_notification_icons_none_summary">Не показывать значки уведомлений</string>
+    <string name="pe_status_bar_system_icons">Системные значки</string>
+    <string name="pe_status_bar_mute">Без звука</string>
+    <string name="pe_status_bar_mute_summary">Значок, когда звонок выключен</string>
+    <string name="pe_status_bar_vibrate">Вибрация</string>
+    <string name="pe_status_bar_vibrate_summary">Значок, когда звонок в режиме вибрации</string>
+    <string name="pe_status_bar_keywords">строка состояния, значки, значки уведомлений, без звука, вибрация, процент заряда</string>
+</resources>

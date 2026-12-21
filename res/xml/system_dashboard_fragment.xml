@@ -155,6 +155,15 @@
             android:fragment="com.android.settings.datetime.DateTimeSettings"
             settings:controller="com.android.settings.datetime.DateTimePreferenceController"/>
 
+        <!-- PixelExperience: notification and system icons of the status bar. -->
+        <Preference
+            android:key="pe_status_bar_settings"
+            android:title="@string/pe_status_bar_title"
+            android:icon="@drawable/pe_ic_status_bar"
+            android:fragment="com.android.settings.system.statusbar.PeStatusBarSettings"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarPreferenceController"/>
+
         <Preference
             android:key="system_multiuser"
             android:title="@string/user_settings_title"
