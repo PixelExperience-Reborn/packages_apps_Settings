@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_pause_point_settings"
+    android:title="@string/pe_pause_point_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="pe_pause_point_intro"
+        android:title="@string/pe_pause_point_intro"
+        settings:searchable="false"/>
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="pe_pause_point_enabled"
+        android:title="@string/pe_pause_point_use"
+        settings:keywords="@string/pe_pause_point_keywords"
+        settings:controller="com.android.settings.pausepoint.PePausePointSwitchController"/>
+
+    <Preference
+        android:key="pe_pause_point_apps"
+        android:title="@string/pe_pause_point_apps_title"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.pausepoint.PePausePointAppsFragment"
+        settings:controller="com.android.settings.pausepoint.PePausePointSummaryController"/>
+
+    <Preference
+        android:key="pe_pause_point_types"
+        android:title="@string/pe_pause_point_types_title"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.pausepoint.PePausePointTypesFragment"
+        settings:controller="com.android.settings.pausepoint.PePausePointSummaryController"/>
+
+    <Preference
+        android:key="pe_pause_point_reflections"
+        android:title="@string/pe_pause_point_reflections_title"
+        android:summary="@string/summary_placeholder"
+        android:fragment="com.android.settings.pausepoint.PePausePointReflectionsFragment"
+        settings:controller="com.android.settings.pausepoint.PePausePointSummaryController"/>
+</PreferenceScreen>

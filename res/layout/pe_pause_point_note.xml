@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:hint="@string/pe_pause_point_reflect_note_hint"
+    app:counterEnabled="true"
+    app:counterMaxLength="280">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/pe_pause_point_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLength="280"
+        android:maxLines="4"/>
+</com.google.android.material.textfield.TextInputLayout>

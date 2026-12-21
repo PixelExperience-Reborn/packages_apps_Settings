@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<!-- An hourglass: the time spent in an app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M6,2h12v5.17L13.41,12 18,16.83V22H6v-5.17L10.59,12 6,7.17V2zM8,4v2.34L12,10.5l4,-4.16V4H8zM12,13.5l-4,4.16V20h8v-2.34L12,13.5z"/>
+</vector>

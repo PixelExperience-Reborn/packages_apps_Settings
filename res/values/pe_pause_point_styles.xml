@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The pause point screen: full screen, Material 3 with the wallpaper colors. -->
+    <style name="Theme.PePausePoint" parent="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

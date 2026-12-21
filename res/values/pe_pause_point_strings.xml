@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Settings -->
+    <string name="pe_pause_point_title">Pause point</string>
+    <string name="pe_pause_point_keywords">pause, digital wellbeing, focus, screen time, break, mindful</string>
+    <string name="pe_pause_point_intro">Take a moment before opening the apps that pull you in. Each time one of them opens, a short pause comes first, and you decide whether to go on.</string>
+    <string name="pe_pause_point_use">Use pause point</string>
+    <string name="pe_pause_point_off">Off</string>
+    <plurals name="pe_pause_point_on_apps">
+        <item quantity="one">On · <xliff:g id="count">%d</xliff:g> app</item>
+        <item quantity="other">On · <xliff:g id="count">%d</xliff:g> apps</item>
+    </plurals>
+    <string name="pe_pause_point_apps_title">Select apps</string>
+    <string name="pe_pause_point_apps_intro">A pause point shows before these apps open</string>
+    <string name="pe_pause_point_apps_none">No apps selected</string>
+    <plurals name="pe_pause_point_apps_count">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> app selected</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> apps selected</item>
+    </plurals>
+    <string name="pe_pause_point_types_title">Choose pause points</string>
+    <string name="pe_pause_point_types_none">None chosen</string>
+    <string name="pe_pause_point_types_footer">Each time, one of the chosen pause points shows at random. Remind and Divert show once you add a photo or apps.</string>
+    <string name="pe_pause_point_list_separator">, </string>
+
+    <string name="pe_pause_point_breathe">Breathe</string>
+    <string name="pe_pause_point_breathe_summary">Take a couple of slow breaths</string>
+    <string name="pe_pause_point_remind">Remind</string>
+    <string name="pe_pause_point_remind_summary">See a photo of what matters to you</string>
+    <string name="pe_pause_point_remind_needs_photo">Add a photo to use it</string>
+    <string name="pe_pause_point_divert">Divert</string>
+    <string name="pe_pause_point_divert_summary">Open another app instead</string>
+    <string name="pe_pause_point_divert_needs_apps">Pick apps to use it</string>
+    <string name="pe_pause_point_plan">Plan</string>
+    <string name="pe_pause_point_plan_summary">Decide how long to stay; the pause comes back when the time is up</string>
+    <string name="pe_pause_point_reflect">Reflect</string>
+    <string name="pe_pause_point_reflect_summary">Notice how you feel before you go on</string>
+
+    <string name="pe_pause_point_remind_choose">Choose photo</string>
+    <string name="pe_pause_point_remind_change">Change photo</string>
+    <string name="pe_pause_point_remind_remove">Remove photo</string>
+    <string name="pe_pause_point_remind_message">Message</string>
+    <string name="pe_pause_point_remind_default_message">Remember what matters to you</string>
+    <string name="pe_pause_point_remind_photo_description">Your Remind photo</string>
+    <string name="pe_pause_point_remind_failed">Couldn\'t use this photo</string>
+    <string name="pe_pause_point_remind_footer">A copy of the photo is kept on this phone only, for the pause point.</string>
+
+    <string name="pe_pause_point_divert_intro">Apps to offer instead</string>
+    <string name="pe_pause_point_divert_footer">Pick up to 4 apps, like a book, a language or a music app. Apps that pause aren\'t listed.</string>
+    <plurals name="pe_pause_point_divert_max">
+        <item quantity="one">You can pick up to <xliff:g id="count">%d</xliff:g> app</item>
+        <item quantity="other">You can pick up to <xliff:g id="count">%d</xliff:g> apps</item>
+    </plurals>
+
+    <string name="pe_pause_point_reflections_title">Reflections</string>
+    <string name="pe_pause_point_reflections_none">Nothing saved yet</string>
+    <plurals name="pe_pause_point_reflections_count">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> saved</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> saved</item>
+    </plurals>
+    <string name="pe_pause_point_reflections_note">Note</string>
+    <string name="pe_pause_point_reflections_opened">Opened <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_reflections_not_opened">Didn\'t open <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_reflections_clear">Clear all</string>
+    <string name="pe_pause_point_reflections_clear_title">Clear all reflections?</string>
+    <string name="pe_pause_point_reflections_clear_message">Your saved feelings and notes will be deleted from this phone.</string>
+    <string name="pe_pause_point_reflections_footer">What you note on the Reflect pause point stays on this phone and is never shared.</string>
+
+    <!-- The pause point screen -->
+    <string name="pe_pause_point_settings_description">Pause point settings</string>
+    <string name="pe_pause_point_usage_under_minute">Under 1 min today</string>
+    <plurals name="pe_pause_point_usage_minutes">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> min today</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> mins today</item>
+    </plurals>
+    <string name="pe_pause_point_dont_open">Don\'t open</string>
+    <string name="pe_pause_point_open">Open</string>
+
+    <string name="pe_pause_point_breathe_title">Take a breath</string>
+    <string name="pe_pause_point_breathe_in">Breathe in…</string>
+    <string name="pe_pause_point_breathe_out">Breathe out…</string>
+    <string name="pe_pause_point_breathe_slowly">Take a couple of slow breaths</string>
+    <string name="pe_pause_point_breathe_done">Do you still want to open it?</string>
+
+    <string name="pe_pause_point_divert_title">Something else instead?</string>
+    <string name="pe_pause_point_divert_subtitle">Open one of these instead of <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_divert_open">Open <xliff:g id="app">%1$s</xliff:g></string>
+
+    <string name="pe_pause_point_plan_title">How long do you plan to spend in <xliff:g id="app">%1$s</xliff:g>?</string>
+    <string name="pe_pause_point_plan_subtitle">You\'ll get a pause when the time is up</string>
+    <plurals name="pe_pause_point_minutes">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> min</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> min</item>
+    </plurals>
+    <plurals name="pe_pause_point_plan_open">
+        <item quantity="one">Open for <xliff:g id="count">%d</xliff:g> min</item>
+        <item quantity="other">Open for <xliff:g id="count">%d</xliff:g> min</item>
+    </plurals>
+
+    <string name="pe_pause_point_reflect_title">How are you feeling?</string>
+    <string name="pe_pause_point_reflect_subtitle">Before you open <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_reflect_note_hint">Add a note (optional)</string>
+    <string name="pe_pause_point_feeling_curious">Curious</string>
+    <string name="pe_pause_point_feeling_tired">Tired</string>
+    <string name="pe_pause_point_feeling_social">Social</string>
+    <string name="pe_pause_point_feeling_lonely">Lonely</string>
+    <string name="pe_pause_point_feeling_inspired">Inspired</string>
+    <string name="pe_pause_point_feeling_stressed">Stressed</string>
+    <string name="pe_pause_point_feeling_productive">Productive</string>
+
+    <plurals name="pe_pause_point_time_up_title">
+        <item quantity="one">Your <xliff:g id="count">%d</xliff:g> minute is up</item>
+        <item quantity="other">Your <xliff:g id="count">%d</xliff:g> minutes are up</item>
+    </plurals>
+    <plurals name="pe_pause_point_time_up_subtitle">
+        <item quantity="one">You planned <xliff:g id="count">%1$d</xliff:g> minute in <xliff:g id="app">%2$s</xliff:g></item>
+        <item quantity="other">You planned <xliff:g id="count">%1$d</xliff:g> minutes in <xliff:g id="app">%2$s</xliff:g></item>
+    </plurals>
+    <string name="pe_pause_point_close_app">Close <xliff:g id="app">%1$s</xliff:g></string>
+    <plurals name="pe_pause_point_more_time">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> more minute</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> more minutes</item>
+    </plurals>
+</resources>

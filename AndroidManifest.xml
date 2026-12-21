@@ -6280,5 +6280,25 @@
 
         <!-- This is the longest AndroidManifest.xml ever. -->
 
+        <!-- Pause point: shown by the system instead of an app the user picked, before it
+             opens (frameworks/base PausePointService), and again when a planned time is up.
+             Only the system starts it, so it is not exported. -->
+        <activity
+            android:name=".pausepoint.PePausePointActivity"
+            android:exported="false"
+            android:directBootAware="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.android.settings.pausepoint"
+            android:launchMode="standard"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.PePausePoint"/>
+
+        <receiver
+            android:name=".pausepoint.PePausePointTimeUpReceiver"
+            android:exported="false"
+            android:directBootAware="false"/>
     </application>
 </manifest>

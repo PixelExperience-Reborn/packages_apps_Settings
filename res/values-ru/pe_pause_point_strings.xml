@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: PixelExperience-Reborn
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_pause_point_title">Пауза перед открытием</string>
+    <string name="pe_pause_point_keywords">пауза, цифровое благополучие, фокус, экранное время, перерыв, осознанность</string>
+    <string name="pe_pause_point_intro">Остановитесь на секунду перед приложениями, которые затягивают. Каждый раз перед их открытием появляется короткая пауза, и вы сами решаете, продолжать ли.</string>
+    <string name="pe_pause_point_use">Использовать паузу</string>
+    <string name="pe_pause_point_off">Выкл.</string>
+    <plurals name="pe_pause_point_on_apps">
+        <item quantity="one">Вкл. · <xliff:g id="count">%d</xliff:g> приложение</item>
+        <item quantity="few">Вкл. · <xliff:g id="count">%d</xliff:g> приложения</item>
+        <item quantity="many">Вкл. · <xliff:g id="count">%d</xliff:g> приложений</item>
+        <item quantity="other">Вкл. · <xliff:g id="count">%d</xliff:g> приложения</item>
+    </plurals>
+    <string name="pe_pause_point_apps_title">Выбрать приложения</string>
+    <string name="pe_pause_point_apps_intro">Перед открытием этих приложений появится пауза</string>
+    <string name="pe_pause_point_apps_none">Приложения не выбраны</string>
+    <plurals name="pe_pause_point_apps_count">
+        <item quantity="one">Выбрано <xliff:g id="count">%d</xliff:g> приложение</item>
+        <item quantity="few">Выбрано <xliff:g id="count">%d</xliff:g> приложения</item>
+        <item quantity="many">Выбрано <xliff:g id="count">%d</xliff:g> приложений</item>
+        <item quantity="other">Выбрано <xliff:g id="count">%d</xliff:g> приложения</item>
+    </plurals>
+    <string name="pe_pause_point_types_title">Выбрать паузы</string>
+    <string name="pe_pause_point_types_none">Ничего не выбрано</string>
+    <string name="pe_pause_point_types_footer">Каждый раз случайно показывается одна из выбранных пауз. «Напоминание» и «Переключиться» появятся, когда вы добавите фото или приложения.</string>
+    <string name="pe_pause_point_list_separator">, </string>
+
+    <string name="pe_pause_point_breathe">Дыхание</string>
+    <string name="pe_pause_point_breathe_summary">Сделайте пару медленных вдохов</string>
+    <string name="pe_pause_point_remind">Напоминание</string>
+    <string name="pe_pause_point_remind_summary">Фото того, что для вас важно</string>
+    <string name="pe_pause_point_remind_needs_photo">Добавьте фото, чтобы использовать</string>
+    <string name="pe_pause_point_divert">Переключиться</string>
+    <string name="pe_pause_point_divert_summary">Открыть вместо него другое приложение</string>
+    <string name="pe_pause_point_divert_needs_apps">Выберите приложения, чтобы использовать</string>
+    <string name="pe_pause_point_plan">План</string>
+    <string name="pe_pause_point_plan_summary">Решите, сколько времени провести; когда оно выйдет, пауза появится снова</string>
+    <string name="pe_pause_point_reflect">Прислушаться к себе</string>
+    <string name="pe_pause_point_reflect_summary">Отметьте, как вы себя чувствуете, прежде чем продолжить</string>
+
+    <string name="pe_pause_point_remind_choose">Выбрать фото</string>
+    <string name="pe_pause_point_remind_change">Заменить фото</string>
+    <string name="pe_pause_point_remind_remove">Удалить фото</string>
+    <string name="pe_pause_point_remind_message">Подпись</string>
+    <string name="pe_pause_point_remind_default_message">Вспомните, что для вас важно</string>
+    <string name="pe_pause_point_remind_photo_description">Фото для напоминания</string>
+    <string name="pe_pause_point_remind_failed">Не удалось использовать это фото</string>
+    <string name="pe_pause_point_remind_footer">Копия фото хранится только на этом телефоне и нужна только для паузы.</string>
+
+    <string name="pe_pause_point_divert_intro">Что предложить вместо</string>
+    <string name="pe_pause_point_divert_footer">Выберите до 4 приложений, например книги, изучение языка или музыку. Приложения с паузой здесь не показываются.</string>
+    <plurals name="pe_pause_point_divert_max">
+        <item quantity="one">Можно выбрать не больше <xliff:g id="count">%d</xliff:g> приложения</item>
+        <item quantity="few">Можно выбрать не больше <xliff:g id="count">%d</xliff:g> приложений</item>
+        <item quantity="many">Можно выбрать не больше <xliff:g id="count">%d</xliff:g> приложений</item>
+        <item quantity="other">Можно выбрать не больше <xliff:g id="count">%d</xliff:g> приложения</item>
+    </plurals>
+
+    <string name="pe_pause_point_reflections_title">Мои заметки</string>
+    <string name="pe_pause_point_reflections_none">Пока ничего нет</string>
+    <plurals name="pe_pause_point_reflections_count">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> заметка</item>
+        <item quantity="few"><xliff:g id="count">%d</xliff:g> заметки</item>
+        <item quantity="many"><xliff:g id="count">%d</xliff:g> заметок</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> заметки</item>
+    </plurals>
+    <string name="pe_pause_point_reflections_note">Заметка</string>
+    <string name="pe_pause_point_reflections_opened">Открыто: <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_reflections_not_opened">Не открыто: <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="pe_pause_point_reflections_clear">Очистить всё</string>
+    <string name="pe_pause_point_reflections_clear_title">Удалить все заметки?</string>
+    <string name="pe_pause_point_reflections_clear_message">Отмеченные чувства и заметки будут удалены с этого телефона.</string>
+    <string name="pe_pause_point_reflections_footer">То, что вы отмечаете в паузе «Прислушаться к себе», хранится только на этом телефоне и никуда не передаётся.</string>
+
+    <string name="pe_pause_point_settings_description">Настройки паузы</string>
+    <string name="pe_pause_point_usage_under_minute">Меньше минуты сегодня</string>
+    <plurals name="pe_pause_point_usage_minutes">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> мин сегодня</item>
+        <item quantity="few"><xliff:g id="count">%d</xliff:g> мин сегодня</item>
+        <item quantity="many"><xliff:g id="count">%d</xliff:g> мин сегодня</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> мин сегодня</item>
+    </plurals>
+    <string name="pe_pause_point_dont_open">Не открывать</string>
+    <string name="pe_pause_point_open">Открыть</string>
+
+    <string name="pe_pause_point_breathe_title">Сделайте вдох</string>
+    <string name="pe_pause_point_breathe_in">Вдох…</string>
+    <string name="pe_pause_point_breathe_out">Выдох…</string>
+    <string name="pe_pause_point_breathe_slowly">Сделайте пару медленных вдохов</string>
+    <string name="pe_pause_point_breathe_done">Всё ещё хотите открыть?</string>
+
+    <string name="pe_pause_point_divert_title">Может, что-то другое?</string>
+    <string name="pe_pause_point_divert_subtitle">Откройте одно из этих приложений вместо «<xliff:g id="app">%1$s</xliff:g>»</string>
+    <string name="pe_pause_point_divert_open">Открыть «<xliff:g id="app">%1$s</xliff:g>»</string>
+
+    <string name="pe_pause_point_plan_title">Сколько времени вы планируете провести в «<xliff:g id="app">%1$s</xliff:g>»?</string>
+    <string name="pe_pause_point_plan_subtitle">Когда время выйдет, появится пауза</string>
+    <plurals name="pe_pause_point_minutes">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="few"><xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="many"><xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> мин</item>
+    </plurals>
+    <plurals name="pe_pause_point_plan_open">
+        <item quantity="one">Открыть на <xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="few">Открыть на <xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="many">Открыть на <xliff:g id="count">%d</xliff:g> мин</item>
+        <item quantity="other">Открыть на <xliff:g id="count">%d</xliff:g> мин</item>
+    </plurals>
+
+    <string name="pe_pause_point_reflect_title">Как вы себя чувствуете?</string>
+    <string name="pe_pause_point_reflect_subtitle">Перед тем как открыть «<xliff:g id="app">%1$s</xliff:g>»</string>
+    <string name="pe_pause_point_reflect_note_hint">Заметка (необязательно)</string>
+    <string name="pe_pause_point_feeling_curious">Любопытство</string>
+    <string name="pe_pause_point_feeling_tired">Усталость</string>
+    <string name="pe_pause_point_feeling_social">Хочу общения</string>
+    <string name="pe_pause_point_feeling_lonely">Одиночество</string>
+    <string name="pe_pause_point_feeling_inspired">Вдохновение</string>
+    <string name="pe_pause_point_feeling_stressed">Стресс</string>
+    <string name="pe_pause_point_feeling_productive">Продуктивность</string>
+
+    <plurals name="pe_pause_point_time_up_title">
+        <item quantity="one">Ваша <xliff:g id="count">%d</xliff:g> минута прошла</item>
+        <item quantity="few">Ваши <xliff:g id="count">%d</xliff:g> минуты прошли</item>
+        <item quantity="many">Ваши <xliff:g id="count">%d</xliff:g> минут прошли</item>
+        <item quantity="other">Ваши <xliff:g id="count">%d</xliff:g> минуты прошли</item>
+    </plurals>
+    <plurals name="pe_pause_point_time_up_subtitle">
+        <item quantity="one">Вы планировали <xliff:g id="count">%1$d</xliff:g> минуту в «<xliff:g id="app">%2$s</xliff:g>»</item>
+        <item quantity="few">Вы планировали <xliff:g id="count">%1$d</xliff:g> минуты в «<xliff:g id="app">%2$s</xliff:g>»</item>
+        <item quantity="many">Вы планировали <xliff:g id="count">%1$d</xliff:g> минут в «<xliff:g id="app">%2$s</xliff:g>»</item>
+        <item quantity="other">Вы планировали <xliff:g id="count">%1$d</xliff:g> минуты в «<xliff:g id="app">%2$s</xliff:g>»</item>
+    </plurals>
+    <string name="pe_pause_point_close_app">Закрыть «<xliff:g id="app">%1$s</xliff:g>»</string>
+    <plurals name="pe_pause_point_more_time">
+        <item quantity="one">Ещё <xliff:g id="count">%d</xliff:g> минута</item>
+        <item quantity="few">Ещё <xliff:g id="count">%d</xliff:g> минуты</item>
+        <item quantity="many">Ещё <xliff:g id="count">%d</xliff:g> минут</item>
+        <item quantity="other">Ещё <xliff:g id="count">%d</xliff:g> минуты</item>
+    </plurals>
+</resources>

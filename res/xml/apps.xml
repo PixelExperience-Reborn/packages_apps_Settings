@@ -75,6 +75,16 @@
             android:targetPackage="${applicationId}"/>
     </Preference>
 
+    <!-- Pause point before the apps the user picked open. -->
+    <Preference
+        android:key="pe_pause_point"
+        android:title="@string/pe_pause_point_title"
+        android:summary="@string/summary_placeholder"
+        android:order="-994"
+        android:fragment="com.android.settings.pausepoint.PePausePointSettings"
+        settings:keywords="@string/pe_pause_point_keywords"
+        settings:controller="com.android.settings.pausepoint.PePausePointSummaryController"/>
+
     <PreferenceCategory
         android:key="dashboard_tile_placeholder"
         android:order="10"/>
