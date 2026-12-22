@@ -12,8 +12,7 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settings.notification.NotificationBackend;
 
 /**
- * The Status bar entry of System and of Notifications. Its summary names which notification icons
- * the status bar shows.
+ * The Status bar entry of System. Its summary names which notification icons the status bar shows.
  */
 public class PeStatusBarPreferenceController extends BasePreferenceController {
 

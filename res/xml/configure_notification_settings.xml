@@ -59,24 +59,6 @@
             android:order="4"
             android:title="@string/notification_bundle_title"
             settings:controller="com.android.settings.notification.BundlePreferenceController" />
-
-        <!-- PixelExperience: the notification icons of the status bar, which replace the
-             "Hide silent notifications in status bar" switch. -->
-        <Preference
-            android:key="pe_status_bar_notification_settings"
-            android:order="5"
-            android:title="@string/pe_status_bar_title"
-            android:fragment="com.android.settings.system.statusbar.PeStatusBarSettings"
-            settings:controller="com.android.settings.system.statusbar.PeStatusBarPreferenceController" />
-
-        <!-- PixelExperience: colour app icons for the notification icons of the status bar. -->
-        <SwitchPreferenceCompat
-            android:key="pe_colored_notification_icons"
-            android:order="6"
-            android:title="@string/pe_colored_notification_icons_title"
-            android:summary="@string/pe_colored_notification_icons_summary"
-            settings:keywords="@string/pe_colored_notification_icons_keywords"
-            settings:controller="com.android.settings.system.statusbar.PeColoredNotificationIconsController" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -26,8 +26,7 @@ import com.android.settingslib.core.lifecycle.events.OnStop;
  * Colour notification icons: every notification icon of the status bar is a colour rounded square
  * tile, the icon of the app that posted it or its small icon on a tile of its colour, instead of
  * the monochrome small icon (Settings.Secure.STATUS_BAR_COLORED_NOTIFICATION_ICONS, off by
- * default). Shown in Notifications
- * and on the Status bar page; greyed out while the status bar shows no notification icons.
+ * default). On the Status bar page, greyed out while the status bar shows no notification icons.
  */
 public class PeColoredNotificationIconsController extends TogglePreferenceController
         implements LifecycleObserver, OnStart, OnStop {

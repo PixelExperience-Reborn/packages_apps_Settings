@@ -15,7 +15,7 @@ import com.android.settingslib.search.SearchIndexable;
 /**
  * Status bar: which notification icons the status bar shows (all, priority only or none) and the
  * system icons the user can turn off (mute, vibrate, battery percentage). Reached from
- * System > System management and from Notifications > General.
+ * System > System management only.
  */
 @SearchIndexable
 public class PeStatusBarSettings extends DashboardFragment {

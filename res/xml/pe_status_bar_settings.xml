@@ -2,8 +2,9 @@
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0
 
-     System > Status bar (also in Notifications > General). The keys of the system icon
-     switches are the Settings.Secure keys that SystemUI reads. -->
+     System > Status bar, the one place for the icons of the status bar. It replaces the
+     "Hide silent notifications in status bar" switch of Notifications (Priority only). The keys
+     of the system icon switches are the Settings.Secure keys that SystemUI reads. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
