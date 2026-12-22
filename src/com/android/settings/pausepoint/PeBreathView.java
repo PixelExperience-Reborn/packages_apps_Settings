@@ -56,7 +56,7 @@ public class PeBreathView extends View {
         mCorePaint.setColor(MaterialColors.getColor(this,
                 com.google.android.material.R.attr.colorPrimaryContainer));
         mRingPaint.setColor(MaterialColors.getColor(this,
-                com.google.android.material.R.attr.colorPrimary));
+                androidx.appcompat.R.attr.colorPrimary));
         mRingPaint.setStyle(Paint.Style.STROKE);
         mRingPaint.setStrokeWidth(getResources().getDisplayMetrics().density * 2);
     }
