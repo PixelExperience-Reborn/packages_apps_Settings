@@ -22,7 +22,7 @@
     <!-- Colour notification icons: the status bar shows app icons in colour [CHAR LIMIT=40] -->
     <string name="pe_colored_notification_icons_title">Colour notification icons</string>
     <!-- Summary of the colour notification icons switch [CHAR LIMIT=NONE] -->
-    <string name="pe_colored_notification_icons_summary">Show the app icon of each notification in colour, in a rounded square, in the status bar</string>
+    <string name="pe_colored_notification_icons_summary">Show every notification in the status bar as a colour icon in a rounded square, as in HyperOS</string>
     <!-- Summary of the colour notification icons switch while the status bar shows no notification icons [CHAR LIMIT=NONE] -->
     <string name="pe_colored_notification_icons_hidden_summary">Notification icons are hidden in the status bar</string>
     <string name="pe_colored_notification_icons_keywords">colour icons, color icons, app icons, notification icons, status bar, hyperos</string>
