@@ -68,6 +68,15 @@
             android:title="@string/pe_status_bar_title"
             android:fragment="com.android.settings.system.statusbar.PeStatusBarSettings"
             settings:controller="com.android.settings.system.statusbar.PeStatusBarPreferenceController" />
+
+        <!-- PixelExperience: colour app icons for the notification icons of the status bar. -->
+        <SwitchPreferenceCompat
+            android:key="pe_colored_notification_icons"
+            android:order="6"
+            android:title="@string/pe_colored_notification_icons_title"
+            android:summary="@string/pe_colored_notification_icons_summary"
+            settings:keywords="@string/pe_colored_notification_icons_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeColoredNotificationIconsController" />
     </PreferenceCategory>
 
     <PreferenceCategory

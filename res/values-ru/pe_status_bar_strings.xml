@@ -17,4 +17,8 @@
     <string name="pe_status_bar_vibrate">Вибрация</string>
     <string name="pe_status_bar_vibrate_summary">Значок, когда звонок в режиме вибрации</string>
     <string name="pe_status_bar_keywords">строка состояния, значки, значки уведомлений, без звука, вибрация, процент заряда</string>
+    <string name="pe_colored_notification_icons_title">Цветные значки уведомлений</string>
+    <string name="pe_colored_notification_icons_summary">Показывать в строке состояния цветной значок приложения в скруглённом квадрате</string>
+    <string name="pe_colored_notification_icons_hidden_summary">Значки уведомлений в строке состояния скрыты</string>
+    <string name="pe_colored_notification_icons_keywords">цветные значки, значки приложений, значки уведомлений, строка состояния, hyperos</string>
 </resources>

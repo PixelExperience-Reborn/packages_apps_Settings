@@ -19,4 +19,11 @@
     <string name="pe_status_bar_vibrate">Vibrate</string>
     <string name="pe_status_bar_vibrate_summary">Show an icon when the ringer is set to vibrate</string>
     <string name="pe_status_bar_keywords">status bar, icons, notification icons, mute, silent, vibrate, battery percentage</string>
+    <!-- Colour notification icons: the status bar shows app icons in colour [CHAR LIMIT=40] -->
+    <string name="pe_colored_notification_icons_title">Colour notification icons</string>
+    <!-- Summary of the colour notification icons switch [CHAR LIMIT=NONE] -->
+    <string name="pe_colored_notification_icons_summary">Show the app icon of each notification in colour, in a rounded square, in the status bar</string>
+    <!-- Summary of the colour notification icons switch while the status bar shows no notification icons [CHAR LIMIT=NONE] -->
+    <string name="pe_colored_notification_icons_hidden_summary">Notification icons are hidden in the status bar</string>
+    <string name="pe_colored_notification_icons_keywords">colour icons, color icons, app icons, notification icons, status bar, hyperos</string>
 </resources>

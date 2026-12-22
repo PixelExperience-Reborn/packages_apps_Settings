@@ -32,6 +32,13 @@
             android:title="@string/pe_status_bar_notification_icons_none"
             android:summary="@string/pe_status_bar_notification_icons_none_summary"
             android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_colored_notification_icons"
+            android:title="@string/pe_colored_notification_icons_title"
+            android:summary="@string/pe_colored_notification_icons_summary"
+            settings:keywords="@string/pe_colored_notification_icons_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeColoredNotificationIconsController" />
     </PreferenceCategory>
 
     <PreferenceCategory
