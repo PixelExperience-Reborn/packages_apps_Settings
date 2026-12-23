@@ -63,11 +63,35 @@ public class HapticPreviewPreferenceTest {
     }
 
     @Test
+    public void everyPulse_isDrawnLongEnoughToBeSeen() {
+        // At 60 Hz a frame lasts about 17 ms: a pulse drawn shorter could fall between frames.
+        for (Sample sample : HapticPreviewPreference.SAMPLES) {
+            final HapticPixelsView.Pattern pattern = sample.mPattern;
+            for (HapticPixelsView.Pulse pulse : pattern.mPulses) {
+                final float drawn = Math.max(HapticPixelsView.MIN_PULSE_MS,
+                        pulse.mLength / pattern.mWindow * pattern.mDuration);
+                assertThat(drawn).isAtLeast(5 * 17f);
+            }
+        }
+    }
+
+    @Test
+    public void heldPulse_risesThenStays() {
+        final HapticPixelsView.Pulse ramp = HapticPixelsView.Pulse.held(0, 1000, 0.3f, 1f, 700);
+        final float early = ramp.envelope(100, 1000);
+        final float late = ramp.envelope(600, 1000);
+        assertThat(early).isLessThan(late);
+        assertThat(ramp.envelope(800, 1000)).isWithin(1e-4f).of(1f);
+        assertThat(ramp.envelope(0, 1000)).isWithin(1e-4f).of(0f);
+        assertThat(ramp.envelope(1000, 1000)).isWithin(1e-4f).of(0f);
+    }
+
+    @Test
     public void pulses_fitTheirWindow() {
         for (Sample sample : HapticPreviewPreference.SAMPLES) {
             for (HapticPixelsView.Pulse pulse : sample.mPattern.mPulses) {
                 assertThat(pulse.mStart + pulse.mLength).isAtMost(sample.mPattern.mWindow);
-                assertThat(pulse.mAmplitude).isAtMost(1f);
+                assertThat(pulse.peak()).isAtMost(1f);
             }
         }
     }

@@ -53,17 +53,63 @@ public class HapticPixelsView extends View {
     private static final float WAVE_FALLOFF_DP = 260f;
     /** Extra time for the wave to reach the far dots. */
     private static final long WAVE_TAIL_MS = 700;
+    /**
+     * The shortest a pulse is drawn, in ms of the animation: a tap of a few ms would otherwise
+     * be over between two frames and never be seen. Only the drawing is stretched.
+     */
+    static final float MIN_PULSE_MS = 96;
+    /** How long a held pulse takes to come in and to die away, in ms of the animation. */
+    private static final float HELD_EDGE_MS = 40;
 
-    /** A pulse of a vibration: when it starts and how long it lasts, in ms, and its peak. */
+    /**
+     * A pulse of a vibration: when it starts and how long it lasts, in ms. A tap swells and fades
+     * within its length; a held pulse rises from one strength to another, then stays.
+     */
     static final class Pulse {
         final float mStart;
         final float mLength;
-        final float mAmplitude;
+        final float mFrom;
+        final float mTo;
+        /** For a held pulse, the part of its length it takes to reach {@link #mTo}. */
+        final float mRise;
+        final boolean mHeld;
 
+        /** A tap that peaks at {@code amplitude}. */
         Pulse(float start, float length, float amplitude) {
+            this(start, length, amplitude, amplitude, 0, false);
+        }
+
+        private Pulse(float start, float length, float from, float to, float rise,
+                boolean held) {
             mStart = start;
             mLength = length;
-            mAmplitude = amplitude;
+            mFrom = from;
+            mTo = to;
+            mRise = rise;
+            mHeld = held;
+        }
+
+        /**
+         * A held pulse that goes from {@code from} to {@code to} over its first {@code rise} ms,
+         * slowly at first, as ramping vibrations do, then stays at {@code to}.
+         */
+        static Pulse held(float start, float length, float from, float to, float rise) {
+            return new Pulse(start, length, from, to, Math.min(1, rise / length), true);
+        }
+
+        float peak() {
+            return Math.max(mFrom, mTo);
+        }
+
+        /** The strength {@code into} ms into the pulse, which is drawn over {@code length} ms. */
+        float envelope(float into, float length) {
+            final float progress = into / length;
+            if (!mHeld) {
+                return (float) Math.pow(Math.sin(Math.PI * progress), 0.7) * mFrom;
+            }
+            final float risen = mRise > 0 ? Math.min(1, progress / mRise) : 1;
+            final float edge = Math.min(1, Math.min(into, length - into) / HELD_EDGE_MS);
+            return (mFrom + (mTo - mFrom) * risen * risen) * edge;
         }
     }
 
@@ -150,8 +196,11 @@ public class HapticPixelsView extends View {
         if (!ValueAnimator.areAnimatorsEnabled()) {
             // One frame of the wave, as it is in the middle of the first pulse.
             final Pulse first = pattern.mPulses[0];
+            final float start = first.mStart / pattern.mWindow * pattern.mDuration;
+            final float length = Math.max(MIN_PULSE_MS,
+                    first.mLength / pattern.mWindow * pattern.mDuration);
             mStill = true;
-            mTime = (first.mStart + first.mLength / 2) / pattern.mWindow * pattern.mDuration + 160;
+            mTime = start + length / 2 + 160;
             invalidate();
             return;
         }
@@ -255,11 +304,11 @@ public class HapticPixelsView extends View {
         float swing = 0;
         for (Pulse pulse : pattern.mPulses) {
             final float start = pulse.mStart / pattern.mWindow * pattern.mDuration;
-            final float length = pulse.mLength / pattern.mWindow * pattern.mDuration;
-            final float progress = (time - start) / length;
-            if (progress >= 0 && progress <= 1) {
-                final float value = (float) Math.pow(Math.sin(Math.PI * progress), 0.7)
-                        * pulse.mAmplitude;
+            final float length = Math.max(MIN_PULSE_MS,
+                    pulse.mLength / pattern.mWindow * pattern.mDuration);
+            final float into = time - start;
+            if (into >= 0 && into <= length) {
+                final float value = pulse.envelope(into, length);
                 strength = Math.max(strength, value);
                 swing += value * (float) Math.sin(
                         2 * Math.PI * pattern.mCarrierHz * (time - start) / 1000);

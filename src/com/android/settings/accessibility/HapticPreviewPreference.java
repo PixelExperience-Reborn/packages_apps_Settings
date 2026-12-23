@@ -125,7 +125,9 @@ public class HapticPreviewPreference extends Preference {
     }
 
     // One round of Telecom's default ring vibration: two priming taps, then a ramp to the peak.
-    // The pause that ends the round is left out: nothing follows it here.
+    // The pause that ends the round is left out: nothing follows it here. The grid draws the
+    // taps longer than their 12 ms, or they would not be seen, and the ramp as one held pulse
+    // that rises from 30% (77 of 255) to full strength, slowly at first, like the amplitudes.
     private static final long[] RING_TIMINGS = {
             0, 12, 250, 12, 500,
             50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 300};
@@ -160,7 +162,7 @@ public class HapticPreviewPreference extends Preference {
             new Sample(R.string.pe_haptic_effect_ring, KIND_RING,
                     VibrationEffect.createWaveform(RING_TIMINGS, RING_AMPLITUDES, -1),
                     new Pattern(1800, 1800, 11, new Pulse(0, 12, 0.9f), new Pulse(262, 12, 0.9f),
-                            new Pulse(774, 700, 0.55f), new Pulse(1474, 300, 1f))),
+                            Pulse.held(774, 1000, 0.3f, 1f, 700))),
             new Sample(R.string.pe_haptic_effect_notification, KIND_NOTIFICATION,
                     VibrationEffect.createWaveform(NOTIFICATION_TIMINGS, -1),
                     new Pattern(1100, 1100, 11, new Pulse(0, 350, 0.9f), new Pulse(600, 350, 0.9f))),
@@ -205,6 +207,7 @@ public class HapticPreviewPreference extends Preference {
     @Nullable private TextView mMeta;
     @Nullable private TextView mOffLabel;
     @Nullable private TextView mSpeed;
+    @Nullable private View mPlay;
     private final List<TextView> mChips = new ArrayList<>();
 
     public HapticPreviewPreference(@NonNull Context context) {
@@ -276,11 +279,15 @@ public class HapticPreviewPreference extends Preference {
         mMeta = root.findViewById(R.id.pe_haptic_meta);
         mOffLabel = root.findViewById(R.id.pe_haptic_off);
         mSpeed = root.findViewById(R.id.pe_haptic_speed);
+        mPlay = root.findViewById(R.id.pe_haptic_play);
+        // The wave starts from the finger only where the dots are touched; the replay button,
+        // the chips and the sliders start it from the middle.
         mPixels.setOnTapListener((x, y) -> {
             mOriginX = x;
             mOriginY = y;
             play(true);
         });
+        mPlay.setOnClickListener(v -> playFromMiddle(true));
 
         mChips.clear();
         final ViewGroup touchRow = root.findViewById(R.id.pe_haptic_touch_chips);
@@ -295,7 +302,7 @@ public class HapticPreviewPreference extends Preference {
             final int index = i;
             chip.setOnClickListener(v -> {
                 mSelected = index;
-                play(true);
+                playFromMiddle(true);
             });
             row.addView(chip);
             mChips.add(chip);
@@ -304,7 +311,7 @@ public class HapticPreviewPreference extends Preference {
         if (!mShownOnce) {
             // Show the wave once when the screen opens, without vibrating.
             mShownOnce = true;
-            mPixels.post(() -> play(false));
+            mPixels.post(() -> playFromMiddle(false));
         }
     }
 
@@ -313,8 +320,14 @@ public class HapticPreviewPreference extends Preference {
         // Show the new intensity of the vibration in view; the slider plays it already.
         final String key = mConfigs[SAMPLES[mSelected].mKind].getSettingKey();
         if (uri != null && uri.equals(Settings.System.getUriFor(key))) {
-            play(false);
+            playFromMiddle(false);
         }
+    }
+
+    private void playFromMiddle(boolean vibrate) {
+        mOriginX = 0.5f;
+        mOriginY = 0.5f;
+        play(vibrate);
     }
 
     /** Runs the wave of the selected vibration, and plays it if {@code vibrate}. */
