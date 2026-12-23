@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display > Lock display: pocket mode (Settings.Secure.POCKET_MODE_ENABLED) and face down
+     detection (Settings.Secure.FACE_DOWN_DETECTION_ENABLED). -->
+<resources>
+    <!-- [CHAR LIMIT=40] -->
+    <string name="pe_pocket_mode_title">Pocket mode</string>
+    <string name="pe_pocket_mode_summary">Prevent accidental touches and button presses while the phone is in a pocket. Uses proximity and, when available, ambient light sensors on the lock screen.</string>
+    <string name="pe_pocket_mode_keywords">pocket, bag, proximity, light sensor, accidental touches, lock screen</string>
+    <!-- [CHAR LIMIT=40] -->
+    <string name="pe_face_down_title">Face down detection</string>
+    <string name="pe_face_down_summary">Turn off screen after a short period when device is flipped over</string>
+    <string name="pe_face_down_keywords">face down, flip, flip to screen off, turn off screen</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display > Lock display: pocket mode (Settings.Secure.POCKET_MODE_ENABLED) and face down
+     detection (Settings.Secure.FACE_DOWN_DETECTION_ENABLED). -->
+<resources>
+    <string name="pe_pocket_mode_title">Карманный режим</string>
+    <string name="pe_pocket_mode_summary">Защита от случайных касаний и нажатий кнопок, когда телефон в кармане. На заблокированном экране используются датчик приближения и, если есть, датчик освещённости.</string>
+    <string name="pe_pocket_mode_keywords">карман, сумка, датчик приближения, датчик освещённости, случайные касания, экран блокировки</string>
+    <string name="pe_face_down_title">Обнаружение положения экраном вниз</string>
+    <string name="pe_face_down_summary">Выключать экран через короткое время, если телефон перевёрнут экраном вниз</string>
+    <string name="pe_face_down_keywords">экраном вниз, перевернуть, выключить экран</string>
+</resources>

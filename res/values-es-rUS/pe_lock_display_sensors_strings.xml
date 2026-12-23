@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display > Lock display: pocket mode (Settings.Secure.POCKET_MODE_ENABLED) and face down
+     detection (Settings.Secure.FACE_DOWN_DETECTION_ENABLED). -->
+<resources>
+    <string name="pe_pocket_mode_title">Modo bolsillo</string>
+    <string name="pe_pocket_mode_summary">Evita toques y presiones de botones accidentales cuando el teléfono está en un bolsillo. Usa el sensor de proximidad y, si está disponible, el sensor de luz ambiental en la pantalla bloqueada.</string>
+    <string name="pe_pocket_mode_keywords">bolsillo, bolso, sensor de proximidad, sensor de luz, toques accidentales, pantalla bloqueada</string>
+    <string name="pe_face_down_title">Detección boca abajo</string>
+    <string name="pe_face_down_summary">Apaga la pantalla poco después de poner el dispositivo boca abajo</string>
+    <string name="pe_face_down_keywords">boca abajo, girar, dar vuelta, apagar pantalla</string>
+</resources>

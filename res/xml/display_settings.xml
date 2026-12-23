@@ -86,6 +86,22 @@
             android:summary="@string/summary_placeholder"
             android:fragment="com.android.settings.display.ScreenTimeoutSettings"
             settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController"/>
+
+        <!-- PixelExperience-Reborn: pocket mode (Settings.Secure.POCKET_MODE_ENABLED) and face down
+             detection (Settings.Secure.FACE_DOWN_DETECTION_ENABLED). -->
+        <SwitchPreferenceCompat
+            android:key="pocket_mode"
+            android:title="@string/pe_pocket_mode_title"
+            android:summary="@string/pe_pocket_mode_summary"
+            settings:keywords="@string/pe_pocket_mode_keywords"
+            settings:controller="com.android.settings.display.PocketModePreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="face_down_detection"
+            android:title="@string/pe_face_down_title"
+            android:summary="@string/pe_face_down_summary"
+            settings:keywords="@string/pe_face_down_keywords"
+            settings:controller="com.android.settings.display.FaceDownDetectionPreferenceController"/>
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Display > Lock display: pocket mode (Settings.Secure.POCKET_MODE_ENABLED) and face down
+     detection (Settings.Secure.FACE_DOWN_DETECTION_ENABLED). -->
+<resources>
+    <string name="pe_pocket_mode_title">Кишеньковий режим</string>
+    <string name="pe_pocket_mode_summary">Захист від випадкових дотиків і натискань кнопок, коли телефон у кишені. На заблокованому екрані використовуються датчик наближення та, якщо є, датчик освітленості.</string>
+    <string name="pe_pocket_mode_keywords">кишеня, сумка, датчик наближення, датчик освітленості, випадкові дотики, екран блокування</string>
+    <string name="pe_face_down_title">Виявлення положення екраном донизу</string>
+    <string name="pe_face_down_summary">Вимикати екран через короткий час, якщо телефон перевернуто екраном донизу</string>
+    <string name="pe_face_down_keywords">екраном донизу, перевернути, вимкнути екран</string>
+</resources>
