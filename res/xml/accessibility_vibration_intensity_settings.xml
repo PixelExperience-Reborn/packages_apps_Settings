@@ -19,6 +19,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/accessibility_vibration_settings_title">
 
+    <!-- PE: live preview of the vibrations, at the intensities set below. -->
+    <com.android.settings.accessibility.HapticPreviewPreference
+        android:key="pe_haptic_preview"
+        android:persistent="false"
+        android:selectable="false"
+        app:searchable="false" />
+
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="vibrate_on"
         android:title="@string/accessibility_vibration_primary_switch_title"

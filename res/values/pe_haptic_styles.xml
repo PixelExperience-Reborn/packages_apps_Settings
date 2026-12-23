@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Styles of the haptic preview of the vibration screen, with the colors of the color screen
+     (pe_color_lab_colors.xml). -->
+<resources>
+    <!-- The parent the dotted names below refer to. -->
+    <style name="PeHaptic" />
+    <style name="PeHaptic.Name">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">google-sans</item>
+        <item name="android:textColor">@color/pe_lab_on_surface</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="PeHaptic.Meta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textColor">@color/pe_lab_on_surface_variant</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <!-- Why nothing plays: vibration off, intensity off or silent mode. -->
+    <style name="PeHaptic.Pill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:background">@drawable/pe_haptic_pill_bg</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textColor">@color/pe_lab_on_surface</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="PeHaptic.Speed">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom|start</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textColor">@color/pe_lab_on_surface_variant</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="PeHaptic.Section">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textColor">@color/pe_lab_title</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <!-- A vibration to try; selected when it is the one shown. -->
+    <style name="PeHaptic.Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/pe_color_lab_chip_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:fontFamily">google-sans-text-medium</item>
+        <item name="android:textColor">@color/pe_lab_chip_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="PeHaptic.Hint">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textColor">@color/pe_lab_on_surface_variant</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

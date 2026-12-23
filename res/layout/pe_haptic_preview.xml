@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Live preview at the top of the vibration screen (HapticPreviewPreference): a grid of dots a
+     vibration runs through as a wave from the user's finger, and the vibrations to try. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PeColorLab.Frame"
+    android:paddingTop="4dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="264dp"
+        android:background="@drawable/pe_color_lab_card_bg">
+
+        <com.android.settings.accessibility.HapticPixelsView
+            android:id="@+id/pe_haptic_pixels"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:foreground="@drawable/pe_haptic_stage_ripple" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="80dp"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/pe_haptic_name"
+                style="@style/PeHaptic.Name" />
+
+            <TextView
+                android:id="@+id/pe_haptic_meta"
+                style="@style/PeHaptic.Meta" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="16dp"
+            android:background="@drawable/pe_haptic_play_bg"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/pe_haptic_play" />
+
+        <TextView
+            android:id="@+id/pe_haptic_off"
+            style="@style/PeHaptic.Pill"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pe_haptic_speed"
+            style="@style/PeHaptic.Speed" />
+    </FrameLayout>
+
+    <TextView
+        style="@style/PeHaptic.Section"
+        android:text="@string/pe_haptic_try" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/pe_haptic_touch_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/pe_haptic_alert_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <TextView
+        style="@style/PeHaptic.Hint"
+        android:text="@string/pe_haptic_hint" />
+</LinearLayout>

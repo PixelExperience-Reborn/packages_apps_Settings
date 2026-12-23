@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_haptic_kind_touch">Toques</string>
+    <string name="pe_haptic_kind_ring">Llamadas</string>
+    <string name="pe_haptic_kind_notification">Notificaciones</string>
+    <string name="pe_haptic_kind_alarm">Alarmas</string>
+    <string name="pe_haptic_kind_media">Multimedia</string>
+    <string name="pe_haptic_level_off">desactivada</string>
+    <string name="pe_haptic_level_low">suave</string>
+    <string name="pe_haptic_level_medium">media</string>
+    <string name="pe_haptic_level_high">fuerte</string>
+    <string name="pe_haptic_meta"><xliff:g id="kind" example="Toques">%1$s</xliff:g> · <xliff:g id="intensity" example="media">%2$s</xliff:g></string>
+    <string name="pe_haptic_effect_click">Clic</string>
+    <string name="pe_haptic_effect_double_click">Doble clic</string>
+    <string name="pe_haptic_effect_tick">Tic</string>
+    <string name="pe_haptic_effect_thud">Golpe</string>
+    <string name="pe_haptic_effect_pop">Pop</string>
+    <string name="pe_haptic_effect_heavy_click">Clic fuerte</string>
+    <string name="pe_haptic_effect_ring">Tono de llamada</string>
+    <string name="pe_haptic_effect_notification">Notificación</string>
+    <string name="pe_haptic_effect_alarm">Alarma</string>
+    <string name="pe_haptic_effect_media">Multimedia</string>
+    <string name="pe_haptic_vibration_off">La vibración está desactivada</string>
+    <string name="pe_haptic_silent_mode">Modo silencio</string>
+    <plurals name="pe_haptic_slowed_down">
+        <item quantity="one"><xliff:g id="times" example="1">%d</xliff:g> vez más lento</item>
+        <item quantity="many"><xliff:g id="times" example="6">%d</xliff:g> veces más lento</item>
+        <item quantity="other"><xliff:g id="times" example="6">%d</xliff:g> veces más lento</item>
+    </plurals>
+    <string name="pe_haptic_real_time">Ritmo en tiempo real</string>
+    <string name="pe_haptic_try">Probar</string>
+    <string name="pe_haptic_hint">Toca cualquier punto de la vista previa: la onda saldrá de tu dedo.</string>
+    <string name="pe_haptic_replay_description">Repetir <xliff:g id="vibration" example="Clic">%1$s</xliff:g>, <xliff:g id="state" example="Toques · media">%2$s</xliff:g></string>
+</resources>

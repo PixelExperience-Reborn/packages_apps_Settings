@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_haptic_kind_touch">Касания</string>
+    <string name="pe_haptic_kind_ring">Звонки</string>
+    <string name="pe_haptic_kind_notification">Уведомления</string>
+    <string name="pe_haptic_kind_alarm">Будильник</string>
+    <string name="pe_haptic_kind_media">Медиа</string>
+    <string name="pe_haptic_level_off">выключено</string>
+    <string name="pe_haptic_level_low">слабая</string>
+    <string name="pe_haptic_level_medium">средняя</string>
+    <string name="pe_haptic_level_high">сильная</string>
+    <string name="pe_haptic_meta"><xliff:g id="kind" example="Касания">%1$s</xliff:g> · <xliff:g id="intensity" example="средняя">%2$s</xliff:g></string>
+    <string name="pe_haptic_effect_click">Щелчок</string>
+    <string name="pe_haptic_effect_double_click">Двойной щелчок</string>
+    <string name="pe_haptic_effect_tick">Тик</string>
+    <string name="pe_haptic_effect_thud">Удар</string>
+    <string name="pe_haptic_effect_pop">Хлопок</string>
+    <string name="pe_haptic_effect_heavy_click">Сильный щелчок</string>
+    <string name="pe_haptic_effect_ring">Звонок</string>
+    <string name="pe_haptic_effect_notification">Уведомление</string>
+    <string name="pe_haptic_effect_alarm">Будильник</string>
+    <string name="pe_haptic_effect_media">Медиа</string>
+    <string name="pe_haptic_vibration_off">Вибрация выключена</string>
+    <string name="pe_haptic_silent_mode">Беззвучный режим</string>
+    <plurals name="pe_haptic_slowed_down">
+        <item quantity="one">Замедлено в <xliff:g id="times" example="1">%d</xliff:g> раз</item>
+        <item quantity="few">Замедлено в <xliff:g id="times" example="4">%d</xliff:g> раза</item>
+        <item quantity="many">Замедлено в <xliff:g id="times" example="6">%d</xliff:g> раз</item>
+        <item quantity="other">Замедлено в <xliff:g id="times" example="6">%d</xliff:g> раза</item>
+    </plurals>
+    <string name="pe_haptic_real_time">Ритм в реальном времени</string>
+    <string name="pe_haptic_try">Попробовать</string>
+    <string name="pe_haptic_hint">Коснитесь превью в любом месте: волна пойдёт от пальца.</string>
+    <string name="pe_haptic_replay_description">Повторить: <xliff:g id="vibration" example="Щелчок">%1$s</xliff:g>, <xliff:g id="state" example="Касания · средняя">%2$s</xliff:g></string>
+</resources>

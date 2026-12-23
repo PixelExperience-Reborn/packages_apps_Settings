@@ -38,6 +38,7 @@ import android.util.Log;
 
 import androidx.annotation.VisibleForTesting;
 
+import com.android.settings.accessibility.VibrationIntensityMigration;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.core.instrumentation.ElapsedTimeUtils;
 import com.android.settings.homepage.DeepLinkHomepageActivity;
@@ -72,6 +73,8 @@ public class SettingsInitialize extends BroadcastReceiver {
         enableTwoPaneDeepLinkActivityIfNecessary(pm, context);
         storeSuwCompleteTimestamp(context, broadcast);
         syncRegulatoryInfoVisibility(context, pm);
+        // PE: keep the vibration strength the user had before intensity levels.
+        VibrationIntensityMigration.migrate(context);
     }
 
     private void managedProfileSetup(Context context, final PackageManager pm, Intent broadcast,
