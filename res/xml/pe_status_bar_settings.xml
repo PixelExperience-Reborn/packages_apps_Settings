@@ -2,9 +2,12 @@
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0
 
-     System > Status bar, the one place for the icons of the status bar. It replaces the
-     "Hide silent notifications in status bar" switch of Notifications (Priority only). The keys
-     of the system icon switches are the Settings.Secure keys that SystemUI reads. -->
+     System > Status bar, the one place for the icons of the status bar: which notifications show
+     an icon and how many, the network speed indicator, and the system icons the user can hide.
+     It replaces the "Hide silent notifications in status bar" switch of Notifications (Priority
+     only) and the separate network speed page. The system icon switches keep their hidden slots
+     in Settings.Secure icon_blacklist; mute and vibrate have Settings.Secure keys of their own.
+     The camera and microphone indicators always show: they protect privacy. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
@@ -34,6 +37,16 @@
             android:summary="@string/pe_status_bar_notification_icons_none_summary"
             android:persistent="false" />
 
+        <ListPreference
+            android:key="pe_status_bar_notification_icon_limit"
+            android:title="@string/pe_status_bar_notification_icon_limit"
+            android:dialogTitle="@string/pe_status_bar_notification_icon_limit"
+            android:entries="@array/pe_status_bar_notification_icon_limit_entries"
+            android:entryValues="@array/pe_status_bar_notification_icon_limit_values"
+            android:persistent="false"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeNotificationIconLimitController" />
+
         <SwitchPreferenceCompat
             android:key="pe_status_bar_colored_notification_icons"
             android:title="@string/pe_colored_notification_icons_title"
@@ -42,9 +55,74 @@
             settings:controller="com.android.settings.system.statusbar.PeColoredNotificationIconsController" />
     </PreferenceCategory>
 
+    <!-- The network speed indicator (SystemUI statusbar/policy/NetworkTraffic). The keys are the
+         Settings.Secure keys that SystemUI reads. -->
+    <PreferenceCategory
+        android:key="pe_status_bar_network_speed"
+        android:title="@string/pe_status_bar_network_speed">
+
+        <SwitchPreferenceCompat
+            android:key="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_enabled"
+            android:summary="@string/pe_network_traffic_enabled_summary"
+            settings:keywords="@string/pe_network_traffic_keywords"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_network_traffic_arrows"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_arrows"
+            android:summary="@string/pe_network_traffic_arrows_summary"
+            settings:keywords="@string/pe_network_traffic_keywords"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_network_traffic_autohide"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_autohide"
+            android:summary="@string/pe_network_traffic_autohide_summary"
+            settings:keywords="@string/pe_network_traffic_keywords"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficSwitchController" />
+
+        <ListPreference
+            android:key="pe_network_traffic_unit"
+            android:dependency="pe_network_traffic_enabled"
+            android:title="@string/pe_network_traffic_unit"
+            android:dialogTitle="@string/pe_network_traffic_unit"
+            android:entries="@array/pe_network_traffic_unit_entries"
+            android:entryValues="@array/pe_network_traffic_unit_values"
+            android:persistent="false"
+            settings:keywords="@string/pe_network_traffic_keywords"
+            settings:controller="com.android.settings.system.networktraffic.PeNetworkTrafficUnitController" />
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="pe_status_bar_system_icons"
         android:title="@string/pe_status_bar_system_icons">
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_bluetooth"
+            android:title="@string/pe_status_bar_icon_bluetooth"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_location"
+            android:title="@string/pe_status_bar_icon_location"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_vpn"
+            android:title="@string/pe_status_bar_icon_vpn"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_hotspot"
+            android:title="@string/pe_status_bar_icon_hotspot"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
 
         <SwitchPreferenceCompat
             android:key="status_bar_show_mute_icon"
@@ -61,9 +139,75 @@
             settings:controller="com.android.settings.system.statusbar.PeStatusBarIconSwitchController" />
 
         <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_zen"
+            android:title="@string/pe_status_bar_icon_zen"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_alarm_clock"
+            android:title="@string/pe_status_bar_icon_alarm_clock"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_nfc"
+            android:title="@string/pe_status_bar_icon_nfc"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_headset"
+            android:title="@string/pe_status_bar_icon_headset"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_cast"
+            android:title="@string/pe_status_bar_icon_cast"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_data_saver"
+            android:title="@string/pe_status_bar_icon_data_saver"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_managed_profile"
+            android:title="@string/pe_status_bar_icon_managed_profile"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_wifi"
+            android:title="@string/pe_status_bar_icon_wifi"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_mobile"
+            android:title="@string/pe_status_bar_icon_mobile"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_airplane"
+            android:title="@string/pe_status_bar_icon_airplane"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
+        <SwitchPreferenceCompat
             android:key="pe_status_bar_battery_percentage"
             android:title="@string/battery_percentage"
             android:summary="@string/battery_percentage_description"
             settings:controller="com.android.settings.display.BatteryPercentagePreferenceController" />
     </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_status_bar_footer"
+        android:title="@string/pe_status_bar_footer"
+        android:selectable="false"
+        settings:searchable="false" />
 </PreferenceScreen>

@@ -9,8 +9,8 @@ import android.content.Context;
 import android.provider.Settings;
 
 /**
- * The Settings.Secure keys of the status bar network speed indicator; SystemUI
- * (statusbar/policy/NetworkTraffic) reads the same keys with the same defaults.
+ * The Settings.Secure keys of the status bar network speed indicator, set on the Status bar page;
+ * SystemUI (statusbar/policy/NetworkTraffic) reads the same keys with the same defaults.
  */
 final class PeNetworkTraffic {
     static final String ENABLED = "pe_network_traffic_enabled";

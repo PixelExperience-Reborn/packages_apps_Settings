@@ -18,7 +18,7 @@
     <string name="pe_status_bar_mute_summary">Show an icon when the ringer is silent</string>
     <string name="pe_status_bar_vibrate">Vibrate</string>
     <string name="pe_status_bar_vibrate_summary">Show an icon when the ringer is set to vibrate</string>
-    <string name="pe_status_bar_keywords">status bar, icons, notification icons, mute, silent, vibrate, battery percentage</string>
+    <string name="pe_status_bar_keywords">status bar, icons, notification icons, number of icons, network speed, bluetooth, location, vpn, hotspot, do not disturb, alarm, nfc, headphones, wi-fi, mobile, mute, silent, vibrate, battery percentage</string>
     <!-- Colour notification icons: the status bar shows app icons in colour [CHAR LIMIT=40] -->
     <string name="pe_colored_notification_icons_title">Colour notification icons</string>
     <!-- Summary of the colour notification icons switch [CHAR LIMIT=NONE] -->
@@ -26,4 +26,43 @@
     <!-- Summary of the colour notification icons switch while the status bar shows no notification icons [CHAR LIMIT=NONE] -->
     <string name="pe_colored_notification_icons_hidden_summary">Notification icons are hidden in the status bar</string>
     <string name="pe_colored_notification_icons_keywords">colour icons, color icons, app icons, notification icons, status bar, hyperos</string>
+    <!-- How many notification icons the status bar shows before the overflow dot [CHAR LIMIT=50] -->
+    <string name="pe_status_bar_notification_icon_limit">Number of notification icons</string>
+    <string name="pe_status_bar_notification_icon_limit_1">1 icon</string>
+    <string name="pe_status_bar_notification_icon_limit_3">3 icons</string>
+    <string name="pe_status_bar_notification_icon_limit_5">5 icons</string>
+    <string name="pe_status_bar_notification_icon_limit_7">7 icons</string>
+    <!-- Category of the network speed indicator on the Status bar page [CHAR LIMIT=40] -->
+    <string name="pe_status_bar_network_speed">Network speed</string>
+    <!-- System icons of the status bar the user can hide [CHAR LIMIT=40] -->
+    <string name="pe_status_bar_icon_bluetooth">Bluetooth</string>
+    <string name="pe_status_bar_icon_location">Location</string>
+    <string name="pe_status_bar_icon_vpn">VPN</string>
+    <string name="pe_status_bar_icon_hotspot">Hotspot</string>
+    <string name="pe_status_bar_icon_zen">Do Not Disturb</string>
+    <string name="pe_status_bar_icon_alarm_clock">Alarm</string>
+    <string name="pe_status_bar_icon_nfc">NFC</string>
+    <string name="pe_status_bar_icon_headset">Headphones</string>
+    <string name="pe_status_bar_icon_cast">Screen cast</string>
+    <string name="pe_status_bar_icon_data_saver">Data Saver</string>
+    <string name="pe_status_bar_icon_managed_profile">Work profile</string>
+    <string name="pe_status_bar_icon_wifi">Wi-Fi</string>
+    <string name="pe_status_bar_icon_mobile">Mobile network</string>
+    <string name="pe_status_bar_icon_airplane">Airplane mode</string>
+    <!-- Footer of the Status bar page [CHAR LIMIT=NONE] -->
+    <string name="pe_status_bar_footer">The camera and microphone indicators always show while an app uses them: they protect your privacy.</string>
+
+    <string-array name="pe_status_bar_notification_icon_limit_entries" translatable="false">
+        <item>@string/pe_status_bar_notification_icon_limit_1</item>
+        <item>@string/pe_status_bar_notification_icon_limit_3</item>
+        <item>@string/pe_status_bar_notification_icon_limit_5</item>
+        <item>@string/pe_status_bar_notification_icon_limit_7</item>
+    </string-array>
+    <!-- Settings.Secure status_bar_notification_icon_limit -->
+    <string-array name="pe_status_bar_notification_icon_limit_values" translatable="false">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>7</item>
+    </string-array>
 </resources>
