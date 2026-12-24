@@ -16,8 +16,12 @@
 package com.android.settings.display.ambient
 
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.LayerDrawable
 import android.provider.Settings.Secure.DOZE_ALWAYS_ON
 import android.provider.Settings.Secure.DOZE_ALWAYS_ON_WALLPAPER_ENABLED
+import androidx.annotation.DrawableRes
 import androidx.preference.Preference
 import com.android.internal.R.bool.config_dozeSupportsAodWallpaper
 import com.android.settings.R
@@ -68,11 +72,29 @@ class AmbientDisplayIllustration(context: Context) : PreferenceMetadata, Prefere
                 isAmbientDisplayEnabled -> R.drawable.ambient_display_no_wallpaper
                 else -> R.drawable.ambient_display_off
             }
-        illustration.imageDrawable = context.getDrawable(drawable)
+        illustration.imageDrawable = context.illustration(drawable)
+    }
+
+    /**
+     * The phone of the illustrations is black on a card of the surface color. On a black surface,
+     * in the pure black dark theme, the phone would vanish: its outline then shows its shape.
+     */
+    private fun Context.illustration(@DrawableRes id: Int): Drawable? {
+        val image = getDrawable(id) ?: return null
+        val card = getColor(com.android.internal.R.color.materialColorSurfaceContainer)
+        if (Color.luminance(card) > BLACK_CARD_MAX_LUMINANCE) return image
+        val outline = getDrawable(R.drawable.pe_ambient_display_phone_outline) ?: return image
+        return LayerDrawable(arrayOf(image, outline))
     }
 
     companion object {
         const val KEY = "ambient_display_illustration"
+
+        /**
+         * Highest luminance of a card that counts as black. The darkest standard dark surface
+         * container (tone 12) is near 0.014; the pure black one (tone 0) is 0.
+         */
+        private const val BLACK_CARD_MAX_LUMINANCE = 0.004f
 
         private val Context.isAmbientWallpaperOptionsAvailable: Boolean
             get() = resources.getBoolean(config_dozeSupportsAodWallpaper)

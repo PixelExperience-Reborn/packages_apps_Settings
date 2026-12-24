@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- Outline of the phone of the always-on display illustrations (ambient_display_*), on the same
+     viewport: drawn over them when the card is as black as the phone, in the pure black theme. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="412dp"
+    android:height="300dp"
+    android:viewportWidth="412"
+    android:viewportHeight="300">
+  <path
+      android:pathData="M270.4,263.7C270.4,268.9 266.1,273.2 260.9,273.2H151.5C146.3,273.2 142,268.9 142,263.7V35.5C142,30.3 146.3,26 151.5,26H260.9C266.1,26 270.4,30.3 270.4,35.5V263.7Z"
+      android:fillColor="@android:color/transparent"
+      android:strokeColor="@color/materialColorOutlineVariant"
+      android:strokeWidth="1.5"/>
+</vector>
