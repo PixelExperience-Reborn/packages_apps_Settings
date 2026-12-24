@@ -48,6 +48,13 @@
             settings:controller="com.android.settings.system.statusbar.PeNotificationIconLimitController" />
 
         <SwitchPreferenceCompat
+            android:key="pe_status_bar_media_icon"
+            android:title="@string/pe_status_bar_media_icon"
+            android:summary="@string/pe_status_bar_media_icon_summary"
+            settings:keywords="@string/pe_status_bar_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeMediaIconController" />
+
+        <SwitchPreferenceCompat
             android:key="pe_status_bar_colored_notification_icons"
             android:title="@string/pe_colored_notification_icons_title"
             android:summary="@string/pe_colored_notification_icons_summary"
