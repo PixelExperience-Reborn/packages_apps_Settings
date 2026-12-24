@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
-<!-- System > Network speed indicator (system/networktraffic). -->
+<!-- System > Status bar > Status bar icons > Network speed (system/networktraffic). -->
 <resources>
     <string name="pe_network_traffic_enabled">Show network speed</string>
     <string name="pe_network_traffic_enabled_summary">Show the speed of Wi-Fi and mobile data next to the icons, updated every second</string>
-    <string name="pe_network_traffic_arrows">Direction arrows</string>
-    <string name="pe_network_traffic_arrows_summary">Show download and upload arrows next to the speed</string>
     <string name="pe_network_traffic_autohide">Hide when idle</string>
     <string name="pe_network_traffic_autohide_summary">Hide the indicator while the network is not in use</string>
     <string name="pe_network_traffic_unit">Units</string>

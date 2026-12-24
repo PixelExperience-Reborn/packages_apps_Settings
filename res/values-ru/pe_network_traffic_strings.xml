@@ -4,8 +4,6 @@
 <resources>
     <string name="pe_network_traffic_enabled">Показывать скорость сети</string>
     <string name="pe_network_traffic_enabled_summary">Скорость Wi-Fi и мобильного интернета рядом со значками, обновляется каждую секунду</string>
-    <string name="pe_network_traffic_arrows">Стрелки направления</string>
-    <string name="pe_network_traffic_arrows_summary">Показывать стрелки загрузки и отдачи рядом со скоростью</string>
     <string name="pe_network_traffic_autohide">Скрывать в простое</string>
     <string name="pe_network_traffic_autohide_summary">Скрывать индикатор, когда сеть не используется</string>
     <string name="pe_network_traffic_unit">Единицы измерения</string>

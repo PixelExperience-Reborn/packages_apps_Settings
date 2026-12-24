@@ -10,7 +10,10 @@ import android.content.Context;
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
 
-/** A switch of the network speed indicator; its preference key is the Settings.Secure key. */
+/**
+ * A switch of the network speed indicator: its preference key is the Settings.Secure key, except
+ * the main switch of the Network speed page (PeNetworkTraffic.setting).
+ */
 public class PeNetworkTrafficSwitchController extends TogglePreferenceController {
 
     public PeNetworkTrafficSwitchController(Context context, String key) {
@@ -24,12 +27,13 @@ public class PeNetworkTrafficSwitchController extends TogglePreferenceController
 
     @Override
     public boolean isChecked() {
-        return PeNetworkTraffic.get(mContext, getPreferenceKey()) == 1;
+        return PeNetworkTraffic.get(mContext, PeNetworkTraffic.setting(getPreferenceKey())) == 1;
     }
 
     @Override
     public boolean setChecked(boolean isChecked) {
-        return PeNetworkTraffic.put(mContext, getPreferenceKey(), isChecked ? 1 : 0);
+        return PeNetworkTraffic.put(mContext, PeNetworkTraffic.setting(getPreferenceKey()),
+                isChecked ? 1 : 0);
     }
 
     @Override

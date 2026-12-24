@@ -6,6 +6,10 @@
     <string name="pe_status_bar_title">Status bar</string>
     <!-- Summary of the Status bar entry, e.g. "Notification icons: All". -->
     <string name="pe_status_bar_summary">Notification icons: <xliff:g id="mode" example="All">%1$s</xliff:g></string>
+    <!-- Entry of the Status bar page that opens the page choosing what the status bar shows [CHAR LIMIT=40] -->
+    <string name="pe_status_bar_icons_title">Status bar icons</string>
+    <!-- Summary of the Status bar icons entry [CHAR LIMIT=NONE] -->
+    <string name="pe_status_bar_icons_summary">Network speed, system icons, number and colour of notification icons</string>
     <string name="pe_status_bar_notification_icons">Notification icons</string>
     <string name="pe_status_bar_notification_icons_all">All</string>
     <string name="pe_status_bar_notification_icons_all_summary">Show icons for all notifications</string>
@@ -15,10 +19,8 @@
     <string name="pe_status_bar_notification_icons_none_summary">Don\u2019t show notification icons</string>
     <string name="pe_status_bar_system_icons">System icons</string>
     <string name="pe_status_bar_mute">Mute</string>
-    <string name="pe_status_bar_mute_summary">Show an icon when the ringer is silent</string>
     <string name="pe_status_bar_vibrate">Vibrate</string>
-    <string name="pe_status_bar_vibrate_summary">Show an icon when the ringer is set to vibrate</string>
-    <string name="pe_status_bar_keywords">status bar, icons, notification icons, music, player, number of icons, network speed, bluetooth, location, vpn, hotspot, do not disturb, alarm, nfc, headphones, wi-fi, mobile, mute, silent, vibrate, battery percentage</string>
+    <string name="pe_status_bar_keywords">status bar, icons, notification icons, music, player, number of icons, network speed, bluetooth, location, vpn, hotspot, do not disturb, alarm, nfc, headphones, wi-fi, mobile, mute, silent, vibrate, colour icons</string>
     <!-- Colour notification icons: the status bar shows app icons in colour [CHAR LIMIT=40] -->
     <string name="pe_colored_notification_icons_title">Colour notification icons</string>
     <!-- Summary of the colour notification icons switch [CHAR LIMIT=NONE] -->
@@ -36,7 +38,7 @@
     <string name="pe_status_bar_media_icon">Icon of the playing app</string>
     <!-- Summary of the playing app icon switch [CHAR LIMIT=NONE] -->
     <string name="pe_status_bar_media_icon_summary">While music or video plays, show the icon of its app in the status bar</string>
-    <!-- Category of the network speed indicator on the Status bar page [CHAR LIMIT=40] -->
+    <!-- The network speed row of the Status bar icons page, and the title of its page [CHAR LIMIT=40] -->
     <string name="pe_status_bar_network_speed">Network speed</string>
     <!-- System icons of the status bar the user can hide [CHAR LIMIT=40] -->
     <string name="pe_status_bar_icon_bluetooth">Bluetooth</string>
@@ -53,7 +55,7 @@
     <string name="pe_status_bar_icon_wifi">Wi-Fi</string>
     <string name="pe_status_bar_icon_mobile">Mobile network</string>
     <string name="pe_status_bar_icon_airplane">Airplane mode</string>
-    <!-- Footer of the Status bar page [CHAR LIMIT=NONE] -->
+    <!-- Footer of the Status bar icons page [CHAR LIMIT=NONE] -->
     <string name="pe_status_bar_footer">The camera and microphone indicators always show while an app uses them: they protect your privacy.</string>
 
     <string-array name="pe_status_bar_notification_icon_limit_entries" translatable="false">

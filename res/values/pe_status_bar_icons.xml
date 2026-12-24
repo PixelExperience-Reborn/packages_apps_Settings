@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- The icon tiles of Status bar icons (system/statusbar/PeStatusBarIconTiles): the glyph of the
+     status bar on a rounded tile in the tonal colours of the theme, light and dark. -->
+<resources>
+    <dimen name="pe_status_bar_icon_tile_size">40dp</dimen>
+    <dimen name="pe_status_bar_icon_glyph_size">22dp</dimen>
+    <dimen name="pe_status_bar_icon_tile_radius">12dp</dimen>
+    <color name="pe_status_bar_icon_tile">@color/settingslib_materialColorSecondaryContainer</color>
+    <color name="pe_status_bar_icon_glyph">@color/settingslib_materialColorOnSecondaryContainer</color>
+</resources>

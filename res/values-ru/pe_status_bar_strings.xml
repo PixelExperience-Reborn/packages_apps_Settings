@@ -4,6 +4,8 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pe_status_bar_title">Строка состояния</string>
     <string name="pe_status_bar_summary">Значки уведомлений: <xliff:g id="mode" example="Все">%1$s</xliff:g></string>
+    <string name="pe_status_bar_icons_title">Значки в строке состояния</string>
+    <string name="pe_status_bar_icons_summary">Скорость сети, системные значки, количество и цвет значков уведомлений</string>
     <string name="pe_status_bar_notification_icons">Значки уведомлений</string>
     <string name="pe_status_bar_notification_icons_all">Все</string>
     <string name="pe_status_bar_notification_icons_all_summary">Показывать значки всех уведомлений</string>
@@ -13,10 +15,8 @@
     <string name="pe_status_bar_notification_icons_none_summary">Не показывать значки уведомлений</string>
     <string name="pe_status_bar_system_icons">Системные значки</string>
     <string name="pe_status_bar_mute">Без звука</string>
-    <string name="pe_status_bar_mute_summary">Значок, когда звонок выключен</string>
     <string name="pe_status_bar_vibrate">Вибрация</string>
-    <string name="pe_status_bar_vibrate_summary">Значок, когда звонок в режиме вибрации</string>
-    <string name="pe_status_bar_keywords">строка состояния, значки, значки уведомлений, музыка, плеер, количество значков, скорость сети, bluetooth, местоположение, vpn, точка доступа, не беспокоить, будильник, nfc, наушники, wi-fi, мобильная сеть, без звука, вибрация, процент заряда</string>
+    <string name="pe_status_bar_keywords">строка состояния, значки, значки уведомлений, музыка, плеер, количество значков, скорость сети, bluetooth, местоположение, vpn, точка доступа, не беспокоить, будильник, nfc, наушники, wi-fi, мобильная сеть, без звука, вибрация, цветные значки</string>
     <string name="pe_colored_notification_icons_title">Цветные значки уведомлений</string>
     <string name="pe_colored_notification_icons_summary">Все уведомления в строке состояния — цветными значками в скруглённых квадратах, как в HyperOS</string>
     <string name="pe_colored_notification_icons_hidden_summary">Значки уведомлений в строке состояния скрыты</string>

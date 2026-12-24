@@ -19,7 +19,6 @@ package com.android.settings.notification;
 import static com.android.settings.notification.SettingPref.TYPE_SECURE;
 
 import android.content.Context;
-import android.os.Vibrator;
 import android.provider.Settings.Secure;
 
 import com.android.settings.SettingsPreferenceFragment;
@@ -29,19 +28,22 @@ import com.android.settingslib.core.lifecycle.Lifecycle;
 public class VibrateIconPreferenceController extends SettingPrefController {
 
     private static final String KEY_VIBRATE_ICON = "vibrate_icon";
-    private final boolean mHasVibrator;
 
     public VibrateIconPreferenceController(Context context, SettingsPreferenceFragment parent,
             Lifecycle lifecycle) {
         super(context, parent, lifecycle);
-        mHasVibrator = context.getSystemService(Vibrator.class).hasVibrator();
         mPreference = new SettingPref(
             TYPE_SECURE, KEY_VIBRATE_ICON, Secure.STATUS_BAR_SHOW_VIBRATE_ICON, 0 /*default off*/);
     }
 
+    /**
+     * PixelExperience: the vibrate icon is a switch of System > Status bar > Status bar icons
+     * (PeStatusBarIconSwitchController, the same setting), with every other status bar icon, so
+     * Sound does not offer it twice. The preferences API (SoundApiScreen) keeps it.
+     */
     @Override
     public boolean isAvailable() {
-        return mHasVibrator;
+        return false;
     }
 }
 // LINT.ThenChange(SoundApiScreen.kt)

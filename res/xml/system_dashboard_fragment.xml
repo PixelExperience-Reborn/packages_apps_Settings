@@ -150,8 +150,8 @@
             android:fragment="com.android.settings.datetime.DateTimeSettings"
             settings:controller="com.android.settings.datetime.DateTimePreferenceController"/>
 
-        <!-- PixelExperience: the icons of the status bar: notification icons, network speed and
-             system icons. -->
+        <!-- PixelExperience: Status bar: which notifications show an icon, and Status bar icons,
+             the page choosing what the status bar shows (network speed, system icons). -->
         <Preference
             android:key="pe_status_bar_settings"
             android:title="@string/pe_status_bar_title"
