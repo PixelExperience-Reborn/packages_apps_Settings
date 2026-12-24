@@ -55,6 +55,7 @@ final class PowerMenuSettingsUtils {
     static final int LONG_PRESS_POWER_GLOBAL_ACTIONS = 1; // a.k.a., Power Menu
     static final int LONG_PRESS_POWER_ASSISTANT_VALUE = 5; // Settings.Secure.ASSISTANT
 
+    private static final int KEY_CHORD_POWER_VOLUME_UP_MUTE_TOGGLE = 1;
     private static final int KEY_CHORD_POWER_VOLUME_UP_GLOBAL_ACTIONS = 2;
 
     private static final Uri POWER_BUTTON_LONG_PRESS_URI =
@@ -117,6 +118,13 @@ final class PowerMenuSettingsUtils {
             int keyChordDefaultValue =
                     context.getResources()
                             .getInteger(KEY_CHORD_POWER_VOLUME_UP_DEFAULT_VALUE_RESOURCE);
+            // A default that opens the Power Menu is the one for long press power for Assistant
+            // (the default of long press here): with the Power Menu on long press it would only
+            // repeat it, and leave "Prevent ringing" (Gestures) disabled. The chord toggles mute,
+            // as the summary of "Prevent ringing" promises for the Power Menu.
+            if (keyChordDefaultValue == KEY_CHORD_POWER_VOLUME_UP_GLOBAL_ACTIONS) {
+                keyChordDefaultValue = KEY_CHORD_POWER_VOLUME_UP_MUTE_TOGGLE;
+            }
             Settings.Global.putInt(
                     context.getContentResolver(),
                     KEY_CHORD_POWER_VOLUME_UP_SETTING,

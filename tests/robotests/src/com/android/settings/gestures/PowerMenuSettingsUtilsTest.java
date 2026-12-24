@@ -163,4 +163,19 @@ public class PowerMenuSettingsUtilsTest {
                                 Settings.Global.KEY_CHORD_POWER_VOLUME_UP))
                 .isEqualTo(1);
     }
+
+    @Test
+    public void setLongPressPowerForPowerMenu_defaultPowerMenuChord_setsMuteToggle()
+            throws Exception {
+        when(mResources.getInteger(com.android.internal.R.integer.config_keyChordPowerVolumeUp))
+                .thenReturn(2);
+
+        PowerMenuSettingsUtils.setLongPressPowerForPowerMenu(mContext);
+
+        assertThat(
+                        Settings.Global.getInt(
+                                mContext.getContentResolver(),
+                                Settings.Global.KEY_CHORD_POWER_VOLUME_UP))
+                .isEqualTo(1);
+    }
 }
