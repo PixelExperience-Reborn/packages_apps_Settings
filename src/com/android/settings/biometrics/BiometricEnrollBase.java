@@ -170,6 +170,9 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
         if (ThemeHelper.shouldApplyGlifExpressiveStyle(getApplicationContext())) {
             ThemeHelper.trySetSuwTheme(this);
         }
+        // After the setup wizard theme, which would set it again: no footer band while the
+        // content can be scrolled (see PeBiometricFooterWithoutBand).
+        getTheme().applyStyle(R.style.PeBiometricFooterWithoutBand, true);
         mChallenge = getIntent().getLongExtra(EXTRA_KEY_CHALLENGE, -1L);
         mSensorId = getIntent().getIntExtra(EXTRA_KEY_SENSOR_ID, -1);
         // Don't need to retrieve the HAT if it already exists. In some cases, the extras do not

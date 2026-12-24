@@ -1255,4 +1255,14 @@
     <style name="SatelliteLandingPageTheme" parent="Theme.SubSettingsBase">
         <item name="android:forceDarkAllowed">true</item>
     </style>
+
+    <!-- PixelExperience-Reborn: applied over the theme of the biometric enrollment screens. In
+         the expressive style GlifLayout gives the footer bar sudFooterBackgroundColor (a surface
+         container color) while the content can still be scrolled, and the background of the
+         screen once it cannot. That was a band across the bottom of the screen, behind the button
+         that scrolls down. Transparent, the footer bar shows the background of the screen in both
+         states, in every theme. -->
+    <style name="PeBiometricFooterWithoutBand">
+        <item name="sudFooterBackgroundColor">@android:color/transparent</item>
+    </style>
 </resources>
