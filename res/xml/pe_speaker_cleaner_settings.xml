@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Sound > Clear speaker. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_speaker_cleaner_screen"
+    android:title="@string/pe_speaker_cleaner_title">
+
+    <com.android.settings.sound.SpeakerCleanerPreference
+        android:key="pe_speaker_cleaner"
+        android:persistent="false"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_speaker_cleaner_footer"
+        android:title="@string/pe_speaker_cleaner_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

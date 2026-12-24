@@ -186,6 +186,16 @@
             android:order="-80"
             android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
             settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController"/>
+
+        <!-- PixelExperience: push water and dust out of the speaker with sound. -->
+        <Preference
+            android:key="pe_speaker_cleaner_settings"
+            android:title="@string/pe_speaker_cleaner_title"
+            android:summary="@string/pe_speaker_cleaner_summary"
+            android:fragment="com.android.settings.sound.PeSpeakerCleanerSettings"
+            android:order="-75"
+            settings:keywords="@string/pe_speaker_cleaner_keywords"
+            settings:controller="com.android.settings.sound.PeSpeakerCleanerPreferenceController"/>
     </PreferenceCategory>
 
     <!-- System sounds and vibrations category -->

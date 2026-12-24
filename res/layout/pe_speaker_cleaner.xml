@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     Sound > Clear speaker: the picture with the progress ring, how long it takes, how to hold
+     the phone, and the Start / Stop button. The status line is below the button, so that showing
+     it never moves the button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PeColorLab.Frame"
+    android:paddingTop="4dp">
+
+    <com.android.settings.sound.SpeakerCleanerView
+        android:id="@+id/pe_speaker_cleaner_art"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:background="@drawable/pe_color_lab_card_bg"
+        android:contentDescription="@string/pe_speaker_cleaner_art" />
+
+    <TextView
+        android:id="@+id/pe_speaker_cleaner_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:gravity="center_horizontal"
+        android:fontFamily="google-sans"
+        android:textColor="@color/pe_lab_on_surface"
+        android:textSize="20sp" />
+
+    <TextView
+        style="@style/PeHaptic.Hint"
+        android:gravity="center_horizontal"
+        android:text="@string/pe_speaker_cleaner_hint" />
+
+    <Button
+        android:id="@+id/pe_speaker_cleaner_button"
+        style="@style/ActionPrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:minHeight="56dp"
+        android:text="@string/pe_speaker_cleaner_start" />
+
+    <TextView
+        android:id="@+id/pe_speaker_cleaner_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center_horizontal"
+        android:fontFamily="google-sans-text"
+        android:textColor="@color/pe_lab_on_surface_variant"
+        android:textSize="14sp"
+        android:visibility="gone" />
+</LinearLayout>

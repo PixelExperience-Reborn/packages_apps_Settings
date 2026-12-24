@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Sound > Clear speaker: page and entry title [CHAR LIMIT=40] -->
+    <string name="pe_speaker_cleaner_title">Clear speaker</string>
+    <!-- Summary of the Clear speaker entry in Sound [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_summary">Push water and dust out of the speaker with sound</string>
+    <!-- Search keywords of Clear speaker [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_keywords">speaker, clean, clear, water, dust, eject, muffled, sound</string>
+    <!-- How long a run takes, before it starts [CHAR LIMIT=40] -->
+    <string name="pe_speaker_cleaner_duration">Takes 30 seconds</string>
+    <!-- Seconds left in a run [CHAR LIMIT=40] -->
+    <string name="pe_speaker_cleaner_left"><xliff:g id="seconds" example="27">%1$d</xliff:g> s left</string>
+    <!-- Shown when a run has played to its end [CHAR LIMIT=40] -->
+    <string name="pe_speaker_cleaner_finished">Done</string>
+    <!-- How to hold the phone during a run [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_hint">Hold the phone firmly with the speaker facing down and shake it gently while the sound plays, so the water can drain out.</string>
+    <!-- Button that starts a run [CHAR LIMIT=30] -->
+    <string name="pe_speaker_cleaner_start">Start</string>
+    <!-- Button that stops a run [CHAR LIMIT=30] -->
+    <string name="pe_speaker_cleaner_stop">Stop</string>
+    <!-- Button that starts another run after one has finished [CHAR LIMIT=30] -->
+    <string name="pe_speaker_cleaner_again">Run again</string>
+    <!-- Below the button after a run [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_done">If the sound is still muffled, run it again.</string>
+    <!-- Below the button when another app holds the audio [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_busy">Can\u2019t start while another app is using the audio, such as during a call.</string>
+    <!-- Content description of the picture [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_art">A phone with its speaker at the bottom, rocking from side to side</string>
+    <!-- Footer of the Clear speaker page [CHAR LIMIT=NONE] -->
+    <string name="pe_speaker_cleaner_footer">The phone plays a low tone through its speaker at full volume and sets the volume back afterwards. Don\u2019t hold the speaker to your ear.</string>
+</resources>
