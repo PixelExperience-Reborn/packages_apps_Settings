@@ -26,7 +26,9 @@ import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
 
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 
@@ -66,13 +68,39 @@ public class FaceEnrollAnimationDrawable extends Drawable
         mListener = listener;
 
         mSquarePaint = new Paint();
-        mSquarePaint.setColor(Color.WHITE);
+        mSquarePaint.setColor(backgroundColor(context));
         mSquarePaint.setAntiAlias(true);
 
         mCircleCutoutPaint = new Paint();
         mCircleCutoutPaint.setColor(Color.TRANSPARENT);
         mCircleCutoutPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         mCircleCutoutPaint.setAntiAlias(true);
+    }
+
+    /**
+     * The color around the circle of the preview: the background of the screen, so that only the
+     * circle stands out in the light, dark and pure black themes alike.
+     */
+    private static int backgroundColor(Context context) {
+        final TypedValue value = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.windowBackground, value, true)) {
+            if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                    && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                return value.data;
+            }
+            if (value.resourceId != 0) {
+                final Drawable background = context.getDrawable(value.resourceId);
+                if (background instanceof ColorDrawable) {
+                    return ((ColorDrawable) background).getColor();
+                }
+            }
+        }
+        if (context.getTheme().resolveAttribute(android.R.attr.colorBackground, value, true)
+                && value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            return value.data;
+        }
+        return Color.WHITE;
     }
 
     @Override
