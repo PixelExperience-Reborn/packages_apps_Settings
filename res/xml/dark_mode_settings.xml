@@ -52,6 +52,16 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="pe_pure_black_group">
+        <SwitchPreferenceCompat
+            android:key="pure_black_theme_enabled"
+            android:title="@string/pe_pure_black_title"
+            android:summary="@string/pe_pure_black_summary"
+            settings:keywords="@string/pe_pure_black_keywords"
+            settings:controller="com.android.settings.display.darkmode.PureBlackThemePreferenceController"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="display_category"
         android:title="@string/dark_theme_timing_category">
         <DropDownPreference

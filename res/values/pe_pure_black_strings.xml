@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Display > Dark theme: switch below the standard and expanded dark theme options [CHAR LIMIT=40] -->
+    <string name="pe_pure_black_title">Pure black</string>
+    <!-- Display > Dark theme: summary of the pure black switch [CHAR LIMIT=NONE] -->
+    <string name="pe_pure_black_summary">Fully black background in dark theme. Saves battery on AMOLED screens; Monet colors stay on cards and buttons</string>
+    <!-- Search keywords of the pure black switch [CHAR LIMIT=NONE] -->
+    <string name="pe_pure_black_keywords">black, pure black, amoled, oled, true black, dark, night</string>
+    <!-- Purpose of the pure black switch for the preferences API -->
+    <string name="pe_pure_black_purpose" translatable="false">Makes the dark theme background pure black and the blurred notification shade black glass</string>
+</resources>

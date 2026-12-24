@@ -126,6 +126,11 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
                     }
             }
             +PreferenceCategory(
+                key = "pe_pure_black_group",
+                purpose = R.string.pe_pure_black_purpose,
+                title = 0,
+            ) += { +PureBlackThemeSwitchPreference(isUiOnly) }
+            +PreferenceCategory(
                 key = "display_category",
                 purpose = R.string.display_category_purpose,
                 title = R.string.dark_theme_timing_category,

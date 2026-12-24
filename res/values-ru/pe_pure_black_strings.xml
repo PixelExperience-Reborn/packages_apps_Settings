@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_pure_black_title">Чисто чёрный</string>
+    <string name="pe_pure_black_summary">Абсолютно чёрный фон в тёмной теме. Экономит заряд на AMOLED-экране; цвета Monet остаются на карточках и кнопках</string>
+    <string name="pe_pure_black_keywords">чёрный, черный, чисто чёрный, amoled, oled, тёмная тема, ночь</string>
+</resources>
