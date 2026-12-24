@@ -169,12 +169,18 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
 
         mIsUsingLottie = getResources().getBoolean(R.bool.config_face_education_use_lottie);
         if (mIsUsingLottie) {
+            // The plain animation of AOSP is an empty placeholder: a device can ask for the
+            // expressive animation outside the expressive style too.
+            final boolean expressiveAnimation = mIsUsingExpressiveStyle || getResources()
+                    .getBoolean(R.bool.config_face_education_expressive_animation);
             mIllustrationDefault.stop();
             mIllustrationDefault.setVisibility(View.INVISIBLE);
-            mIllustrationLottie.setAnimation(mIsUsingExpressiveStyle
+            mIllustrationLottie.setAnimation(expressiveAnimation
                     ? R.raw.face_education_lottie_expressive : R.raw.face_education_lottie);
             if (mIsUsingExpressiveStyle) {
                 setupllIllustrationAnim(mIllustrationLottie);
+            } else if (expressiveAnimation) {
+                FaceEducationAnimationColors.apply(this, mIllustrationLottie);
             }
             mIllustrationLottie.setVisibility(View.VISIBLE);
 

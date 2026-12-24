@@ -17,4 +17,10 @@
          frames the face HAL analyses, in sensor orientation (landscape). -->
     <integer name="config_face_enroll_sensor_preview_width">640</integer>
     <integer name="config_face_enroll_sensor_preview_height">480</integer>
+
+    <!-- Whether the face education screen shows the expressive face animation also outside the
+         expressive setup style, with the accent color of the system. The plain animation of AOSP
+         (and its video) is an empty placeholder, so without this the screen has no illustration.
+         Only used with config_face_education_use_lottie. -->
+    <bool name="config_face_education_expressive_animation">false</bool>
 </resources>
