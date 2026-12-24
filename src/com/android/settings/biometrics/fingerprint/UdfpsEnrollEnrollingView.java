@@ -151,6 +151,31 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         mSensorAreaUpdatePending = true;
     }
 
+    /**
+     * In the expressive style GlifLayout gives the footer bar a background of its own while the
+     * header or the content can still be scrolled down (getFooterBarMoreToScrollBackgroundColor()),
+     * and the background of the screen once they cannot. In portrait the header of this screen is
+     * a scroll view of a fixed height (adjustScrollableHeaderHeight()), a title of three lines may
+     * not fit in it, and the header text is scrolled down and back by headerVerticalScrolling().
+     * With the footer bar laid out above the sensor area, that background was a band across the
+     * middle of the screen, above the progress ring, shown and hidden with the header text. The
+     * footer bar keeps the background of the screen there.
+     */
+    @Override
+    protected void onScrolling(boolean isBottom) {
+        super.onScrolling(isBottom || mSensorArea != null);
+    }
+
+    @Override
+    public WindowInsets onApplyWindowInsets(WindowInsets insets) {
+        final WindowInsets result = super.onApplyWindowInsets(insets);
+        // GlifLayout also sets the background of the footer bar here, without onScrolling().
+        if (mSensorArea != null) {
+            onScrolling(true);
+        }
+        return result;
+    }
+
     @Override
     protected View onInflateTemplate(LayoutInflater inflater, @LayoutRes int template) {
         final Configuration config = inflater.getContext().getResources().getConfiguration();
@@ -530,6 +555,9 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
                 .setPadding(0, 0, 0, 0);
         mUdfpsEnrollView.findViewById(R.id.udfps_enroll_animation_fp_view)
                 .setPadding(0, 0, 0, 0);
+
+        // The footer bar may already have the background for more content to scroll.
+        onScrolling(true);
     }
 
     private void swapHeaderAndContent() {
