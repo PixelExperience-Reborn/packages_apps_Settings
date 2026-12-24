@@ -56,6 +56,13 @@
         settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
 
     <Preference
+        android:key="pe_three_finger_screenshot"
+        android:title="@string/pe_three_finger_screenshot_title"
+        android:fragment="com.android.settings.gestures.PeThreeFingerScreenshotSettings"
+        settings:keywords="@string/pe_three_finger_screenshot_keywords"
+        settings:controller="com.android.settings.gestures.PeThreeFingerScreenshotPreferenceController" />
+
+    <Preference
         android:key="gesture_tap_screen_input_summary"
         android:title="@string/ambient_display_tap_screen_title"
         android:fragment="com.android.settings.gestures.TapScreenGestureSettings"

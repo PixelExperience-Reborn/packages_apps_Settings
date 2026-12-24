@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_three_finger_screenshot_title">Снимок тремя пальцами</string>
+    <string name="pe_three_finger_screenshot_main_switch">Использовать снимок тремя пальцами</string>
+    <string name="pe_three_finger_screenshot_label">Проведите тремя пальцами вниз</string>
+    <string name="pe_three_finger_screenshot_hint">Коснитесь экрана тремя пальцами одновременно и проведите вниз — получится снимок экрана, как кнопками питания и уменьшения громкости</string>
+    <string name="pe_three_finger_screenshot_footer">Работает на любом экране, в том числе на экране блокировки. Приложение под пальцами не реагирует на этот жест: ничего не прокрутится и не откроется. При включённом TalkBack свайп тремя пальцами остаётся жестом TalkBack.</string>
+    <string name="pe_three_finger_screenshot_art">Анимация: три пальца проводят вниз по экрану телефона, экран вспыхивает, и снимок уменьшается в угол</string>
+    <string name="pe_three_finger_screenshot_keywords">снимок экрана, скриншот, три пальца, 3 пальца, свайп, жест</string>
+</resources>

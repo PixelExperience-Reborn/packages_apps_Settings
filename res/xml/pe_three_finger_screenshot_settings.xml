@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     System > Gestures > Three-finger screenshot. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_three_finger_screenshot_screen"
+    android:title="@string/pe_three_finger_screenshot_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="pe_three_finger_screenshot_art"
+        android:layout="@layout/pe_three_finger_screenshot_art"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="three_finger_screenshot_enabled"
+        android:title="@string/pe_three_finger_screenshot_main_switch"
+        settings:keywords="@string/pe_three_finger_screenshot_keywords"
+        settings:controller="com.android.settings.gestures.PeThreeFingerScreenshotSwitchController" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_three_finger_screenshot_footer"
+        android:title="@string/pe_three_finger_screenshot_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

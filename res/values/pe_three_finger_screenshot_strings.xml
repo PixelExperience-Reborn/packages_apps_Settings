@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Title of the gesture page and its entry in System > Gestures [CHAR LIMIT=40] -->
+    <string name="pe_three_finger_screenshot_title">Three-finger screenshot</string>
+    <!-- Main switch of the three-finger screenshot page [CHAR LIMIT=60] -->
+    <string name="pe_three_finger_screenshot_main_switch">Use three-finger screenshot</string>
+    <!-- Under the picture: what to do [CHAR LIMIT=60] -->
+    <string name="pe_three_finger_screenshot_label">Swipe down with three fingers</string>
+    <!-- Under the picture, below the label [CHAR LIMIT=NONE] -->
+    <string name="pe_three_finger_screenshot_hint">Put three fingers on the screen together and swipe down to take a screenshot, as with the power and volume down buttons</string>
+    <!-- Footer of the three-finger screenshot page [CHAR LIMIT=NONE] -->
+    <string name="pe_three_finger_screenshot_footer">Works on any screen, the lock screen included. The app under your fingers does not react to the swipe, so nothing scrolls or opens. While TalkBack is on, a three-finger swipe stays a TalkBack gesture.</string>
+    <!-- Content description of the picture [CHAR LIMIT=NONE] -->
+    <string name="pe_three_finger_screenshot_art">Animation: three fingers swipe down a phone screen, the screen flashes and a screenshot shrinks into the corner</string>
+    <!-- Search keywords of the three-finger screenshot page [CHAR LIMIT=NONE] -->
+    <string name="pe_three_finger_screenshot_keywords">screenshot, screen capture, three fingers, 3 fingers, swipe, gesture</string>
+</resources>

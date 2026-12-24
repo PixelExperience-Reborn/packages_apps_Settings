@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     System > Gestures > Three-finger screenshot: the picture of the gesture and what to do. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/PeColorLab.Frame"
+    android:paddingTop="4dp">
+
+    <com.android.settings.gestures.ThreeFingerScreenshotView
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:background="@drawable/pe_color_lab_card_bg"
+        android:contentDescription="@string/pe_three_finger_screenshot_art" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:gravity="center_horizontal"
+        android:fontFamily="google-sans"
+        android:textColor="@color/pe_lab_on_surface"
+        android:textSize="20sp"
+        android:text="@string/pe_three_finger_screenshot_label" />
+
+    <TextView
+        style="@style/PeHaptic.Hint"
+        android:gravity="center_horizontal"
+        android:text="@string/pe_three_finger_screenshot_hint" />
+</LinearLayout>
