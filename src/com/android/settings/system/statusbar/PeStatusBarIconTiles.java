@@ -12,6 +12,7 @@ import android.content.res.Resources;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.provider.Settings;
 import android.util.Log;
@@ -38,7 +39,6 @@ final class PeStatusBarIconTiles {
     private static final String TAG = "PeStatusBarIconTiles";
     private static final String SYSTEMUI = "com.android.systemui";
     static final String KEY_NETWORK_SPEED = "pe_network_traffic_enabled";
-    private static final String KEY_LOCATION = "pe_status_bar_icon_location";
 
     /** Preference key: the drawable of SystemUI that the status bar shows for it. */
     private static final Map<String, String> SYSTEMUI_GLYPHS = Map.ofEntries(
@@ -51,12 +51,19 @@ final class PeStatusBarIconTiles {
             Map.entry("pe_status_bar_icon_alarm_clock", "stat_sys_alarm"),
             Map.entry("pe_status_bar_icon_nfc", "stat_sys_nfc"),
             Map.entry("pe_status_bar_icon_headset", "stat_sys_headset"),
-            Map.entry("pe_status_bar_icon_cast", "stat_sys_cast"),
+            // stat_sys_cast is a class of SystemUI (CastDrawable) around this glyph.
+            Map.entry("pe_status_bar_icon_cast", "ic_cast"),
             Map.entry("pe_status_bar_icon_data_saver", "stat_sys_data_saver"),
             Map.entry("pe_status_bar_icon_managed_profile", "stat_sys_managed_profile_status"),
             Map.entry("pe_status_bar_icon_airplane", "stat_sys_airplane_mode"));
-    /** The location icon of the status bar is the framework's (PrivacyType.TYPE_LOCATION). */
-    private static final String LOCATION_GLYPH = "perm_group_location";
+    /**
+     * Status bar icons that SystemUI takes from the framework: location (PrivacyType), Wi-Fi
+     * (WifiIcons) and, for mobile, the full bars of the framework (SystemUI draws its own).
+     */
+    private static final Map<String, String> FRAMEWORK_GLYPHS = Map.of(
+            "pe_status_bar_icon_location", "perm_group_location",
+            "pe_status_bar_icon_wifi", "ic_wifi_signal_4",
+            "pe_status_bar_icon_mobile", "ic_signal_cellular_4_4_bar");
 
     private PeStatusBarIconTiles() {}
 
@@ -87,8 +94,8 @@ final class PeStatusBarIconTiles {
         if (KEY_NETWORK_SPEED.equals(key)) {
             glyph = PeNetworkSpeedIcon.create(context,
                     systemUi != null ? systemUi.getResources() : null);
-        } else if (KEY_LOCATION.equals(key)) {
-            glyph = load(context, "android", LOCATION_GLYPH);
+        } else if (FRAMEWORK_GLYPHS.containsKey(key)) {
+            glyph = load(context, "android", FRAMEWORK_GLYPHS.get(key));
         } else if (systemUi != null && SYSTEMUI_GLYPHS.containsKey(key)) {
             glyph = load(systemUi, SYSTEMUI, SYSTEMUI_GLYPHS.get(key));
         }
@@ -100,7 +107,11 @@ final class PeStatusBarIconTiles {
     private static Drawable load(Context pkgContext, String pkg, String name) {
         try {
             final int id = pkgContext.getResources().getIdentifier(name, "drawable", pkg);
-            return id != 0 ? pkgContext.getDrawable(id) : null;
+            final Drawable drawable = id != 0 ? pkgContext.getDrawable(id) : null;
+            // Some status bar icons are a glyph inset for the spacing of the status bar: the
+            // glyph alone, so every tile shows its glyph at the same size.
+            return drawable instanceof InsetDrawable inset && inset.getDrawable() != null
+                    ? inset.getDrawable() : drawable;
         } catch (RuntimeException e) {
             Log.w(TAG, "Status bar icon " + pkg + ":" + name + " not loaded", e);
             return null;

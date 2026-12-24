@@ -42,10 +42,9 @@ public final class PeNetworkSpeedIcon extends Drawable {
         final float density = context.getResources().getDisplayMetrics().density;
         mUnit = unit;
         mSize = Math.round(SIZE * density);
-        for (Paint paint : new Paint[] {mNumberPaint, mUnitPaint}) {
-            paint.setTextAlign(Paint.Align.CENTER);
-            paint.setFontFeatureSettings("tnum");
-        }
+        // A fixed sample: proportional digits, so "1.2" stays compact.
+        mNumberPaint.setTextAlign(Paint.Align.CENTER);
+        mUnitPaint.setTextAlign(Paint.Align.CENTER);
         mNumberPaint.setTypeface(Typeface.create(Typeface.DEFAULT, 700, false));
         mNumberPaint.setTextSize(NUMBER_TEXT * density);
         mUnitPaint.setTypeface(Typeface.create(Typeface.DEFAULT, 600, false));
