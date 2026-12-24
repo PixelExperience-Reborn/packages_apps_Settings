@@ -24,8 +24,11 @@ import static android.hardware.biometrics.BiometricFaceConstants.FEATURE_REQUIRE
 import android.app.settings.SettingsEnums;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Surface;
 import android.view.View;
 import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
@@ -51,16 +54,24 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
     private static final String TAG = "FaceEnrollEnrolling";
     private static final boolean DEBUG = false;
     private static final String TAG_FACE_PREVIEW = "tag_preview";
+    // How long the completion animation of the ring may take before the finish screen opens
+    private static final long FINISH_ANIMATION_TIMEOUT_MS = 3000;
 
     private TextView mErrorText;
     private Interpolator mLinearOutSlowInInterpolator;
     private FaceEnrollPreviewFragment mPreviewFragment;
 
     private ArrayList<Integer> mDisabledFeatures = new ArrayList<>();
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    // Whether the face HAL draws the preview into the surface of mPreviewFragment
+    private boolean mSensorDrawsPreview;
+    private Surface mPreviewSurface;
+    private boolean mFinishLaunched;
+    private final Runnable mFinishRunnable = this::launchFinishOnce;
     private ParticleCollection.Listener mListener = new ParticleCollection.Listener() {
         @Override
         public void onEnrolled() {
-            FaceEnrollEnrolling.this.launchFinish(mToken);
+            launchFinishOnce();
         }
     };
 
@@ -120,7 +131,15 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             mDisabledFeatures.add(FEATURE_REQUIRE_ATTENTION);
         }
 
+        mSensorDrawsPreview = getResources().getBoolean(
+                R.bool.config_face_enroll_sensor_draws_preview);
         startEnrollment();
+    }
+
+    @Override
+    protected void onDestroy() {
+        mHandler.removeCallbacks(mFinishRunnable);
+        super.onDestroy();
     }
 
     @Override
@@ -144,15 +163,45 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
 
     @Override
     protected void startEnrollmentInternal() {
+        if (mSensorDrawsPreview && mPreviewSurface == null) {
+            // The face HAL captures with the front camera and draws the preview into the surface
+            // of the preview: enroll once that surface exists.
+            attachPreviewFragment();
+            mPreviewFragment.setPreviewSurfaceListener(this::onPreviewSurfaceAvailable);
+            return;
+        }
         super.startEnrollmentInternal();
-        mPreviewFragment = (FaceEnrollPreviewFragment) getSupportFragmentManager()
-                .findFragmentByTag(TAG_FACE_PREVIEW);
+        attachPreviewFragment();
+    }
+
+    private void attachPreviewFragment() {
+        if (mPreviewFragment == null) {
+            mPreviewFragment = (FaceEnrollPreviewFragment) getSupportFragmentManager()
+                    .findFragmentByTag(TAG_FACE_PREVIEW);
+        }
         if (mPreviewFragment == null) {
             mPreviewFragment = new FaceEnrollPreviewFragment();
             getSupportFragmentManager().beginTransaction().add(mPreviewFragment, TAG_FACE_PREVIEW)
                     .commitAllowingStateLoss();
         }
         mPreviewFragment.setListener(mListener);
+    }
+
+    private void onPreviewSurfaceAvailable(Surface surface) {
+        mPreviewFragment.setPreviewSurfaceListener(null);
+        mPreviewSurface = surface;
+        if (!isFinishing() && !isDestroyed()) {
+            startEnrollmentInternal();
+        }
+    }
+
+    private void launchFinishOnce() {
+        mHandler.removeCallbacks(mFinishRunnable);
+        if (mFinishLaunched || isFinishing() || isDestroyed()) {
+            return;
+        }
+        mFinishLaunched = true;
+        launchFinish(mToken);
     }
 
     @Override
@@ -167,7 +216,7 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             disabledFeatures[i] = mDisabledFeatures.get(i);
         }
 
-        return new FaceEnrollSidecar(disabledFeatures, getIntent());
+        return new FaceEnrollSidecar(disabledFeatures, getIntent(), mPreviewSurface);
     }
 
     @Override
@@ -210,16 +259,16 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
         }
         mPreviewFragment.onEnrollmentProgressChange(steps, remaining);
 
-        // TODO: Update the actual animation
-        showError("Steps: " + steps + " Remaining: " + remaining);
-
-        // TODO: Have this match any animations that UX comes up with
         if (remaining == 0) {
             // Force the reload of the FaceEnroll slice in case a user has enrolled,
             // this will cause the slice to no longer appear.
             getApplicationContext().getContentResolver().notifyChange(
                     CustomSliceRegistry.FACE_ENROLL_SLICE_URI, null);
-            launchFinish(mToken);
+            mErrorText.animate().cancel();
+            mErrorText.setVisibility(View.INVISIBLE);
+            // The ring completes around the face first (ParticleCollection calls onEnrolled),
+            // then the finish screen opens; at the latest after the timeout.
+            mHandler.postDelayed(mFinishRunnable, FINISH_ANIMATION_TIMEOUT_MS);
         }
     }
 

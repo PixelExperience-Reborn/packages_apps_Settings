@@ -20,6 +20,9 @@ import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.content.Intent;
 import android.hardware.face.FaceManager;
+import android.view.Surface;
+
+import androidx.annotation.Nullable;
 
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 
@@ -36,9 +39,18 @@ public class FaceEnrollSidecar extends BiometricEnrollSidecar {
 
     private Intent mIntent;
 
+    // Surface that the face HAL draws the preview into, if it draws it
+    @Nullable private final Surface mPreviewSurface;
+
     public FaceEnrollSidecar(int[] disabledFeatures, Intent intent) {
+        this(disabledFeatures, intent, null /* previewSurface */);
+    }
+
+    public FaceEnrollSidecar(int[] disabledFeatures, Intent intent,
+            @Nullable Surface previewSurface) {
         mDisabledFeatures = Arrays.copyOf(disabledFeatures, disabledFeatures.length);
         mIntent = intent;
+        mPreviewSurface = previewSurface;
     }
 
     @Override
@@ -50,6 +62,11 @@ public class FaceEnrollSidecar extends BiometricEnrollSidecar {
     @Override
     public void startEnrollment() {
         super.startEnrollment();
+        if (mPreviewSurface != null) {
+            mFaceUpdater.enroll(mUserId, mToken, mEnrollmentCancel, mEnrollmentCallback,
+                    mDisabledFeatures, mPreviewSurface, false /* debugConsent */, mIntent);
+            return;
+        }
         mFaceUpdater.enroll(mUserId, mToken, mEnrollmentCancel,
                 mEnrollmentCallback, mDisabledFeatures, mIntent);
     }

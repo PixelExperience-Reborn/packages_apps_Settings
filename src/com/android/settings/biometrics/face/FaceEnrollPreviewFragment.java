@@ -38,6 +38,8 @@ import android.view.TextureView;
 import android.view.View;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
+
 import com.android.settings.R;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 import com.android.settings.core.InstrumentedPreferenceFragment;
@@ -56,6 +58,15 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     private static final int MAX_PREVIEW_WIDTH = 1920;
     private static final int MAX_PREVIEW_HEIGHT = 1080;
 
+    /**
+     * Receives the surface of the preview when the face HAL draws the enrollment preview itself
+     * ({@code config_face_enroll_sensor_draws_preview}).
+     */
+    public interface PreviewSurfaceListener {
+        /** The surface to pass to FaceManager#enroll; it stays valid while this fragment lives. */
+        void onPreviewSurfaceAvailable(@NonNull Surface surface);
+    }
+
     private Handler mHandler = new Handler(Looper.getMainLooper());
     private CameraManager mCameraManager;
     private String mCameraId;
@@ -65,6 +76,11 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     private CaptureRequest mPreviewRequest;
     private Size mPreviewSize;
     private ParticleCollection.Listener mListener;
+
+    // Whether the face HAL draws the preview into mPreviewSurface (it holds the camera)
+    private boolean mSensorDrawsPreview;
+    private PreviewSurfaceListener mPreviewSurfaceListener;
+    private Surface mPreviewSurface;
 
     // View used to contain the circular cutout and enrollment animation drawable
     private ImageView mCircleView;
@@ -90,18 +106,31 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         @Override
         public void onSurfaceTextureAvailable(
                 SurfaceTexture surfaceTexture, int width, int height) {
-            openCamera(width, height);
+            startPreview(width, height);
         }
 
         @Override
         public void onSurfaceTextureSizeChanged(
                 SurfaceTexture surfaceTexture, int width, int height) {
             // Shouldn't be called, but do this for completeness.
-            configureTransform(width, height);
+            if (mSensorDrawsPreview) {
+                if (mPreviewSize != null) {
+                    // TextureView resets the buffer size to its own size when it is resized.
+                    surfaceTexture.setDefaultBufferSize(
+                            mPreviewSize.getWidth(), mPreviewSize.getHeight());
+                    configureSensorTransform(width, height);
+                }
+            } else {
+                configureTransform(width, height);
+            }
         }
 
         @Override
         public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+            if (mPreviewSurface != null) {
+                mPreviewSurface.release();
+                mPreviewSurface = null;
+            }
             return true;
         }
 
@@ -197,6 +226,8 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         mCircleView.setImageDrawable(mAnimationDrawable);
 
         mCameraManager = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
+        mSensorDrawsPreview = getResources().getBoolean(
+                R.bool.config_face_enroll_sensor_draws_preview);
     }
 
     @Override
@@ -207,10 +238,10 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         // available, and "onSurfaceTextureAvailable" will not be called. In that case, we can open
         // a camera and start preview from here (otherwise, we wait until the surface is ready in
         // the SurfaceTextureListener).
+        // The listener also follows the size and the end of the surface.
+        mTextureView.setSurfaceTextureListener(mSurfaceTextureListener);
         if (mTextureView.isAvailable()) {
-            openCamera(mTextureView.getWidth(), mTextureView.getHeight());
-        } else {
-            mTextureView.setSurfaceTextureListener(mSurfaceTextureListener);
+            startPreview(mTextureView.getWidth(), mTextureView.getHeight());
         }
     }
 
@@ -237,6 +268,90 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
 
     public void setListener(ParticleCollection.Listener listener) {
         mListener = listener;
+    }
+
+    /** Sets the listener of the preview surface that the face HAL draws into. */
+    public void setPreviewSurfaceListener(PreviewSurfaceListener listener) {
+        mPreviewSurfaceListener = listener;
+        if (listener != null && mPreviewSurface != null) {
+            listener.onPreviewSurfaceAvailable(mPreviewSurface);
+        }
+    }
+
+    /**
+     * Starts the preview once the surface of the texture view exists: opens the camera, or hands
+     * the surface to the enrollment when the face HAL draws the preview.
+     */
+    private void startPreview(int width, int height) {
+        if (!mSensorDrawsPreview) {
+            openCamera(width, height);
+            return;
+        }
+        if (mPreviewSurface != null) {
+            return;
+        }
+        // The HAL adds this surface to the capture session of the front camera: the camera
+        // service rotates and mirrors the frames for the display, and the size of the stream is
+        // the buffer size of the surface.
+        final SurfaceTexture texture = mTextureView.getSurfaceTexture();
+        mPreviewSize = new Size(
+                getResources().getInteger(R.integer.config_face_enroll_sensor_preview_width),
+                getResources().getInteger(R.integer.config_face_enroll_sensor_preview_height));
+        texture.setDefaultBufferSize(mPreviewSize.getWidth(), mPreviewSize.getHeight());
+        configureSensorTransform(width, height);
+        mPreviewSurface = new Surface(texture);
+        if (mPreviewSurfaceListener != null) {
+            mPreviewSurfaceListener.onPreviewSurfaceAvailable(mPreviewSurface);
+        }
+    }
+
+    /**
+     * Fills the square texture view with the preview of the face HAL, centered and with its
+     * aspect ratio: the camera service turns the frames by the sensor orientation, so in the
+     * portrait screen a landscape stream shows as portrait.
+     */
+    private void configureSensorTransform(int viewWidth, int viewHeight) {
+        if (viewWidth == 0 || viewHeight == 0) {
+            return;
+        }
+        final boolean turned = frontSensorOrientation() % 180 != 0;
+        final float contentWidth = turned ? mPreviewSize.getHeight() : mPreviewSize.getWidth();
+        final float contentHeight = turned ? mPreviewSize.getWidth() : mPreviewSize.getHeight();
+        // The texture view stretches the frames over the whole view: scale them back to their
+        // aspect ratio, so that they cover the view (center crop).
+        final float cover = Math.max(viewWidth / contentWidth, viewHeight / contentHeight);
+        final float scale = getFloatDimen(R.dimen.face_preview_scale);
+        final Matrix transform = new Matrix();
+        transform.setScale(contentWidth * cover / viewWidth * scale,
+                contentHeight * cover / viewHeight * scale, viewWidth / 2f, viewHeight / 2f);
+        transform.postTranslate(getFloatDimen(R.dimen.face_preview_translate_x),
+                getFloatDimen(R.dimen.face_preview_translate_y));
+        mTextureView.setTransform(transform);
+    }
+
+    private int frontSensorOrientation() {
+        try {
+            for (String cameraId : mCameraManager.getCameraIdList()) {
+                final CameraCharacteristics characteristics =
+                        mCameraManager.getCameraCharacteristics(cameraId);
+                final Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
+                if (facing != null && facing == CameraCharacteristics.LENS_FACING_FRONT) {
+                    final Integer orientation =
+                            characteristics.get(CameraCharacteristics.SENSOR_ORIENTATION);
+                    return orientation != null ? orientation : 0;
+                }
+            }
+        } catch (CameraAccessException e) {
+            Log.e(TAG, "Unable to read the orientation of the front camera", e);
+        }
+        // Phone cameras are mounted in landscape.
+        return 270;
+    }
+
+    private float getFloatDimen(int id) {
+        final TypedValue value = new TypedValue();
+        getResources().getValue(id, value, true /* resolveRefs */);
+        return value.getFloat();
     }
 
     /**

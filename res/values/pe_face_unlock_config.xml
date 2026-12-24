@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Whether the face sensor can require attention (eyes open, looking at the screen). When
+         false the "Require eyes to be open" setting is not shown and the footer of the face
+         settings says that the phone can be unlocked with the eyes closed. -->
+    <bool name="config_face_attention_supported">true</bool>
+
+    <!-- Whether the face HAL captures with the front camera itself and draws the enrollment
+         preview into the surface that the enrollment screen passes to FaceManager#enroll, as an
+         output of its own camera session. The screen then never opens the camera (the HAL holds
+         it) and starts the enrollment once that surface exists. -->
+    <bool name="config_face_enroll_sensor_draws_preview">false</bool>
+
+    <!-- Buffer size of that surface: a size of the front camera with the aspect ratio of the
+         frames the face HAL analyses, in sensor orientation (landscape). -->
+    <integer name="config_face_enroll_sensor_preview_width">640</integer>
+    <integer name="config_face_enroll_sensor_preview_height">480</integer>
+</resources>
