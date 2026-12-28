@@ -332,8 +332,9 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
      * content can still be scrolled, and another one once it cannot. That color comes from the
      * theme (PeBiometricFooterWithoutBand makes it transparent) or from the partner
      * configuration of the setup wizard, which no theme of Settings can change. It was a band
-     * across the bottom of the screen, behind the button that scrolls down, in every theme.
-     * Before each frame, a color set on the footer bar is taken away again.
+     * across the bottom of the screen, behind the button that scrolls down, in every theme, and
+     * SystemNavBarMixin painted the navigation bar under it the same color. Before each frame, a
+     * color set on the footer bar or the navigation bar is taken away again.
      */
     @Override
     public void onContentChanged() {
@@ -349,13 +350,17 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
         });
     }
 
-    private static void clearFooterBarColor(GlifLayout layout) {
+    @SuppressWarnings("deprecation") // The color of the navigation bar, set by SystemNavBarMixin.
+    private void clearFooterBarColor(GlifLayout layout) {
         final FooterBarMixin footerBar = layout.getMixin(FooterBarMixin.class);
         // Null until the first button is added.
         final LinearLayout container = footerBar != null ? footerBar.getButtonContainer() : null;
         if (container != null && container.getBackground() instanceof ColorDrawable color
                 && color.getColor() != Color.TRANSPARENT) {
             container.setBackgroundColor(Color.TRANSPARENT);
+        }
+        if (getWindow().getNavigationBarColor() != Color.TRANSPARENT) {
+            getWindow().setNavigationBarColor(Color.TRANSPARENT);
         }
     }
 
