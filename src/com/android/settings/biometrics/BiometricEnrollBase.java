@@ -22,6 +22,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.os.UserHandle;
@@ -161,6 +162,9 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
     protected OnboardingEvent mOnboardingEvent;
     protected ArrayList<Integer> mActions = new ArrayList<>();
     protected long mStartTimeMillis;
+    /** Layout whose footer bar is kept without a band of color, see onContentChanged(). */
+    @Nullable
+    private GlifLayout mFooterBandFreeLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -320,6 +324,39 @@ public abstract class BiometricEnrollBase extends InstrumentedActivity {
 
     protected void initViews() {
         getWindow().setStatusBarColor(Color.TRANSPARENT);
+    }
+
+    /**
+     * The footer bar of the enrollment screens shows the background of the screen. In the
+     * expressive style GlifLayout and RequireScrollMixin give it a color of its own while the
+     * content can still be scrolled, and another one once it cannot. That color comes from the
+     * theme (PeBiometricFooterWithoutBand makes it transparent) or from the partner
+     * configuration of the setup wizard, which no theme of Settings can change. It was a band
+     * across the bottom of the screen, behind the button that scrolls down, in every theme.
+     * Before each frame, a color set on the footer bar is taken away again.
+     */
+    @Override
+    public void onContentChanged() {
+        super.onContentChanged();
+        final View view = findViewById(R.id.setup_wizard_layout);
+        if (!(view instanceof GlifLayout layout) || layout == mFooterBandFreeLayout) {
+            return;
+        }
+        mFooterBandFreeLayout = layout;
+        layout.getViewTreeObserver().addOnPreDrawListener(() -> {
+            clearFooterBarColor(layout);
+            return true;
+        });
+    }
+
+    private static void clearFooterBarColor(GlifLayout layout) {
+        final FooterBarMixin footerBar = layout.getMixin(FooterBarMixin.class);
+        // Null until the first button is added.
+        final LinearLayout container = footerBar != null ? footerBar.getButtonContainer() : null;
+        if (container != null && container.getBackground() instanceof ColorDrawable color
+                && color.getColor() != Color.TRANSPARENT) {
+            container.setBackgroundColor(Color.TRANSPARENT);
+        }
     }
 
     protected GlifLayout getLayout() {
