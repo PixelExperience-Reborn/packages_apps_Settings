@@ -77,7 +77,7 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         final SliderPreference preference = screen.findPreference(getPreferenceKey());
         mSettingsContentObserver.onDisplayPreference(this, preference);
         preference.setEnabled(mPreferenceConfig.isPreferenceEnabled());
-        preference.setSummaryProvider(unused -> getSummary());
+        preference.setSummaryProvider(unused -> getStrengthSummary());
         preference.setMin(getMin());
         preference.setMax(getMax());
         preference.setSliderIncrement(1); // Discrete slider
@@ -94,8 +94,12 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         preference.setSliderStateDescription(getStateDescription());
     }
 
-    /** The reason the slider is disabled, if any, else the strength it sets. */
-    private CharSequence getSummary() {
+    /**
+     * The reason the slider is disabled, if any, else the strength it sets. Not getSummary():
+     * that one is public in AbstractPreferenceController and would make refreshSummary() call
+     * setSummary() on a preference that has a summary provider, which throws.
+     */
+    private CharSequence getStrengthSummary() {
         final CharSequence summary = mPreferenceConfig.getSummary();
         if (summary != null || !mSetsStrength || !mPreferenceConfig.isPreferenceEnabled()) {
             return summary;
