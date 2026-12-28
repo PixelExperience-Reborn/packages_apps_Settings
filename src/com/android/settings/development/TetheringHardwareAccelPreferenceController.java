@@ -64,11 +64,18 @@ public class TetheringHardwareAccelPreferenceController extends DeveloperOptions
         ((TwoStatePreference) mPreference).setChecked(tetheringMode != SETTING_VALUE_OFF);
     }
 
+    /**
+     * Turning developer options off returns the setting to its default, and the default is
+     * hardware acceleration on: the Tethering module's OffloadController reads an unset
+     * {@link Settings.Global#TETHER_OFFLOAD_DISABLED} as 0, and so does {@link #updateState}.
+     * Writing "disabled" here instead turned the offload off for good the first time developer
+     * options were switched off, and it stayed off after they were switched on again.
+     */
     @Override
     protected void onDeveloperOptionsSwitchDisabled() {
         super.onDeveloperOptionsSwitchDisabled();
         Settings.Global.putInt(mContext.getContentResolver(),
-                Settings.Global.TETHER_OFFLOAD_DISABLED, SETTING_VALUE_OFF);
-        ((TwoStatePreference) mPreference).setChecked(false);
+                Settings.Global.TETHER_OFFLOAD_DISABLED, SETTING_VALUE_ON);
+        ((TwoStatePreference) mPreference).setChecked(true);
     }
 }
