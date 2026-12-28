@@ -163,6 +163,15 @@
             settings:keywords="@string/pe_status_bar_keywords"
             settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
 
+        <!-- "VoLTE" next to the signal of each SIM while it calls over VoLTE or VoNR (SystemUI
+             MobileVolteRepository); slot "volte", shown by default. -->
+        <SwitchPreferenceCompat
+            android:key="pe_status_bar_icon_volte"
+            android:title="@string/pe_status_bar_icon_volte"
+            android:icon="@drawable/ic_pe_status_bar_volte"
+            settings:keywords="@string/pe_status_bar_volte_keywords"
+            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
+
         <SwitchPreferenceCompat
             android:key="pe_status_bar_icon_airplane"
             android:title="@string/pe_status_bar_icon_airplane"

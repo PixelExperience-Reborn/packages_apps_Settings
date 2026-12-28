@@ -42,6 +42,7 @@
     <string name="pe_status_bar_icon_managed_profile">Рабочий профиль</string>
     <string name="pe_status_bar_icon_wifi">Wi-Fi</string>
     <string name="pe_status_bar_icon_mobile">Мобильная сеть</string>
+    <string name="pe_status_bar_volte_keywords">volte, vonr, ims, звонки по LTE, строка состояния, значок</string>
     <string name="pe_status_bar_icon_airplane">Режим полёта</string>
     <string name="pe_status_bar_footer">Индикаторы камеры и микрофона показываются всегда, пока приложение ими пользуется: они защищают вашу конфиденциальность.</string>
 </resources>

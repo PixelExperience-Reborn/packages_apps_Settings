@@ -47,6 +47,7 @@ public class PeStatusBarSlotController extends TogglePreferenceController {
                 return pm.hasSystemFeature(PackageManager.FEATURE_NFC)
                         ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
             case "mobile":
+            case "volte":
                 return pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
                         ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
             case "bluetooth":

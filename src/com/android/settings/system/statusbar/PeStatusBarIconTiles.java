@@ -55,6 +55,7 @@ final class PeStatusBarIconTiles {
             Map.entry("pe_status_bar_icon_cast", "ic_cast"),
             Map.entry("pe_status_bar_icon_data_saver", "stat_sys_data_saver"),
             Map.entry("pe_status_bar_icon_managed_profile", "stat_sys_managed_profile_status"),
+            Map.entry("pe_status_bar_icon_volte", "stat_sys_volte"),
             Map.entry("pe_status_bar_icon_airplane", "stat_sys_airplane_mode"));
     /**
      * Status bar icons that SystemUI takes from the framework: location (PrivacyType), Wi-Fi

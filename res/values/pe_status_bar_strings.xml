@@ -54,6 +54,10 @@
     <string name="pe_status_bar_icon_managed_profile">Work profile</string>
     <string name="pe_status_bar_icon_wifi">Wi-Fi</string>
     <string name="pe_status_bar_icon_mobile">Mobile network</string>
+    <!-- Status bar icon: "VoLTE" next to the signal of a SIM while calls go over VoLTE -->
+    <string name="pe_status_bar_icon_volte" translatable="false">VoLTE</string>
+    <!-- Search keywords of the VoLTE status bar icon row [CHAR LIMIT=NONE] -->
+    <string name="pe_status_bar_volte_keywords">volte, vonr, ims, voice over lte, status bar, icon</string>
     <string name="pe_status_bar_icon_airplane">Airplane mode</string>
     <!-- Footer of the Status bar icons page [CHAR LIMIT=NONE] -->
     <string name="pe_status_bar_footer">The camera and microphone indicators always show while an app uses them: they protect your privacy.</string>
