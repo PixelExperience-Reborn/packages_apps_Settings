@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Tehnoloogia"</string>
+    <string name="pe_battery_info_health">"Seisund"</string>
+    <string name="pe_battery_info_temperature">"Temperatuur"</string>
+    <string name="pe_battery_info_voltage">"Pinge"</string>
+    <string name="pe_battery_info_design_capacity">"Nimimahtuvus"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maksimaalne mahtuvus"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Hea"</string>
+    <string name="pe_battery_info_health_overheat">"Ülekuumenemine"</string>
+    <string name="pe_battery_info_health_dead">"Rikkis"</string>
+    <string name="pe_battery_info_health_over_voltage">"Ülepinge"</string>
+    <string name="pe_battery_info_health_failure">"Tõrge"</string>
+    <string name="pe_battery_info_health_cold">"Liiga külm"</string>
+    <string name="pe_battery_info_entry_summary">"Seisund, mahtuvus ja laadimistsüklid"</string>
+</resources>

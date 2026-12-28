@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Technológia"</string>
+    <string name="pe_battery_info_health">"Állapot"</string>
+    <string name="pe_battery_info_temperature">"Hőmérséklet"</string>
+    <string name="pe_battery_info_voltage">"Feszültség"</string>
+    <string name="pe_battery_info_design_capacity">"Névleges kapacitás"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maximális kapacitás"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Jó"</string>
+    <string name="pe_battery_info_health_overheat">"Túlmelegedés"</string>
+    <string name="pe_battery_info_health_dead">"Tönkrement"</string>
+    <string name="pe_battery_info_health_over_voltage">"Túlfeszültség"</string>
+    <string name="pe_battery_info_health_failure">"Hiba"</string>
+    <string name="pe_battery_info_health_cold">"Túl hideg"</string>
+    <string name="pe_battery_info_entry_summary">"Állapot, kapacitás és töltési ciklusok"</string>
+</resources>

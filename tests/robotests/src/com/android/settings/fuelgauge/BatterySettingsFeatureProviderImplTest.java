@@ -56,8 +56,8 @@ public class BatterySettingsFeatureProviderImplTest {
     }
 
     @Test
-    public void isBatteryInfoEnabled_default_returnFalse() {
-        assertThat(mImpl.isBatteryInfoEnabled(mContext)).isFalse();
+    public void isBatteryInfoEnabled_default_returnTrue() {
+        assertThat(mImpl.isBatteryInfoEnabled(mContext)).isTrue();
     }
 
     @Test

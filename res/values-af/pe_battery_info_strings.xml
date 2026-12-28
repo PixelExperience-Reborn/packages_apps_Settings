@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Tegnologie"</string>
+    <string name="pe_battery_info_health">"Gesondheid"</string>
+    <string name="pe_battery_info_temperature">"Temperatuur"</string>
+    <string name="pe_battery_info_voltage">"Spanning"</string>
+    <string name="pe_battery_info_design_capacity">"Ontwerpkapasiteit"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maksimum kapasiteit"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Goed"</string>
+    <string name="pe_battery_info_health_overheat">"Oorverhitting"</string>
+    <string name="pe_battery_info_health_dead">"Defek"</string>
+    <string name="pe_battery_info_health_over_voltage">"Oorspanning"</string>
+    <string name="pe_battery_info_health_failure">"Fout"</string>
+    <string name="pe_battery_info_health_cold">"Te koud"</string>
+    <string name="pe_battery_info_entry_summary">"Gesondheid, kapasiteit en laaisiklusse"</string>
+</resources>

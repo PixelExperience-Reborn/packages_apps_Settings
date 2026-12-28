@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Tehnoloģija"</string>
+    <string name="pe_battery_info_health">"Stāvoklis"</string>
+    <string name="pe_battery_info_temperature">"Temperatūra"</string>
+    <string name="pe_battery_info_voltage">"Spriegums"</string>
+    <string name="pe_battery_info_design_capacity">"Nominālā ietilpība"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maksimālā ietilpība"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Labs"</string>
+    <string name="pe_battery_info_health_overheat">"Pārkaršana"</string>
+    <string name="pe_battery_info_health_dead">"Bojāts"</string>
+    <string name="pe_battery_info_health_over_voltage">"Pārspriegums"</string>
+    <string name="pe_battery_info_health_failure">"Kļūme"</string>
+    <string name="pe_battery_info_health_cold">"Pārāk auksts"</string>
+    <string name="pe_battery_info_entry_summary">"Stāvoklis, ietilpība un uzlādes cikli"</string>
+</resources>

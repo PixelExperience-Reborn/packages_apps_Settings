@@ -43,7 +43,8 @@ public class BatterySettingsFeatureProviderImpl implements BatterySettingsFeatur
 
     @Override
     public boolean isBatteryInfoEnabled(Context context) {
-        return false;
+        // PixelExperience-Reborn: Battery information, from Battery and from About phone.
+        return true;
     }
 
     @Override

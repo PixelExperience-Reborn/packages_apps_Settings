@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"טכנולוגיה"</string>
+    <string name="pe_battery_info_health">"מצב"</string>
+    <string name="pe_battery_info_temperature">"טמפרטורה"</string>
+    <string name="pe_battery_info_voltage">"מתח"</string>
+    <string name="pe_battery_info_design_capacity">"קיבולת מתוכננת"</string>
+    <string name="pe_battery_info_maximum_capacity">"קיבולת מקסימלית"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"טוב"</string>
+    <string name="pe_battery_info_health_overheat">"התחממות יתר"</string>
+    <string name="pe_battery_info_health_dead">"לא תקינה"</string>
+    <string name="pe_battery_info_health_over_voltage">"מתח יתר"</string>
+    <string name="pe_battery_info_health_failure">"תקלה"</string>
+    <string name="pe_battery_info_health_cold">"קור קיצוני"</string>
+    <string name="pe_battery_info_entry_summary">"מצב, קיבולת ומחזורי טעינה"</string>
+</resources>

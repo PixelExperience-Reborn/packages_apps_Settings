@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Technológia"</string>
+    <string name="pe_battery_info_health">"Stav"</string>
+    <string name="pe_battery_info_temperature">"Teplota"</string>
+    <string name="pe_battery_info_voltage">"Napätie"</string>
+    <string name="pe_battery_info_design_capacity">"Menovitá kapacita"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maximálna kapacita"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Dobrý"</string>
+    <string name="pe_battery_info_health_overheat">"Prehriatie"</string>
+    <string name="pe_battery_info_health_dead">"Nefunkčná"</string>
+    <string name="pe_battery_info_health_over_voltage">"Prepätie"</string>
+    <string name="pe_battery_info_health_failure">"Porucha"</string>
+    <string name="pe_battery_info_health_cold">"Podchladenie"</string>
+    <string name="pe_battery_info_entry_summary">"Stav, kapacita a cykly nabíjania"</string>
+</resources>

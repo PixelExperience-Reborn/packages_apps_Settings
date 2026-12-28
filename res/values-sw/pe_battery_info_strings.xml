@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Teknolojia"</string>
+    <string name="pe_battery_info_health">"Hali"</string>
+    <string name="pe_battery_info_temperature">"Halijoto"</string>
+    <string name="pe_battery_info_voltage">"Volteji"</string>
+    <string name="pe_battery_info_design_capacity">"Uwezo wa muundo"</string>
+    <string name="pe_battery_info_maximum_capacity">"Uwezo wa juu zaidi"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Nzuri"</string>
+    <string name="pe_battery_info_health_overheat">"Joto jingi kupita kiasi"</string>
+    <string name="pe_battery_info_health_dead">"Imeharibika"</string>
+    <string name="pe_battery_info_health_over_voltage">"Volteji ya juu kupita kiasi"</string>
+    <string name="pe_battery_info_health_failure">"Hitilafu"</string>
+    <string name="pe_battery_info_health_cold">"Baridi kupita kiasi"</string>
+    <string name="pe_battery_info_entry_summary">"Hali, uwezo na mizunguko ya kuchaji"</string>
+</resources>

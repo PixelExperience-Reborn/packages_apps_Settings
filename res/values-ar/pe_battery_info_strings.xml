@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"التكنولوجيا"</string>
+    <string name="pe_battery_info_health">"الحالة"</string>
+    <string name="pe_battery_info_temperature">"درجة الحرارة"</string>
+    <string name="pe_battery_info_voltage">"الجهد الكهربائي"</string>
+    <string name="pe_battery_info_design_capacity">"السعة التصميمية"</string>
+    <string name="pe_battery_info_maximum_capacity">"السعة القصوى"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"جيدة"</string>
+    <string name="pe_battery_info_health_overheat">"سخونة زائدة"</string>
+    <string name="pe_battery_info_health_dead">"تالفة"</string>
+    <string name="pe_battery_info_health_over_voltage">"جهد زائد"</string>
+    <string name="pe_battery_info_health_failure">"عطل"</string>
+    <string name="pe_battery_info_health_cold">"برودة شديدة"</string>
+    <string name="pe_battery_info_entry_summary">"الحالة والسعة ودورات الشحن"</string>
+</resources>

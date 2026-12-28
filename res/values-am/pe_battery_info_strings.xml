@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"ቴክኖሎጂ"</string>
+    <string name="pe_battery_info_health">"ጤንነት"</string>
+    <string name="pe_battery_info_temperature">"የሙቀት መጠን"</string>
+    <string name="pe_battery_info_voltage">"ቮልቴጅ"</string>
+    <string name="pe_battery_info_design_capacity">"የንድፍ አቅም"</string>
+    <string name="pe_battery_info_maximum_capacity">"ከፍተኛ አቅም"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"ጥሩ"</string>
+    <string name="pe_battery_info_health_overheat">"ከልክ በላይ ሙቀት"</string>
+    <string name="pe_battery_info_health_dead">"የማይሠራ"</string>
+    <string name="pe_battery_info_health_over_voltage">"ከልክ በላይ ቮልቴጅ"</string>
+    <string name="pe_battery_info_health_failure">"ብልሽት"</string>
+    <string name="pe_battery_info_health_cold">"በጣም ቀዝቃዛ"</string>
+    <string name="pe_battery_info_entry_summary">"ጤንነት፣ አቅም እና የኃይል መሙላት ዑደቶች"</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Технология"</string>
+    <string name="pe_battery_info_health">"Күйі"</string>
+    <string name="pe_battery_info_temperature">"Температура"</string>
+    <string name="pe_battery_info_voltage">"Кернеу"</string>
+    <string name="pe_battery_info_design_capacity">"Жобалық сыйымдылық"</string>
+    <string name="pe_battery_info_maximum_capacity">"Ең жоғары сыйымдылық"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Жақсы"</string>
+    <string name="pe_battery_info_health_overheat">"Қатты қызу"</string>
+    <string name="pe_battery_info_health_dead">"Істен шыққан"</string>
+    <string name="pe_battery_info_health_over_voltage">"Аса жоғары кернеу"</string>
+    <string name="pe_battery_info_health_failure">"Ақау"</string>
+    <string name="pe_battery_info_health_cold">"Тым суық"</string>
+    <string name="pe_battery_info_entry_summary">"Күйі, сыйымдылығы және зарядтау циклдері"</string>
+</resources>

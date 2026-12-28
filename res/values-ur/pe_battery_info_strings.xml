@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"ٹیکنالوجی"</string>
+    <string name="pe_battery_info_health">"صحت"</string>
+    <string name="pe_battery_info_temperature">"درجہ حرارت"</string>
+    <string name="pe_battery_info_voltage">"وولٹیج"</string>
+    <string name="pe_battery_info_design_capacity">"ڈیزائن کردہ صلاحیت"</string>
+    <string name="pe_battery_info_maximum_capacity">"زیادہ سے زیادہ صلاحیت"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"اچھی"</string>
+    <string name="pe_battery_info_health_overheat">"بہت زیادہ گرم"</string>
+    <string name="pe_battery_info_health_dead">"خراب"</string>
+    <string name="pe_battery_info_health_over_voltage">"بہت زیادہ وولٹیج"</string>
+    <string name="pe_battery_info_health_failure">"ناکامی"</string>
+    <string name="pe_battery_info_health_cold">"بہت زیادہ ٹھنڈی"</string>
+    <string name="pe_battery_info_entry_summary">"صحت، صلاحیت اور چارج سائیکلز"</string>
+</resources>

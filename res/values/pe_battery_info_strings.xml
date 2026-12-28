@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Battery information: the chemistry of the battery, such as Li-poly [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_technology">Technology</string>
+    <!-- Battery information: the health of the battery, such as Good [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_health">Health</string>
+    <!-- Battery information: the temperature of the battery [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_temperature">Temperature</string>
+    <!-- Battery information: the voltage of the battery [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_voltage">Voltage</string>
+    <!-- Battery information: the rated capacity of the battery when new [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_design_capacity">Design capacity</string>
+    <!-- Battery information: what the battery holds when full today, with the share of the design capacity [CHAR LIMIT=60] -->
+    <string name="pe_battery_info_maximum_capacity">Maximum capacity</string>
+    <!-- Battery information: a battery capacity in milliampere-hours, such as 5,160 mAh [CHAR LIMIT=30] -->
+    <string name="pe_battery_info_capacity_mah"><xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh</string>
+    <!-- Battery information: a capacity with its share of the design capacity, such as
+         4,585 mAh (91%) -->
+    <string name="pe_battery_info_capacity_with_percent" translatable="false"><xliff:g id="capacity" example="4,585 mAh">%1$s</xliff:g> (<xliff:g id="percent" example="91%">%2$s</xliff:g>)</string>
+    <!-- Battery information, health: the battery is good [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_good">Good</string>
+    <!-- Battery information, health: the battery is too hot [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_overheat">Overheat</string>
+    <!-- Battery information, health: the battery no longer works [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_dead">Dead</string>
+    <!-- Battery information, health: the voltage of the battery is too high [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_over_voltage">Overvoltage</string>
+    <!-- Battery information, health: the battery reports a failure [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_failure">Failure</string>
+    <!-- Battery information, health: the battery is too cold [CHAR LIMIT=40] -->
+    <string name="pe_battery_info_health_cold">Cold</string>
+    <!-- Summary of the Battery information entry in Battery [CHAR LIMIT=NONE] -->
+    <string name="pe_battery_info_entry_summary">Health, capacity and charge cycles</string>
+</resources>

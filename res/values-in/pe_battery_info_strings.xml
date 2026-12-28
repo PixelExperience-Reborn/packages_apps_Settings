@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Teknologi"</string>
+    <string name="pe_battery_info_health">"Kondisi"</string>
+    <string name="pe_battery_info_temperature">"Suhu"</string>
+    <string name="pe_battery_info_voltage">"Tegangan"</string>
+    <string name="pe_battery_info_design_capacity">"Kapasitas desain"</string>
+    <string name="pe_battery_info_maximum_capacity">"Kapasitas maksimum"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Baik"</string>
+    <string name="pe_battery_info_health_overheat">"Terlalu panas"</string>
+    <string name="pe_battery_info_health_dead">"Rusak"</string>
+    <string name="pe_battery_info_health_over_voltage">"Tegangan berlebih"</string>
+    <string name="pe_battery_info_health_failure">"Kegagalan"</string>
+    <string name="pe_battery_info_health_cold">"Terlalu dingin"</string>
+    <string name="pe_battery_info_entry_summary">"Kondisi, kapasitas, dan siklus pengisian daya"</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Тэхналогія"</string>
+    <string name="pe_battery_info_health">"Стан"</string>
+    <string name="pe_battery_info_temperature">"Тэмпература"</string>
+    <string name="pe_battery_info_voltage">"Напружанне"</string>
+    <string name="pe_battery_info_design_capacity">"Праектная ёмістасць"</string>
+    <string name="pe_battery_info_maximum_capacity">"Максімальная ёмістасць"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> мА·г"</string>
+    <string name="pe_battery_info_health_good">"Добры"</string>
+    <string name="pe_battery_info_health_overheat">"Перагрэў"</string>
+    <string name="pe_battery_info_health_dead">"Няспраўнасць"</string>
+    <string name="pe_battery_info_health_over_voltage">"Перанапружанне"</string>
+    <string name="pe_battery_info_health_failure">"Збой"</string>
+    <string name="pe_battery_info_health_cold">"Пераахаладжэнне"</string>
+    <string name="pe_battery_info_entry_summary">"Стан, ёмістасць і цыклы зарадкі"</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Tecnologia"</string>
+    <string name="pe_battery_info_health">"Stato"</string>
+    <string name="pe_battery_info_temperature">"Temperatura"</string>
+    <string name="pe_battery_info_voltage">"Tensione"</string>
+    <string name="pe_battery_info_design_capacity">"Capacità nominale"</string>
+    <string name="pe_battery_info_maximum_capacity">"Capacità massima"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Buono"</string>
+    <string name="pe_battery_info_health_overheat">"Surriscaldamento"</string>
+    <string name="pe_battery_info_health_dead">"Guasta"</string>
+    <string name="pe_battery_info_health_over_voltage">"Sovratensione"</string>
+    <string name="pe_battery_info_health_failure">"Guasto"</string>
+    <string name="pe_battery_info_health_cold">"Freddo eccessivo"</string>
+    <string name="pe_battery_info_entry_summary">"Stato, capacità e cicli di ricarica"</string>
+</resources>

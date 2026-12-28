@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Τεχνολογία"</string>
+    <string name="pe_battery_info_health">"Κατάσταση"</string>
+    <string name="pe_battery_info_temperature">"Θερμοκρασία"</string>
+    <string name="pe_battery_info_voltage">"Τάση"</string>
+    <string name="pe_battery_info_design_capacity">"Ονομαστική χωρητικότητα"</string>
+    <string name="pe_battery_info_maximum_capacity">"Μέγιστη χωρητικότητα"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Καλή"</string>
+    <string name="pe_battery_info_health_overheat">"Υπερθέρμανση"</string>
+    <string name="pe_battery_info_health_dead">"Μη λειτουργική"</string>
+    <string name="pe_battery_info_health_over_voltage">"Υπέρταση"</string>
+    <string name="pe_battery_info_health_failure">"Σφάλμα"</string>
+    <string name="pe_battery_info_health_cold">"Πολύ χαμηλή θερμοκρασία"</string>
+    <string name="pe_battery_info_entry_summary">"Κατάσταση, χωρητικότητα και κύκλοι φόρτισης"</string>
+</resources>

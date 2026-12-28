@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"Tehnologija"</string>
+    <string name="pe_battery_info_health">"Stanje"</string>
+    <string name="pe_battery_info_temperature">"Temperatura"</string>
+    <string name="pe_battery_info_voltage">"Napon"</string>
+    <string name="pe_battery_info_design_capacity">"Projektovani kapacitet"</string>
+    <string name="pe_battery_info_maximum_capacity">"Maksimalni kapacitet"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"Dobro"</string>
+    <string name="pe_battery_info_health_overheat">"Pregrevanje"</string>
+    <string name="pe_battery_info_health_dead">"Neispravna"</string>
+    <string name="pe_battery_info_health_over_voltage">"Prenapon"</string>
+    <string name="pe_battery_info_health_failure">"Greška"</string>
+    <string name="pe_battery_info_health_cold">"Previše hladno"</string>
+    <string name="pe_battery_info_entry_summary">"Stanje, kapacitet i ciklusi punjenja"</string>
+</resources>

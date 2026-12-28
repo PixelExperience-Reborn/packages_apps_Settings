@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"ટેક્નોલોજી"</string>
+    <string name="pe_battery_info_health">"સ્વાસ્થ્ય"</string>
+    <string name="pe_battery_info_temperature">"તાપમાન"</string>
+    <string name="pe_battery_info_voltage">"વોલ્ટેજ"</string>
+    <string name="pe_battery_info_design_capacity">"ડિઝાઇન ક્ષમતા"</string>
+    <string name="pe_battery_info_maximum_capacity">"મહત્તમ ક્ષમતા"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"સારું"</string>
+    <string name="pe_battery_info_health_overheat">"વધુ પડતી ગરમી"</string>
+    <string name="pe_battery_info_health_dead">"ખરાબ"</string>
+    <string name="pe_battery_info_health_over_voltage">"વધુ પડતો વોલ્ટેજ"</string>
+    <string name="pe_battery_info_health_failure">"ખામી"</string>
+    <string name="pe_battery_info_health_cold">"વધુ પડતી ઠંડી"</string>
+    <string name="pe_battery_info_entry_summary">"સ્વાસ્થ્ય, ક્ષમતા અને ચાર્જ ચક્રો"</string>
+</resources>

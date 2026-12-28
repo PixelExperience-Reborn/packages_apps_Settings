@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"បច្ចេកវិទ្យា"</string>
+    <string name="pe_battery_info_health">"សុខភាព"</string>
+    <string name="pe_battery_info_temperature">"សីតុណ្ហភាព"</string>
+    <string name="pe_battery_info_voltage">"វ៉ុល"</string>
+    <string name="pe_battery_info_design_capacity">"ចំណុះតាមការរចនា"</string>
+    <string name="pe_battery_info_maximum_capacity">"ចំណុះអតិបរមា"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"ល្អ"</string>
+    <string name="pe_battery_info_health_overheat">"ក្ដៅខ្លាំងពេក"</string>
+    <string name="pe_battery_info_health_dead">"ខូច"</string>
+    <string name="pe_battery_info_health_over_voltage">"វ៉ុលលើស"</string>
+    <string name="pe_battery_info_health_failure">"បញ្ហា"</string>
+    <string name="pe_battery_info_health_cold">"ត្រជាក់ខ្លាំងពេក"</string>
+    <string name="pe_battery_info_entry_summary">"សុខភាព ចំណុះ និងវដ្តសាកថ្ម"</string>
+</resources>

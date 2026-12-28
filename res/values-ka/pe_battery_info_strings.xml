@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="pe_battery_info_technology">"ტექნოლოგია"</string>
+    <string name="pe_battery_info_health">"მდგომარეობა"</string>
+    <string name="pe_battery_info_temperature">"ტემპერატურა"</string>
+    <string name="pe_battery_info_voltage">"ძაბვა"</string>
+    <string name="pe_battery_info_design_capacity">"საპროექტო ტევადობა"</string>
+    <string name="pe_battery_info_maximum_capacity">"მაქსიმალური ტევადობა"</string>
+    <string name="pe_battery_info_capacity_mah">"<xliff:g id="capacity" example="5,160">%1$s</xliff:g> mAh"</string>
+    <string name="pe_battery_info_health_good">"კარგი"</string>
+    <string name="pe_battery_info_health_overheat">"გადახურება"</string>
+    <string name="pe_battery_info_health_dead">"გაუმართავი"</string>
+    <string name="pe_battery_info_health_over_voltage">"გადაძაბვა"</string>
+    <string name="pe_battery_info_health_failure">"შეფერხება"</string>
+    <string name="pe_battery_info_health_cold">"ზედმეტად ცივი"</string>
+    <string name="pe_battery_info_entry_summary">"მდგომარეობა, ტევადობა და დატენვის ციკლები"</string>
+</resources>
