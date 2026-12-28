@@ -10,7 +10,7 @@ import android.content.Context;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
-/** The rated capacity of the battery; see {@link BatteryCapacity}. */
+/** The design capacity of the battery as the charger driver reports it; see BatteryCapacity. */
 public class BatteryDesignCapacityPreferenceController extends BasePreferenceController {
 
     public BatteryDesignCapacityPreferenceController(Context context, String preferenceKey) {

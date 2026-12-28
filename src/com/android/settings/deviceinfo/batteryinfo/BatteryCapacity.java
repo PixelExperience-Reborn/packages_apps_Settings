@@ -21,17 +21,13 @@ import java.util.Locale;
 /**
  * The design and the maximum capacity of the battery for Battery information.
  *
- * <p>The design capacity is the rated capacity of the battery from the power profile of the
- * device (battery.capacity), as battery stats and the Android version screen take it: 5160 mAh
- * for POCO F5 Pro, 5500 mAh for Redmi K60. The charger driver cannot give it as people know it:
- * the battery of mondrian has two cells in series (the driver reads the voltage of each), and the
- * charge that flows through both is what the driver counts, so its full charge is about half of
- * the rated capacity (2644000 uAh in a system_server heap dump of a POCO F5 Pro).
+ * <p>Both come from the charger driver through the health HAL: charge_full_design is the design
+ * capacity and charge_full what the battery holds when full today, both in uAh (on a POCO F5 Pro
+ * charge_full_design reads 5160000, its rated 5160 mAh). The maximum capacity is also shown as
+ * a share of the design capacity, not capped at 100%: a new battery can hold a little more.
  *
- * <p>How much of it is left comes from the gauge: its full charge capacity against its design
- * capacity, both in the same terms, as the health HAL reports them. The maximum capacity is that
- * share of the rated capacity. A device without a rated capacity in its power profile gets the
- * two capacities of the gauge as they are.
+ * <p>A driver without a design capacity gets the rated capacity of the power profile of the
+ * device (battery.capacity) in its place, as battery stats take it.
  */
 final class BatteryCapacity {
 
@@ -41,18 +37,16 @@ final class BatteryCapacity {
     /** A rated capacity below this is the placeholder of the framework power profile. */
     private static final int MIN_RATED_MAH = 100;
 
-    private final int mRatedMah;
     private final long mFullUah;
     private final long mDesignUah;
 
     @VisibleForTesting
-    BatteryCapacity(int ratedMah, long fullUah, long designUah) {
-        mRatedMah = ratedMah;
+    BatteryCapacity(long fullUah, long designUah, int ratedMah) {
         mFullUah = fullUah;
-        mDesignUah = designUah;
+        mDesignUah = designUah > 0 ? designUah : ratedMah > 0 ? ratedMah * 1000L : UNKNOWN;
     }
 
-    /** Reads the capacities from the power profile and the battery service. */
+    /** Reads the capacities from the battery service and the power profile. */
     @NonNull
     static BatteryCapacity read(@NonNull Context context) {
         final BatteryManager batteryManager = context.getSystemService(BatteryManager.class);
@@ -64,18 +58,23 @@ final class BatteryCapacity {
             designUah = batteryManager.getLongProperty(
                     BatteryManager.BATTERY_PROPERTY_FULL_CHARGE_DESIGN_UAH);
         }
-        // The power profile of the framework says 2 mAh for a device that did not set it.
-        final double rated = new PowerProfile(context).getBatteryCapacity();
-        return new BatteryCapacity(rated >= MIN_RATED_MAH ? (int) Math.round(rated) : UNKNOWN,
-                fullUah, designUah);
+        int ratedMah = UNKNOWN;
+        if (designUah <= 0) {
+            // The power profile of the framework says 2 mAh for a device that did not set it.
+            final double rated = new PowerProfile(context).getBatteryCapacity();
+            ratedMah = rated >= MIN_RATED_MAH ? (int) Math.round(rated) : UNKNOWN;
+        }
+        return new BatteryCapacity(fullUah, designUah, ratedMah);
     }
 
     /** The design capacity in mAh, or {@link #UNKNOWN}. */
     int getDesignMah() {
-        if (mRatedMah > 0) {
-            return mRatedMah;
-        }
         return mDesignUah > 0 ? (int) Math.round(mDesignUah / 1000.0) : UNKNOWN;
+    }
+
+    /** What the battery holds when full, in mAh, or {@link #UNKNOWN}. */
+    int getMaximumMah() {
+        return mFullUah > 0 ? (int) Math.round(mFullUah / 1000.0) : UNKNOWN;
     }
 
     /** What the battery holds when full, in percent of the design capacity, or UNKNOWN. */
@@ -84,17 +83,6 @@ final class BatteryCapacity {
             return UNKNOWN;
         }
         return (int) Math.round(mFullUah * 100.0 / mDesignUah);
-    }
-
-    /** What the battery holds when full, in mAh, or {@link #UNKNOWN}. */
-    int getMaximumMah() {
-        if (mFullUah <= 0 || mDesignUah <= 0) {
-            return UNKNOWN;
-        }
-        if (mRatedMah > 0) {
-            return (int) Math.round(mRatedMah * (double) mFullUah / mDesignUah);
-        }
-        return (int) Math.round(mFullUah / 1000.0);
     }
 
     /** A capacity in mAh as the language writes it, or null for {@link #UNKNOWN}. */
