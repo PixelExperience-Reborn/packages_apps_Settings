@@ -40,6 +40,9 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     private static final int ROUND_CORNER_TOP = 1 << 1;
     private static final int ROUND_CORNER_BOTTOM = 1 << 2;
 
+    /** Payload of a bind that only brings the corners of the rows up to date. */
+    private static final Object PAYLOAD_ROUND_CORNERS = new Object();
+
     private final PreferenceGroup mPreferenceGroup;
 
     private List<Integer> mRoundCornerMappingList;
@@ -115,8 +118,18 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
     @SuppressWarnings("WeakerAccess") /* synthetic access */
     private void updatePreferences() {
+        final List<Integer> previous = mRoundCornerMappingList;
         mRoundCornerMappingList = new ArrayList<>();
         mappingPreferenceGroup(mRoundCornerMappingList, mPreferenceGroup);
+        // When preferences are shown or hidden, PreferenceGroupAdapter only inserts and removes
+        // their rows: the rows that stay are not bound again, and keep the corners they had. The
+        // last row left in a group kept the square corners of a middle row, and a new first or
+        // last row the round ones. When the corners change, bind the rows again, with a payload so
+        // that each row keeps its view and does not cross-fade. This runs after the update of
+        // PreferenceGroupAdapter, posted first, so the positions are the new ones.
+        if (previous != null && !previous.equals(mRoundCornerMappingList)) {
+            notifyItemRangeChanged(0, getItemCount(), PAYLOAD_ROUND_CORNERS);
+        }
     }
 
     private void mappingPreferenceGroup(List<Integer> visibleList, PreferenceGroup group) {
