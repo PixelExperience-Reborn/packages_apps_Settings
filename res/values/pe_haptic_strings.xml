@@ -39,4 +39,13 @@
     <string name="pe_haptic_hint">Tap anywhere on the preview: the wave starts from your finger.</string>
     <!-- Spoken for the preview: "Replay Click, Touch · medium". -->
     <string name="pe_haptic_replay_description">Replay <xliff:g id="vibration" example="Click">%1$s</xliff:g>, <xliff:g id="state" example="Touch · medium">%2$s</xliff:g></string>
+    <!-- Where the vibrations of each kind play: what the slider of that kind changes. -->
+    <string name="pe_haptic_use_touch">Taps, keyboard, gestures and the home screen</string>
+    <string name="pe_haptic_use_ring">Incoming calls</string>
+    <string name="pe_haptic_use_notification">Notifications and messages</string>
+    <string name="pe_haptic_use_alarm">Alarms and timers</string>
+    <string name="pe_haptic_use_media">Games, videos and app effects</string>
+    <!-- Under the preview, where the vibration sliders set the strength in percent of the
+         strongest vibration: "from 40% to 100% of the motor's power". -->
+    <string name="pe_haptic_strength_hint">Each slider below sets how strong all vibrations of its kind feel, from <xliff:g id="min" example="40%">%1$s</xliff:g> to <xliff:g id="max" example="100%">%2$s</xliff:g> of the motor\'s power.</string>
 </resources>

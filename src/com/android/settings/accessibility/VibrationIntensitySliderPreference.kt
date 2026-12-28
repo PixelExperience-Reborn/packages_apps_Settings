@@ -18,6 +18,7 @@ package com.android.settings.accessibility
 import android.content.Context
 import android.os.VibrationAttributes.Usage
 import android.os.Vibrator
+import android.os.vibrator.HapticStrength
 import android.provider.Settings.System.VIBRATE_ON
 import androidx.annotation.CallSuper
 import androidx.annotation.StringRes
@@ -71,7 +72,11 @@ open class VibrationIntensitySliderPreference(
     override fun getMinValue(context: Context) = Vibrator.VIBRATION_INTENSITY_OFF
 
     override fun getMaxValue(context: Context) =
-        min(Vibrator.VIBRATION_INTENSITY_HIGH, context.getSupportedVibrationIntensityLevels())
+        if (storage.setsStrength) {
+            HapticStrength.steps()
+        } else {
+            min(Vibrator.VIBRATION_INTENSITY_HIGH, context.getSupportedVibrationIntensityLevels())
+        }
 
     override fun getIncrementStep(context: Context) = 1
 
@@ -79,7 +84,16 @@ open class VibrationIntensitySliderPreference(
 
     override fun dependencies(context: Context) = arrayOf(VIBRATE_ON)
 
-    override fun getSummary(context: Context) = storage.getSummary()
+    // The reason the slider is disabled, if any, else the strength it sets.
+    override fun getSummary(context: Context): CharSequence? =
+        storage.getSummary()
+            ?: if (storage.setsStrength && storage.isPreferenceEnabled()) {
+                storage.getStrength().takeIf { it > 0 }?.let {
+                    HapticStrengthText.format(context, it)
+                }
+            } else {
+                null
+            }
 
     override fun createWidget(context: Context) = SliderPreference(context)
 
@@ -97,6 +111,14 @@ open class VibrationIntensitySliderPreference(
             // Haptics previews played by the Settings app don't bypass user settings to be played.
             // The sliders continuously updates the intensity value so the previews can apply them.
             updatesContinuously = true
+            if (storage.setsStrength) {
+                // The strength in percent shows above the thumb while it moves.
+                showSliderValue = true
+                setLabelFormater {
+                    HapticStrengthText.formatPosition(context, it.toInt()).toString()
+                }
+                setSliderStateDescription(HapticStrengthText.formatPosition(context, value))
+            }
         }
     }
 
@@ -104,6 +126,11 @@ open class VibrationIntensitySliderPreference(
         val intensity = newValue as Int
         // must make new value effective before preview
         (preference as SliderPreference).value = intensity
+        if (storage.setsStrength) {
+            preference.setSliderStateDescription(
+                HapticStrengthText.formatPosition(preference.context, intensity)
+            )
+        }
         if (intensity != Vibrator.VIBRATION_INTENSITY_OFF) {
             preference.context.playVibrationSettingsPreview(vibrationUsage)
         }

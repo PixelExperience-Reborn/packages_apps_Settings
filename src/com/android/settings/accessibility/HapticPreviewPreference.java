@@ -28,6 +28,7 @@ import android.os.Looper;
 import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.vibrator.HapticStrength;
 import android.provider.Settings;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
@@ -61,7 +62,8 @@ import java.util.List;
  * with the usage it has in the system (touch, ringtone, notification, alarm, media), so the
  * intensity the user set below applies to it as to every vibration of that kind, and it is not
  * played where the system would not play it (vibration off, intensity off, silent mode). The
- * preview shows the intensity of each kind and follows its changes.
+ * preview shows the strength of each kind, in percent where the sliders set it, where the
+ * vibrations of that kind play, and follows the changes.
  */
 public class HapticPreviewPreference extends Preference {
     /** Strength of the wave for each intensity, from off to high. */
@@ -86,6 +88,11 @@ public class HapticPreviewPreference extends Preference {
             VibrationAttributes.USAGE_TOUCH, VibrationAttributes.USAGE_RINGTONE,
             VibrationAttributes.USAGE_NOTIFICATION, VibrationAttributes.USAGE_ALARM,
             VibrationAttributes.USAGE_MEDIA};
+    /** Where the vibrations of each kind play: what the slider of that kind changes. */
+    private static final int[] KIND_USES = {
+            R.string.pe_haptic_use_touch, R.string.pe_haptic_use_ring,
+            R.string.pe_haptic_use_notification, R.string.pe_haptic_use_alarm,
+            R.string.pe_haptic_use_media};
     private static final int[] LEVEL_NAMES = {
             R.string.pe_haptic_level_off, R.string.pe_haptic_level_low,
             R.string.pe_haptic_level_medium, R.string.pe_haptic_level_high};
@@ -182,6 +189,8 @@ public class HapticPreviewPreference extends Preference {
 
     private final Vibrator mVibrator;
     private final VibrationPreferenceConfig[] mConfigs;
+    /** Whether the sliders set the strength in percent rather than the intensity levels. */
+    private final boolean mSetsStrength;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final ContentObserver mObserver = new ContentObserver(mHandler) {
         @Override
@@ -205,6 +214,7 @@ public class HapticPreviewPreference extends Preference {
     @Nullable private HapticPixelsView mPixels;
     @Nullable private TextView mName;
     @Nullable private TextView mMeta;
+    @Nullable private TextView mUse;
     @Nullable private TextView mOffLabel;
     @Nullable private TextView mSpeed;
     @Nullable private View mPlay;
@@ -226,6 +236,7 @@ public class HapticPreviewPreference extends Preference {
                 new NotificationVibrationPreferenceConfig(context),
                 new AlarmVibrationPreferenceConfig(context),
                 new MediaVibrationPreferenceConfig(context)};
+        mSetsStrength = VibrationPreferenceConfig.isStrengthSupported(context);
     }
 
     @Override
@@ -245,6 +256,8 @@ public class HapticPreviewPreference extends Preference {
         for (VibrationPreferenceConfig config : mConfigs) {
             context.getContentResolver().registerContentObserver(
                     Settings.System.getUriFor(config.getSettingKey()), false, mObserver);
+            context.getContentResolver().registerContentObserver(
+                    Settings.System.getUriFor(config.getStrengthSettingKey()), false, mObserver);
         }
         context.registerReceiver(mRingerModeReceiver,
                 new IntentFilter(AudioManager.INTERNAL_RINGER_MODE_CHANGED_ACTION));
@@ -277,6 +290,12 @@ public class HapticPreviewPreference extends Preference {
         mPixels = root.findViewById(R.id.pe_haptic_pixels);
         mName = root.findViewById(R.id.pe_haptic_name);
         mMeta = root.findViewById(R.id.pe_haptic_meta);
+        mUse = root.findViewById(R.id.pe_haptic_use);
+        final TextView strengthHint = root.findViewById(R.id.pe_haptic_strength_hint);
+        strengthHint.setVisibility(mSetsStrength ? View.VISIBLE : View.GONE);
+        strengthHint.setText(getContext().getString(R.string.pe_haptic_strength_hint,
+                HapticStrengthText.format(getContext(), HapticStrength.MIN),
+                HapticStrengthText.format(getContext(), HapticStrength.MAX)));
         mOffLabel = root.findViewById(R.id.pe_haptic_off);
         mSpeed = root.findViewById(R.id.pe_haptic_speed);
         mPlay = root.findViewById(R.id.pe_haptic_play);
@@ -317,9 +336,10 @@ public class HapticPreviewPreference extends Preference {
 
     private void onSettingChanged(@Nullable Uri uri) {
         refresh();
-        // Show the new intensity of the vibration in view; the slider plays it already.
-        final String key = mConfigs[SAMPLES[mSelected].mKind].getSettingKey();
-        if (uri != null && uri.equals(Settings.System.getUriFor(key))) {
+        // Show the new strength of the vibration in view; the slider plays it already.
+        final VibrationPreferenceConfig config = mConfigs[SAMPLES[mSelected].mKind];
+        if (uri != null && (uri.equals(Settings.System.getUriFor(config.getSettingKey()))
+                || uri.equals(Settings.System.getUriFor(config.getStrengthSettingKey())))) {
             playFromMiddle(false);
         }
     }
@@ -350,12 +370,20 @@ public class HapticPreviewPreference extends Preference {
         return Math.max(0, Math.min(LEVEL_NAMES.length - 1, level));
     }
 
+    /** The strength of this kind in percent, as the sliders set it, or 0 when it is off. */
+    private int strength(int kind) {
+        return mConfigs[kind].readStrength();
+    }
+
     private float gain(int kind) {
-        return mConfigs[kind].isPreferenceEnabled() ? GAINS[level(kind)] : 0;
+        if (!mConfigs[kind].isPreferenceEnabled()) {
+            return 0;
+        }
+        return mSetsStrength ? strength(kind) / 100f : GAINS[level(kind)];
     }
 
     private void refresh() {
-        if (mName == null || mMeta == null || mOffLabel == null || mSpeed == null
+        if (mName == null || mMeta == null || mUse == null || mOffLabel == null || mSpeed == null
                 || mPixels == null) {
             return;
         }
@@ -364,10 +392,14 @@ public class HapticPreviewPreference extends Preference {
         final VibrationPreferenceConfig config = mConfigs[sample.mKind];
         final int level = level(sample.mKind);
         final CharSequence name = context.getText(sample.mName);
+        final CharSequence strength = mSetsStrength && level > 0
+                ? HapticStrengthText.format(context, strength(sample.mKind))
+                : context.getText(LEVEL_NAMES[level]);
         final CharSequence meta = context.getString(R.string.pe_haptic_meta,
-                context.getText(KIND_NAMES[sample.mKind]), context.getText(LEVEL_NAMES[level]));
+                context.getText(KIND_NAMES[sample.mKind]), strength);
         mName.setText(name);
         mMeta.setText(meta);
+        mUse.setText(KIND_USES[sample.mKind]);
 
         final int off;
         if (!VibrationPreferenceConfig.isMainVibrationSwitchEnabled(
@@ -392,7 +424,8 @@ public class HapticPreviewPreference extends Preference {
                         R.plurals.pe_haptic_slowed_down, slowdown, slowdown));
 
         mPixels.setContentDescription(context.getString(R.string.pe_haptic_replay_description,
-                name, off == 0 ? meta : context.getText(off)));
+                name, off == 0 ? meta : context.getText(off)) + ". "
+                + context.getText(KIND_USES[sample.mKind]));
         for (int i = 0; i < mChips.size(); i++) {
             mChips.get(i).setSelected(i == mSelected);
         }

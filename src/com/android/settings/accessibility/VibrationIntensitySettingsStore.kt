@@ -25,6 +25,7 @@ import android.os.VibrationAttributes.USAGE_RINGTONE
 import android.os.VibrationAttributes.Usage
 import android.os.Vibrator
 import android.os.Vibrator.VIBRATION_INTENSITY_OFF
+import android.os.vibrator.HapticStrength
 import android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED
 import android.provider.Settings.System.HAPTIC_FEEDBACK_INTENSITY
 import android.provider.Settings.System.HARDWARE_HAPTIC_FEEDBACK_INTENSITY
@@ -51,6 +52,15 @@ class VibrationIntensitySettingsStore(
     private val defaultIntensity: Int = context.getDefaultVibrationIntensity(vibrationUsage),
     private val supportedIntensityLevels: Int = context.getSupportedVibrationIntensityLevels(),
 ) : AbstractKeyedDataObservable<String>(), KeyedObserver<String>, KeyValueStore {
+
+    /**
+     * Whether int values are slider positions of the strength in percent (see [HapticStrength]),
+     * which refines the intensity, rather than intensities.
+     */
+    val setsStrength: Boolean = supportedIntensityLevels >= Vibrator.VIBRATION_INTENSITY_HIGH
+
+    /** The setting that holds the strength refining the intensity setting. */
+    private val strengthKey = HapticStrength.settingKey(settingsProviderKey)
 
     private val hasRingerModeDependency: Boolean =
         when (vibrationUsage) {
@@ -85,13 +95,39 @@ class VibrationIntensitySettingsStore(
 
     fun isIntensityOff(): Boolean = getInt(settingsProviderKey) == VIBRATION_INTENSITY_OFF
 
+    /**
+     * The strength vibrations of this kind play with, in percent of the strongest vibration, or 0
+     * when the intensity is off.
+     */
+    @Suppress("DEPRECATION") // Loading deprecated settings key to maintain support.
+    fun getStrength(): Int {
+        if (
+            settingsProviderKey == HAPTIC_FEEDBACK_INTENSITY &&
+                keyValueStoreDelegate.getInt(HAPTIC_FEEDBACK_ENABLED) == State.OFF
+        ) {
+            return 0
+        }
+        val intensity = keyValueStoreDelegate.getInt(settingsProviderKey) ?: defaultIntensity
+        return HapticStrength.resolve(keyValueStoreDelegate.getInt(strengthKey) ?: -1, intensity)
+    }
+
     override fun contains(key: String) = keyValueStoreDelegate.contains(settingsProviderKey)
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getDefaultValue(key: String, valueType: Class<T>) =
-        intensityToValue(valueType, defaultIntensity)
+        if (setsStrength && valueType == Int::class.javaObjectType) {
+            HapticStrength.positionOf(HapticStrength.percentOf(defaultIntensity)) as T
+        } else {
+            intensityToValue(valueType, defaultIntensity)
+        }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getValue(key: String, valueType: Class<T>) =
-        if (isPreferenceEnabled()) {
+        if (setsStrength && valueType == Int::class.javaObjectType) {
+            // Preference must show off when disabled, but the values stored must be preserved.
+            val position = if (isPreferenceEnabled()) HapticStrength.positionOf(getStrength()) else 0
+            position as T
+        } else if (isPreferenceEnabled()) {
             getFromDeprecatedValue(valueType)
                 ?: intensityToValue(
                     valueType,
@@ -103,6 +139,15 @@ class VibrationIntensitySettingsStore(
         }
 
     override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {
+        if (setsStrength && valueType == Int::class.javaObjectType && value != null) {
+            val strength = HapticStrength.percentAt(value as Int)
+            // Off keeps the strength to come back to.
+            if (strength > 0) keyValueStoreDelegate.setInt(strengthKey, strength)
+            val intensity = HapticStrength.intensityOf(strength)
+            keyValueStoreDelegate.setInt(settingsProviderKey, intensity)
+            setDependentValues(intensity)
+            return
+        }
         val intensity = value?.let { valueToIntensity(valueType, it) }
         keyValueStoreDelegate.setInt(settingsProviderKey, intensity)
         setDependentValues(intensity)
@@ -111,6 +156,7 @@ class VibrationIntensitySettingsStore(
     override fun onFirstObserverAdded() {
         // observe the underlying storage key
         keyValueStoreDelegate.addObserver(settingsProviderKey, this, HandlerExecutor.main)
+        keyValueStoreDelegate.addObserver(strengthKey, this, HandlerExecutor.main)
         if (!hasRingerModeDependency) {
             return
         }
@@ -130,6 +176,7 @@ class VibrationIntensitySettingsStore(
 
     override fun onLastObserverRemoved() {
         keyValueStoreDelegate.removeObserver(settingsProviderKey, this)
+        keyValueStoreDelegate.removeObserver(strengthKey, this)
         ringerModeBroadcastReceiver?.let { context.unregisterReceiver(it) }
     }
 

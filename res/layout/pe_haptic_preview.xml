@@ -36,6 +36,10 @@
             <TextView
                 android:id="@+id/pe_haptic_meta"
                 style="@style/PeHaptic.Meta" />
+            <!-- Where the vibrations of this kind play. -->
+            <TextView
+                android:id="@+id/pe_haptic_use"
+                style="@style/PeHaptic.Use" />
         </LinearLayout>
 
         <!-- Replays the vibration from the middle of the dots. TalkBack replays it with the
@@ -81,4 +85,9 @@
     <TextView
         style="@style/PeHaptic.Hint"
         android:text="@string/pe_haptic_hint" />
+    <!-- What the sliders below set, where they set the strength in percent. -->
+    <TextView
+        android:id="@+id/pe_haptic_strength_hint"
+        style="@style/PeHaptic.Hint"
+        android:paddingTop="8dp" />
 </LinearLayout>

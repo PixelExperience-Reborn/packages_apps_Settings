@@ -33,4 +33,10 @@
     <string name="pe_haptic_try">Probar</string>
     <string name="pe_haptic_hint">Toca cualquier punto de la vista previa: la onda saldrá de tu dedo.</string>
     <string name="pe_haptic_replay_description">Repetir <xliff:g id="vibration" example="Clic">%1$s</xliff:g>, <xliff:g id="state" example="Toques · media">%2$s</xliff:g></string>
+    <string name="pe_haptic_use_touch">Toques, teclado, gestos y pantalla de inicio</string>
+    <string name="pe_haptic_use_ring">Llamadas entrantes</string>
+    <string name="pe_haptic_use_notification">Notificaciones y mensajes</string>
+    <string name="pe_haptic_use_alarm">Alarmas y temporizadores</string>
+    <string name="pe_haptic_use_media">Juegos, vídeos y efectos de las aplicaciones</string>
+    <string name="pe_haptic_strength_hint">Cada control deslizante de abajo define con qué intensidad se notan todas las vibraciones de su tipo: del <xliff:g id="min" example="40 %">%1$s</xliff:g> al <xliff:g id="max" example="100 %">%2$s</xliff:g> de la potencia del motor.</string>
 </resources>

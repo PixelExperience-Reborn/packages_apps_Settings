@@ -34,4 +34,10 @@
     <string name="pe_haptic_try">Попробовать</string>
     <string name="pe_haptic_hint">Коснитесь превью в любом месте: волна пойдёт от пальца.</string>
     <string name="pe_haptic_replay_description">Повторить: <xliff:g id="vibration" example="Щелчок">%1$s</xliff:g>, <xliff:g id="state" example="Касания · средняя">%2$s</xliff:g></string>
+    <string name="pe_haptic_use_touch">Нажатия, клавиатура, жесты и главный экран</string>
+    <string name="pe_haptic_use_ring">Входящие звонки</string>
+    <string name="pe_haptic_use_notification">Уведомления и сообщения</string>
+    <string name="pe_haptic_use_alarm">Будильники и таймеры</string>
+    <string name="pe_haptic_use_media">Игры, видео и эффекты в приложениях</string>
+    <string name="pe_haptic_strength_hint">Каждый ползунок ниже задаёт, насколько сильно ощущаются все вибрации своего вида: от <xliff:g id="min" example="40 %">%1$s</xliff:g> до <xliff:g id="max" example="100 %">%2$s</xliff:g> мощности мотора.</string>
 </resources>

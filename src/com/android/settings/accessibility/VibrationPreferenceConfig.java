@@ -31,6 +31,7 @@ import android.os.Looper;
 import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.vibrator.HapticStrength;
 import android.provider.Settings;
 
 import androidx.annotation.Nullable;
@@ -64,6 +65,17 @@ public abstract class VibrationPreferenceConfig {
     /** Returns true if the user setting for enabling device vibrations is enabled. */
     public static boolean isMainVibrationSwitchEnabled(ContentResolver contentResolver) {
         return Settings.System.getInt(contentResolver, MAIN_SWITCH_SETTING_KEY, ON) == ON;
+    }
+
+    /**
+     * Returns true if the vibration sliders set the strength of each kind of vibration in
+     * percent (see {@link HapticStrength}), which refines its intensity: on devices with the three
+     * intensity levels.
+     */
+    public static boolean isStrengthSupported(Context context) {
+        return context.getResources().getInteger(
+                R.integer.config_vibration_supported_intensity_levels)
+                >= Vibrator.VIBRATION_INTENSITY_HIGH;
     }
 
     /** Play a vibration effect with intensity just selected by the user. */
@@ -125,6 +137,32 @@ public abstract class VibrationPreferenceConfig {
         return Settings.System.putInt(mContentResolver, mSettingKey, intensity);
     }
 
+    /** Returns the setting key of the strength that refines this intensity setting. */
+    public String getStrengthSettingKey() {
+        return HapticStrength.settingKey(mSettingKey);
+    }
+
+    /**
+     * Reads the strength vibrations of this kind play with, in percent of the strongest
+     * vibration, or 0 when the intensity is off.
+     */
+    public int readStrength() {
+        final int storedStrength = Settings.System.getInt(mContentResolver,
+                getStrengthSettingKey(), -1);
+        return HapticStrength.resolve(storedStrength, readIntensity());
+    }
+
+    /**
+     * Updates the strength of this kind of vibration, in percent, and the intensity it belongs
+     * to; 0 turns it off and keeps the strength to come back to.
+     */
+    public boolean updateStrength(int percent) {
+        if (percent > 0) {
+            Settings.System.putInt(mContentResolver, getStrengthSettingKey(), percent);
+        }
+        return updateIntensity(HapticStrength.intensityOf(percent));
+    }
+
     /** Play a vibration effect with intensity just selected by the user. */
     public void playVibrationPreview() {
         mVibrator.vibrate(PREVIEW_VIBRATION_EFFECT, mPreviewVibrationAttributes);
@@ -158,6 +196,7 @@ public abstract class VibrationPreferenceConfig {
                 new IntentFilter(AudioManager.INTERNAL_RINGER_MODE_CHANGED_ACTION);
 
         private final Uri mUri;
+        private final Uri mStrengthUri;
         @Nullable
         private final BroadcastReceiver mRingerModeChangeReceiver;
 
@@ -168,6 +207,7 @@ public abstract class VibrationPreferenceConfig {
         public SettingObserver(VibrationPreferenceConfig preferenceConfig) {
             super(Looper.myLooper() != null ? new Handler(/* async= */ true) : null);
             mUri = Settings.System.getUriFor(preferenceConfig.getSettingKey());
+            mStrengthUri = Settings.System.getUriFor(preferenceConfig.getStrengthSettingKey());
 
             if (preferenceConfig.isRestrictedByRingerModeSilent()) {
                 // If this preference is restricted by AudioManager.getRingerModeInternal() result
@@ -190,7 +230,8 @@ public abstract class VibrationPreferenceConfig {
 
         @Override
         public void onChange(boolean selfChange, Uri uri) {
-            if (mUri.equals(uri) || MAIN_SWITCH_SETTING_URI.equals(uri)) {
+            if (mUri.equals(uri) || mStrengthUri.equals(uri)
+                    || MAIN_SWITCH_SETTING_URI.equals(uri)) {
                 notifyChange();
             }
         }
@@ -212,6 +253,8 @@ public abstract class VibrationPreferenceConfig {
             }
             context.getContentResolver().registerContentObserver(
                     mUri, /* notifyForDescendants= */ false, this);
+            context.getContentResolver().registerContentObserver(
+                    mStrengthUri, /* notifyForDescendants= */ false, this);
             context.getContentResolver().registerContentObserver(
                     MAIN_SWITCH_SETTING_URI, /* notifyForDescendants= */ false, this);
         }

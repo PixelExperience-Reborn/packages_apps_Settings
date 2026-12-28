@@ -25,6 +25,12 @@
         <item name="android:textColor">@color/pe_lab_on_surface_variant</item>
         <item name="android:textSize">14sp</item>
     </style>
+    <!-- Where the vibrations of the kind shown play. -->
+    <style name="PeHaptic.Use" parent="PeHaptic.Meta">
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textSize">13sp</item>
+    </style>
     <!-- Why nothing plays: vibration off, intensity off or silent mode. -->
     <style name="PeHaptic.Pill">
         <item name="android:layout_width">wrap_content</item>

@@ -18,6 +18,7 @@ package com.android.settings.accessibility;
 
 import android.content.Context;
 import android.os.Vibrator;
+import android.os.vibrator.HapticStrength;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
@@ -40,6 +41,8 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
     protected final VibrationPreferenceConfig mPreferenceConfig;
     private final VibrationPreferenceConfig.SettingObserver mSettingsContentObserver;
     private final int mMaxIntensity;
+    /** Whether the slider sets the strength in percent rather than the intensity levels. */
+    private final boolean mSetsStrength;
 
     protected VibrationIntensityPreferenceController(Context context, String prefkey,
             VibrationPreferenceConfig preferenceConfig) {
@@ -55,6 +58,7 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         mSettingsContentObserver = new VibrationPreferenceConfig.SettingObserver(
                 preferenceConfig);
         mMaxIntensity = Math.min(Vibrator.VIBRATION_INTENSITY_HIGH, supportedIntensityLevels);
+        mSetsStrength = mMaxIntensity == Vibrator.VIBRATION_INTENSITY_HIGH;
     }
 
     @Override
@@ -73,7 +77,7 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         final SliderPreference preference = screen.findPreference(getPreferenceKey());
         mSettingsContentObserver.onDisplayPreference(this, preference);
         preference.setEnabled(mPreferenceConfig.isPreferenceEnabled());
-        preference.setSummaryProvider(unused -> mPreferenceConfig.getSummary());
+        preference.setSummaryProvider(unused -> getSummary());
         preference.setMin(getMin());
         preference.setMax(getMax());
         preference.setSliderIncrement(1); // Discrete slider
@@ -81,6 +85,28 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         // Haptics previews played by the Settings app don't bypass user settings to be played.
         // The sliders continuously updates the intensity value so the previews can apply them.
         preference.setUpdatesContinuously(true);
+        if (mSetsStrength) {
+            // The strength in percent shows above the thumb while it moves.
+            preference.setShowSliderValue(true);
+            preference.setLabelFormater(
+                    value -> HapticStrengthText.formatPosition(mContext, (int) value).toString());
+        }
+        preference.setSliderStateDescription(getStateDescription());
+    }
+
+    /** The reason the slider is disabled, if any, else the strength it sets. */
+    private CharSequence getSummary() {
+        final CharSequence summary = mPreferenceConfig.getSummary();
+        if (summary != null || !mSetsStrength || !mPreferenceConfig.isPreferenceEnabled()) {
+            return summary;
+        }
+        final int strength = mPreferenceConfig.readStrength();
+        return strength > 0 ? HapticStrengthText.format(mContext, strength) : null;
+    }
+
+    private CharSequence getStateDescription() {
+        return mSetsStrength
+                ? HapticStrengthText.formatPosition(mContext, getSliderPosition()) : null;
     }
 
     @Override
@@ -88,6 +114,9 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
         super.updateState(preference);
         if (preference != null) {
             preference.setEnabled(mPreferenceConfig.isPreferenceEnabled());
+            if (preference instanceof SliderPreference slider) {
+                slider.setSliderStateDescription(getStateDescription());
+            }
         }
     }
 
@@ -98,13 +127,16 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
 
     @Override
     public int getMax() {
-        return mMaxIntensity;
+        return mSetsStrength ? HapticStrength.steps() : mMaxIntensity;
     }
 
     @Override
     public int getSliderPosition() {
         if (!mPreferenceConfig.isPreferenceEnabled()) {
             return getMin();
+        }
+        if (mSetsStrength) {
+            return HapticStrength.positionOf(mPreferenceConfig.readStrength());
         }
         final int position = mPreferenceConfig.readIntensity();
         return Math.min(position, getMax());
@@ -116,8 +148,12 @@ public abstract class VibrationIntensityPreferenceController extends SliderPrefe
             // Ignore slider updates when the preference is disabled.
             return false;
         }
-        final int intensity = calculateVibrationIntensity(position);
-        final boolean success = mPreferenceConfig.updateIntensity(intensity);
+        final boolean success;
+        if (mSetsStrength) {
+            success = mPreferenceConfig.updateStrength(HapticStrength.percentAt(position));
+        } else {
+            success = mPreferenceConfig.updateIntensity(calculateVibrationIntensity(position));
+        }
 
         if (success && (position != Vibrator.VIBRATION_INTENSITY_OFF)) {
             mPreferenceConfig.playVibrationPreview();
