@@ -67,14 +67,14 @@
             settings:controller="com.android.settings.fuelgauge.batterytip.BatteryManagerPreferenceController"
             settings:keywords="@string/keywords_battery_adaptive_preferences" />
 
-        <!-- PixelExperience-Reborn: Battery information of About phone, also from here. Search
-             finds it under About phone already. -->
+        <!-- PixelExperience-Reborn: Battery information lives here only (not in About phone),
+             so search finds it here. -->
         <Preference
             android:fragment="com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment"
             android:key="battery_information"
             android:title="@string/battery_info"
             android:summary="@string/pe_battery_info_entry_summary"
-            settings:searchable="false"
+            settings:keywords="@string/keywords_battery_info"
             settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryInfoPreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
