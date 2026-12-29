@@ -215,6 +215,12 @@
             android:title="@string/screen_locking_sounds_title"
             android:order="-45"/>
 
+        <!-- PixelExperience: screenshot sound -->
+        <SwitchPreferenceCompat
+            android:key="screenshot_sound_enabled"
+            android:title="@string/pe_screenshot_sound_title"
+            android:order="-42"/>
+
         <!-- Charging sounds -->
         <SwitchPreferenceCompat
             android:key="charging_sounds_enabled"
