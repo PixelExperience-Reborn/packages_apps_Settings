@@ -122,9 +122,9 @@ public final class IncompatibleChargerTipTest {
     }
 
     @Test
-    public void updatePreference_shouldSetNegativeButtonVisible() {
+    public void updatePreference_withoutHelpPage_hidesNegativeButton() {
         mIncompatibleChargerTip.updatePreference(mCardPreference);
-        verify(mCardPreference).setNegativeButtonVisible(true);
+        verify(mCardPreference).setNegativeButtonVisible(false);
     }
 
     private String getLastErrorLog() {

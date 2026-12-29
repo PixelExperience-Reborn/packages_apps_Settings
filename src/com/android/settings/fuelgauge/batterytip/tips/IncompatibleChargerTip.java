@@ -19,6 +19,7 @@ package com.android.settings.fuelgauge.batterytip.tips;
 import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Parcel;
 import android.util.Log;
 
@@ -84,20 +85,20 @@ public final class IncompatibleChargerTip extends BatteryTip {
                         context.getString(R.string.learn_more),
                         context.getString(
                                 R.string.battery_tip_incompatible_charging_content_description)));
+        final Intent helpIntent =
+                HelpUtils.getHelpIntent(
+                        context,
+                        context.getString(R.string.help_url_incompatible_charging),
+                        /* backupContext */ "");
         cardPreference.setNegativeButtonOnClickListener(
-                unused -> {
-                    var helpIntent =
-                            HelpUtils.getHelpIntent(
-                                    context,
-                                    context.getString(R.string.help_url_incompatible_charging),
-                                    /* backupContext */ "");
-                    ActivityCompat.startActivityForResult(
-                            (Activity) context,
-                            helpIntent,
-                            /* requestCode= */ 0,
-                            /* options= */ null);
-                });
-        cardPreference.setNegativeButtonVisible(true);
+                unused ->
+                        ActivityCompat.startActivityForResult(
+                                (Activity) context,
+                                helpIntent,
+                                /* requestCode= */ 0,
+                                /* options= */ null));
+        // Without a help page there is no intent to start.
+        cardPreference.setNegativeButtonVisible(helpIntent != null);
     }
 
     public static final Creator CREATOR =

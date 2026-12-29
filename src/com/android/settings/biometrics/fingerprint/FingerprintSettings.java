@@ -677,9 +677,9 @@ public class FingerprintSettings extends SubSettings {
 
             final Intent helpIntent = HelpUtils.getHelpIntent(
                     activity, getString(getHelpResource()), activity.getClass().getName());
-            final View.OnClickListener learnMoreClickListener = (v) -> {
-                activity.startActivityForResult(helpIntent, 0);
-            };
+            // Without a help page there is no intent, so the footer gets no link.
+            final View.OnClickListener learnMoreClickListener = helpIntent == null ? null
+                    : (v) -> activity.startActivityForResult(helpIntent, 0);
 
             mFooterColumns.clear();
             if (isFingerprintDisabledByAdmin) {

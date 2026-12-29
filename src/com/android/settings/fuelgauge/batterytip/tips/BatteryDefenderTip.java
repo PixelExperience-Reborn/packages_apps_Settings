@@ -96,20 +96,20 @@ public class BatteryDefenderTip extends BatteryTip {
                         context.getString(R.string.learn_more),
                         context.getString(R.string
                                 .battery_tip_limited_temporarily_sec_button_content_description)));
+        final Intent helpIntent =
+                HelpUtils.getHelpIntent(
+                        context,
+                        context.getString(R.string.help_url_battery_defender),
+                        /* backupContext= */ "");
         cardPreference.setNegativeButtonOnClickListener(
-                unused -> {
-                    var helpIntent =
-                            HelpUtils.getHelpIntent(
-                                    context,
-                                    context.getString(R.string.help_url_battery_defender),
-                                    /* backupContext= */ "");
-                    ActivityCompat.startActivityForResult(
-                            (Activity) preference.getContext(),
-                            helpIntent,
-                            /* requestCode= */ 0,
-                            /* options= */ null);
-                });
-        cardPreference.setNegativeButtonVisible(true);
+                unused ->
+                        ActivityCompat.startActivityForResult(
+                                (Activity) preference.getContext(),
+                                helpIntent,
+                                /* requestCode= */ 0,
+                                /* options= */ null));
+        // Without a help page there is no intent to start.
+        cardPreference.setNegativeButtonVisible(helpIntent != null);
 
         cardPreference.setPositiveButtonText(
                 context.getString(R.string.battery_tip_charge_to_full_button));

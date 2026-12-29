@@ -132,20 +132,20 @@ public class BatteryDefenderTipTest {
     }
 
     @Test
-    public void updatePreference_shouldSetNegativeButtonVisible() {
+    public void updatePreference_withoutHelpPage_hidesNegativeButton() {
         mBatteryDefenderTip.updatePreference(mCardPreference);
 
-        verify(mCardPreference).setNegativeButtonVisible(true);
+        verify(mCardPreference).setNegativeButtonVisible(false);
     }
 
     @Test
-    public void updatePreference_whenCharging_SetNegativeButtonVisibleToBeTrue() {
+    public void updatePreference_whenChargingWithoutHelpPage_hidesNegativeButton() {
         mBatteryDefenderTip =
                 new BatteryDefenderTip(BatteryTip.StateType.NEW, /* isPluggedIn= */ true);
 
         mBatteryDefenderTip.updatePreference(mCardPreference);
 
-        verify(mCardPreference).setNegativeButtonVisible(true);
+        verify(mCardPreference).setNegativeButtonVisible(false);
     }
 
     @Test
