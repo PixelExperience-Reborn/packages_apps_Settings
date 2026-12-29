@@ -5,7 +5,7 @@
     <string name="pe_network_traffic_enabled">Mostrar velocidad de red</string>
     <string name="pe_network_traffic_enabled_summary">Velocidad de Wi-Fi y datos móviles junto a los iconos, actualizada cada segundo</string>
     <string name="pe_network_traffic_autohide">Ocultar en reposo</string>
-    <string name="pe_network_traffic_autohide_summary">Ocultar el indicador cuando la red no se usa</string>
+    <string name="pe_network_traffic_autohide_summary">Ocultar el indicador tras unos segundos sin tráfico; vuelve a mostrarse en cuanto algo se descarga</string>
     <string name="pe_network_traffic_unit">Unidades</string>
     <string name="pe_network_traffic_unit_bytes">Bytes por segundo (MB/s)</string>
     <string name="pe_network_traffic_unit_bits">Bits por segundo (Mb/s)</string>

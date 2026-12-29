@@ -129,13 +129,6 @@
             settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
 
         <SwitchPreferenceCompat
-            android:key="pe_status_bar_icon_cast"
-            android:title="@string/pe_status_bar_icon_cast"
-            android:icon="@drawable/ic_cast_24dp"
-            settings:keywords="@string/pe_status_bar_keywords"
-            settings:controller="com.android.settings.system.statusbar.PeStatusBarSlotController" />
-
-        <SwitchPreferenceCompat
             android:key="pe_status_bar_icon_data_saver"
             android:title="@string/pe_status_bar_icon_data_saver"
             android:icon="@drawable/ic_data_saver"

@@ -51,8 +51,6 @@ final class PeStatusBarIconTiles {
             Map.entry("pe_status_bar_icon_alarm_clock", "stat_sys_alarm"),
             Map.entry("pe_status_bar_icon_nfc", "stat_sys_nfc"),
             Map.entry("pe_status_bar_icon_headset", "stat_sys_headset"),
-            // stat_sys_cast is a class of SystemUI (CastDrawable) around this glyph.
-            Map.entry("pe_status_bar_icon_cast", "ic_cast"),
             Map.entry("pe_status_bar_icon_data_saver", "stat_sys_data_saver"),
             Map.entry("pe_status_bar_icon_managed_profile", "stat_sys_managed_profile_status"),
             Map.entry("pe_status_bar_icon_volte", "stat_sys_volte"),

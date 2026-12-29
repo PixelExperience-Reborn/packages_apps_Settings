@@ -6,7 +6,7 @@
     <string name="pe_network_traffic_enabled">Show network speed</string>
     <string name="pe_network_traffic_enabled_summary">Show the speed of Wi-Fi and mobile data next to the icons, updated every second</string>
     <string name="pe_network_traffic_autohide">Hide when idle</string>
-    <string name="pe_network_traffic_autohide_summary">Hide the indicator while the network is not in use</string>
+    <string name="pe_network_traffic_autohide_summary">Hide the indicator after a few seconds without traffic; it shows again as soon as something loads</string>
     <string name="pe_network_traffic_unit">Units</string>
     <string name="pe_network_traffic_unit_bytes">Bytes per second (MB/s)</string>
     <string name="pe_network_traffic_unit_bits">Bits per second (Mb/s)</string>

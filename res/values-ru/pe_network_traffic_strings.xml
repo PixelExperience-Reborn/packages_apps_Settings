@@ -5,7 +5,7 @@
     <string name="pe_network_traffic_enabled">Показывать скорость сети</string>
     <string name="pe_network_traffic_enabled_summary">Скорость Wi-Fi и мобильного интернета рядом со значками, обновляется каждую секунду</string>
     <string name="pe_network_traffic_autohide">Скрывать в простое</string>
-    <string name="pe_network_traffic_autohide_summary">Скрывать индикатор, когда сеть не используется</string>
+    <string name="pe_network_traffic_autohide_summary">Скрывать индикатор через несколько секунд без трафика; он появляется снова, как только что-то загружается</string>
     <string name="pe_network_traffic_unit">Единицы измерения</string>
     <string name="pe_network_traffic_unit_bytes">Байты в секунду (МБ/с)</string>
     <string name="pe_network_traffic_unit_bits">Биты в секунду (Мбит/с)</string>

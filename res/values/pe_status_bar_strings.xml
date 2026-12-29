@@ -49,7 +49,6 @@
     <string name="pe_status_bar_icon_alarm_clock">Alarm</string>
     <string name="pe_status_bar_icon_nfc">NFC</string>
     <string name="pe_status_bar_icon_headset">Headphones</string>
-    <string name="pe_status_bar_icon_cast">Screen cast</string>
     <string name="pe_status_bar_icon_data_saver">Data Saver</string>
     <string name="pe_status_bar_icon_managed_profile">Work profile</string>
     <string name="pe_status_bar_icon_wifi">Wi-Fi</string>
@@ -60,7 +59,7 @@
     <string name="pe_status_bar_volte_keywords">volte, vonr, ims, voice over lte, status bar, icon</string>
     <string name="pe_status_bar_icon_airplane">Airplane mode</string>
     <!-- Footer of the Status bar icons page [CHAR LIMIT=NONE] -->
-    <string name="pe_status_bar_footer">The camera and microphone indicators always show while an app uses them: they protect your privacy.</string>
+    <string name="pe_status_bar_footer">The camera and microphone indicators always show while an app uses them: they protect your privacy. Screen casting shows as a chip at the top left that stops it with a tap.</string>
 
     <string-array name="pe_status_bar_notification_icon_limit_entries" translatable="false">
         <item>@string/pe_status_bar_notification_icon_limit_1</item>
