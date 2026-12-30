@@ -2,7 +2,8 @@
 <!-- SPDX-FileCopyrightText: PixelExperience-Reborn
      SPDX-License-Identifier: Apache-2.0 -->
 <!-- Outline of the phone of the always-on display illustrations (ambient_display_*), on the same
-     viewport: drawn over them when the card is as black as the phone, in the pure black theme. -->
+     viewport: drawn over them in the pure black theme, where the card is nearly as black as the
+     phone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="412dp"
     android:height="300dp"

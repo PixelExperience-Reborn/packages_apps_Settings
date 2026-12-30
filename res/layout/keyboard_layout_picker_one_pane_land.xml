@@ -60,7 +60,7 @@
             android:id="@+id/keyboard_layout_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/materialColorSurfaceContainer"
+            android:background="@color/settingslib_materialColorSurfaceContainer"
             android:elevation="1dp"
             android:outlineAmbientShadowColor="@android:color/transparent"
             android:outlineSpotShadowColor="@android:color/transparent" />
@@ -71,7 +71,7 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:layout_marginTop="@dimen/keyboard_picker_margin_small"
-            android:background="@color/materialColorSurfaceContainer" />
+            android:background="@color/settingslib_materialColorSurfaceContainer" />
     </LinearLayout>
 
 </LinearLayout>

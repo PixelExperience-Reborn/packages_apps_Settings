@@ -15,4 +15,4 @@
 -->
 
 <color xmlns:android="http://schemas.android.com/apk/res/android"
-       android:color="@color/materialColorSurfaceContainer" />
+       android:color="@color/settingslib_materialColorSurfaceContainer" />
