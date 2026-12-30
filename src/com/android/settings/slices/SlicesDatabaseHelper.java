@@ -17,9 +17,9 @@
 package com.android.settings.slices;
 
 import android.content.Context;
+import android.content.pm.PackagePartitions;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.os.Build;
 import android.util.Log;
 
 import androidx.annotation.VisibleForTesting;
@@ -247,6 +247,7 @@ public class SlicesDatabaseHelper extends SQLiteOpenHelper {
 
     @VisibleForTesting
     String getBuildTag() {
-        return Build.FINGERPRINT;
+        // Of the partitions: Build.FINGERPRINT can be the same for every build of a device.
+        return PackagePartitions.FINGERPRINT;
     }
 }
