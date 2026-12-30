@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     System > Status bar > Status bar icons > Battery (PeBatteryIconSettings): the look of the
+     battery level, a battery, a ring or digits alone, and the place of the percentage. It took
+     the place of the "Battery percentage" switch of Battery and keeps its setting. SystemUI
+     (statusbar/pipeline/battery) reads the same settings, see PeBatteryIcon. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="pe_battery_icon_screen"
+    android:title="@string/pe_battery_icon_title">
+
+    <PreferenceCategory
+        android:key="pe_battery_icon_preview_category">
+
+        <com.android.settings.system.batteryicon.PeBatteryIconPreviewPreference
+            android:key="pe_battery_icon_preview"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pe_battery_icon_style_category"
+        android:title="@string/pe_battery_icon_style">
+
+        <com.android.settings.system.batteryicon.PeBatteryIconStylePreference
+            android:key="pe_battery_icon_style"
+            android:title="@string/pe_battery_icon_style"
+            settings:keywords="@string/pe_battery_icon_keywords" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pe_battery_icon_percent"
+        android:title="@string/pe_battery_icon_percent">
+
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="pe_battery_icon_percent_none"
+            android:title="@string/pe_battery_icon_percent_none"
+            android:persistent="false"
+            settings:searchable="false" />
+
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="pe_battery_icon_percent_inside"
+            android:title="@string/pe_battery_icon_percent_inside"
+            android:persistent="false"
+            settings:searchable="false" />
+
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="pe_battery_icon_percent_beside"
+            android:title="@string/pe_battery_icon_percent_beside"
+            android:persistent="false"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="pe_battery_icon_footer"
+        android:title="@string/pe_battery_icon_footer_battery"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

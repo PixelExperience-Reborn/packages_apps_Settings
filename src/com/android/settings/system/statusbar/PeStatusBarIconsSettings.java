@@ -18,10 +18,10 @@ import com.android.settingslib.search.SearchIndexable;
 
 /**
  * System > Status bar > Status bar icons: what the status bar shows. How many notification icons,
- * in colour or not, and the icon of the app playing music; then the network speed indicator (its
- * row opens PeNetworkTrafficSettings) and every system icon the user can hide, each row led by
- * the icon itself on a tonal tile (PeStatusBarIconTiles). The battery percentage stays in
- * Battery.
+ * in colour or not, and the icon of the app playing music; then the battery (its row opens
+ * PeBatteryIconSettings, with the look of the icon and the percentage), the network speed
+ * indicator (its row opens PeNetworkTrafficSettings) and every system icon the user can hide, each
+ * row led by the icon itself on a tonal tile (PeStatusBarIconTiles).
  */
 @SearchIndexable
 public class PeStatusBarIconsSettings extends DashboardFragment {
@@ -52,10 +52,17 @@ public class PeStatusBarIconsSettings extends DashboardFragment {
         }
     }
 
-    /** Back from the Network speed page, its icon shows the unit chosen there. */
+    /**
+     * Back from the Battery page or the Network speed page, the icon of its row shows what was
+     * chosen there.
+     */
     @Override
     public void onResume() {
         super.onResume();
+        final Preference battery = findPreference(PeStatusBarIconTiles.KEY_BATTERY);
+        if (battery != null) {
+            PeStatusBarIconTiles.applyBattery(getPrefContext(), battery);
+        }
         final Preference networkSpeed = findPreference(PeStatusBarIconTiles.KEY_NETWORK_SPEED);
         if (networkSpeed != null) {
             PeStatusBarIconTiles.applyNetworkSpeed(getPrefContext(), networkSpeed);

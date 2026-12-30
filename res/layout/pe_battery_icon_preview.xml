@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0
+
+     The preview of the Battery page of Status bar icons (PeBatteryIconPreviewPreference): the
+     chosen look among the icons of the status bar, drawn 1.3 times larger, then in each state.
+     The status bar is black, as over a dark wallpaper; the states are on the card itself, light
+     or dark with the theme. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:paddingTop="16dp"
+    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
+    android:paddingBottom="16dp">
+
+    <!-- Only a picture: the time and the icons are those of the status bar above. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/pe_battery_icon_preview_bar"
+        android:gravity="center_vertical"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <TextClock
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:maxLines="1"
+            android:textColor="@android:color/white"
+            android:textSize="18dp" />
+
+        <!-- The glyph has a margin of its own in its 24dp grid, the gap is smaller for it. -->
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="7dp"
+            android:src="@drawable/ic_pe_status_bar_volte"
+            android:tint="@android:color/white" />
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_pe_status_bar_signal" />
+
+        <ImageView
+            android:layout_width="21dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_pe_status_bar_wifi" />
+
+        <ImageView
+            android:id="@+id/pe_battery_icon_preview_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/PeBatteryIconPreview.State">
+
+            <ImageView
+                android:id="@+id/pe_battery_icon_preview_normal"
+                style="@style/PeBatteryIconPreview.Icon" />
+
+            <TextView
+                style="@style/PeBatteryIconPreview.Name"
+                android:text="@string/pe_battery_icon_state_normal" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PeBatteryIconPreview.State">
+
+            <ImageView
+                android:id="@+id/pe_battery_icon_preview_charging"
+                style="@style/PeBatteryIconPreview.Icon" />
+
+            <TextView
+                style="@style/PeBatteryIconPreview.Name"
+                android:text="@string/pe_battery_icon_state_charging" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PeBatteryIconPreview.State">
+
+            <ImageView
+                android:id="@+id/pe_battery_icon_preview_saver"
+                style="@style/PeBatteryIconPreview.Icon" />
+
+            <TextView
+                style="@style/PeBatteryIconPreview.Name"
+                android:text="@string/pe_battery_icon_state_saver" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PeBatteryIconPreview.State">
+
+            <ImageView
+                android:id="@+id/pe_battery_icon_preview_low"
+                style="@style/PeBatteryIconPreview.Icon" />
+
+            <TextView
+                style="@style/PeBatteryIconPreview.Name"
+                android:text="@string/pe_battery_icon_state_low" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

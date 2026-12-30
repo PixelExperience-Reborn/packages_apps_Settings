@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- System > Status bar > Status bar icons > Battery (system/batteryicon). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The battery row of the Status bar icons page, and the title of its page [CHAR LIMIT=40] -->
+    <string name="pe_battery_icon_title">Battery</string>
+    <!-- Summary of the battery row: how the battery level looks, e.g. "Ring, no percentage" -->
+    <string name="pe_battery_icon_summary_no_percent"><xliff:g id="style" example="Ring">%1$s</xliff:g>, no percentage</string>
+    <string name="pe_battery_icon_summary_inside"><xliff:g id="style" example="Ring">%1$s</xliff:g>, percentage inside</string>
+    <string name="pe_battery_icon_summary_beside"><xliff:g id="style" example="Ring">%1$s</xliff:g>, percentage beside it</string>
+    <string name="pe_battery_icon_keywords">battery percentage, battery icon, battery level, battery style, percent, ring, circle, status bar</string>
+    <!-- Under each battery icon of the preview, the state it shows [CHAR LIMIT=14] -->
+    <string name="pe_battery_icon_state_normal">Normal</string>
+    <string name="pe_battery_icon_state_charging">Charging</string>
+    <string name="pe_battery_icon_state_saver">Saver</string>
+    <string name="pe_battery_icon_state_low">Low</string>
+    <!-- How the battery level looks: a battery, a ring or digits alone [CHAR LIMIT=40] -->
+    <string name="pe_battery_icon_style">Icon style</string>
+    <string name="pe_battery_icon_style_battery">Battery</string>
+    <string name="pe_battery_icon_style_ring">Ring</string>
+    <string name="pe_battery_icon_style_percent_only">Percentage only</string>
+    <!-- Where the battery percentage is [CHAR LIMIT=40] -->
+    <string name="pe_battery_icon_percent">Percentage</string>
+    <string name="pe_battery_icon_percent_none">Don\u2019t show</string>
+    <string name="pe_battery_icon_percent_inside">Inside the icon</string>
+    <string name="pe_battery_icon_percent_beside">Beside the icon</string>
+    <!-- Footer of the battery page, for each style [CHAR LIMIT=NONE] -->
+    <string name="pe_battery_icon_footer_battery" formatted="false">The icon is the same in the status bar, on the lock screen and in the shade. Green means charging, yellow means Battery Saver is on, red means 20% or less is left.</string>
+    <string name="pe_battery_icon_footer_ring" formatted="false">The icon is the same in the status bar, on the lock screen and in the shade. Yellow means Battery Saver is on, red means 20% or less is left. While charging, the ring has no color and a bolt is beside it.</string>
+    <string name="pe_battery_icon_footer_percent_only">The level looks the same in the status bar, on the lock screen and in the shade. The digits never change color: a bolt is beside them while charging, a plus while Battery Saver is on.</string>
+</resources>

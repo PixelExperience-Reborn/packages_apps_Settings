@@ -23,6 +23,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
 import com.android.settings.R;
+import com.android.settings.system.batteryicon.PeBatteryIcon;
 import com.android.settings.system.networktraffic.PeNetworkSpeedIcon;
 
 import java.util.Map;
@@ -33,11 +34,13 @@ import java.util.Map;
  * of HyperOS in the Material colours of the device. The glyphs are read from SystemUI, the ones
  * PhoneStatusBarPolicy and the icon controllers put in the status bar, so a row looks like its
  * icon in the status bar, overlays included; a row whose glyph SystemUI lacks keeps the glyph of
- * its android:icon. The network speed row draws a speed over its unit, as the indicator does.
+ * its android:icon. The network speed row draws a speed over its unit, as the indicator does, and
+ * the battery row the look chosen for the battery: SystemUI has no drawable for these two.
  */
 final class PeStatusBarIconTiles {
     private static final String TAG = "PeStatusBarIconTiles";
     private static final String SYSTEMUI = "com.android.systemui";
+    static final String KEY_BATTERY = "pe_battery_icon";
     static final String KEY_NETWORK_SPEED = "pe_network_traffic_enabled";
 
     /** Preference key: the drawable of SystemUI that the status bar shows for it. */
@@ -66,6 +69,11 @@ final class PeStatusBarIconTiles {
 
     private PeStatusBarIconTiles() {}
 
+    /** Gives the battery row the tile of its current look. */
+    static void applyBattery(Context context, Preference preference) {
+        preference.setIcon(tile(context, PeBatteryIcon.glyph(context)));
+    }
+
     /** Gives the network speed row the tile of its current unit. */
     static void applyNetworkSpeed(Context context, Preference preference) {
         final Context systemUi = systemUiContext(context);
@@ -90,7 +98,9 @@ final class PeStatusBarIconTiles {
             Preference preference) {
         final String key = preference.getKey();
         Drawable glyph = null;
-        if (KEY_NETWORK_SPEED.equals(key)) {
+        if (KEY_BATTERY.equals(key)) {
+            glyph = PeBatteryIcon.glyph(context);
+        } else if (KEY_NETWORK_SPEED.equals(key)) {
             glyph = PeNetworkSpeedIcon.create(context,
                     systemUi != null ? systemUi.getResources() : null);
         } else if (FRAMEWORK_GLYPHS.containsKey(key)) {

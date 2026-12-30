@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: PixelExperience-Reborn
+     SPDX-License-Identifier: Apache-2.0 -->
+<!-- The signal of two SIMs as the status bar draws it (SystemUI StackedMobileIcon): the bars of
+     the SIM in use over the dots of the other one, both at half. For the preview of the battery
+     icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="12dp"
+    android:autoMirrored="true"
+    android:viewportWidth="16"
+    android:viewportHeight="12">
+    <path
+        android:pathData="M1.25,4.25V6.25M5.75,3.25V6.25"
+        android:strokeWidth="2.5"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M10.25,2.25V6.25M14.75,1.25V6.25"
+        android:strokeWidth="2.5"
+        android:strokeAlpha="0.3"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M1.25,10.25V10.75M5.75,10.25V10.75"
+        android:strokeWidth="2.5"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M10.25,10.25V10.75M14.75,10.25V10.75"
+        android:strokeWidth="2.5"
+        android:strokeAlpha="0.3"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round" />
+</vector>

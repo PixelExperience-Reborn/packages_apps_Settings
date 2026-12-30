@@ -78,15 +78,6 @@
             settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryInfoPreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="percentage_category">
-        <SwitchPreferenceCompat
-            android:key="status_bar_show_battery_percent"
-            android:title="@string/battery_percentage"
-            android:summary="@string/battery_percentage_description"
-            settings:controller="com.android.settings.display.BatteryPercentagePreferenceController" />
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
-
     <com.android.settingslib.widget.FooterPreference
         android:key="power_usage_footer"
         android:title="@string/battery_footer_summary"

@@ -5,7 +5,7 @@
      System > Status bar. "Status bar icons" opens the page that chooses what the status bar
      shows (PeStatusBarIconsSettings); here the notifications that put an icon in it: all,
      priority only (it replaces the "Hide silent notifications in status bar" switch of
-     Notifications) or none. The battery percentage stays in Battery and the vibrate icon is
+     Notifications) or none. The battery percentage (once in Battery) and the vibrate icon are
      offered only on the icons page, so nothing is set in two places. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"

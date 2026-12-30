@@ -6,6 +6,7 @@
      icons, in colour or not, the icon of the playing app; then every system icon with a switch,
      each row led by the icon itself (PeStatusBarIconTiles draws the glyph SystemUI puts in the
      status bar on a tonal tile; android:icon is the glyph used if SystemUI has none). The
+     battery row has no switch, it opens the page of its look and of the percentage. The
      network speed row opens its own page (hiding while idle, unit); its switch turns the
      indicator on and off. The system icon switches keep their hidden slots in Settings.Secure
      icon_blacklist; mute and vibrate have Settings.Secure keys of their own. The camera and
@@ -47,6 +48,16 @@
     <PreferenceCategory
         android:key="pe_status_bar_system_icons"
         android:title="@string/pe_status_bar_system_icons">
+
+        <!-- The look of the battery level (SystemUI statusbar/pipeline/battery) and the place of
+             the percentage, see PeBatteryIcon. -->
+        <Preference
+            android:key="pe_battery_icon"
+            android:title="@string/pe_battery_icon_title"
+            android:fragment="com.android.settings.system.batteryicon.PeBatteryIconSettings"
+            android:widgetLayout="@layout/pe_status_bar_icon_page_widget"
+            settings:keywords="@string/pe_battery_icon_keywords"
+            settings:controller="com.android.settings.system.batteryicon.PeBatteryIconEntryController" />
 
         <!-- The network speed indicator (SystemUI statusbar/policy/NetworkTraffic): the switch
              is Settings.Secure pe_network_traffic_enabled, the row opens its options. -->
