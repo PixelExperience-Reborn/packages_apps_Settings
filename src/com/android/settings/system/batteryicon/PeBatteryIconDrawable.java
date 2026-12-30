@@ -149,7 +149,6 @@ final class PeBatteryIconDrawable extends Drawable {
     private final int mContent;
     private final int mFill;
     private final int mTrack;
-    private final int mMarkColor;
     private final int mInnerDigits;
 
     @Nullable private ColorStateList mTint;
@@ -189,20 +188,16 @@ final class PeBatteryIconDrawable extends Drawable {
         final int yellow = light && !battery ? 0xFFB58300 : 0xFFFFC917;
         final int red = light && !battery ? 0xFFD90F05 : 0xFFFF0E01;
         final boolean plain = state == STATE_NORMAL && !low;
+        mFill = plain ? mContent : low ? red : state == STATE_CHARGING ? green : yellow;
         if (battery) {
-            mFill = plain ? mContent : low ? red : state == STATE_CHARGING ? green : yellow;
             final boolean digitsInside = mPercent == PeBatteryIcon.PERCENT_INSIDE;
             mTrack = light
                     ? withAlpha(Color.BLACK, plain && digitsInside ? 0.55f : 0.2f)
                     : withAlpha(Color.WHITE, digitsInside ? 0.55f : 0.45f);
-            mMarkColor = mContent;
         } else {
-            // On a charger the ring stays neutral and the bolt beside it is green.
-            mFill = plain || state == STATE_CHARGING ? mContent : low ? red : yellow;
-            mTrack = mFill == mContent
+            mTrack = plain
                     ? withAlpha(mContent, light ? 0.2f : 0.3f)
                     : withAlpha(mFill, light ? 0.25f : 0.35f);
-            mMarkColor = state == STATE_CHARGING ? green : yellow;
         }
         mInnerDigits = light && plain
                 ? withAlpha(Color.WHITE, 0.9f) : withAlpha(Color.BLACK, 0.75f);
@@ -344,13 +339,13 @@ final class PeBatteryIconDrawable extends Drawable {
         mPaint.setStyle(Paint.Style.FILL_AND_STROKE);
         mPaint.setXfermode(mClear);
         drawGlyph(canvas, mMark, mark, 1f, 1f);
-        fill(tinted(mMarkColor, false));
+        fill(tinted(mContent, false));
         drawGlyph(canvas, mMark, mark, 1f, 1f);
     }
 
     private void drawMarkBeside(Canvas canvas) {
         if (mMark != null) {
-            fill(tinted(mMarkColor, false));
+            fill(tinted(mContent, false));
             drawGlyph(canvas, mMark, left(0f, markWidth()), markScaleX(), markScaleY());
         }
     }

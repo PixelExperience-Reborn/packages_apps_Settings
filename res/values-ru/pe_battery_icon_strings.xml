@@ -19,7 +19,6 @@
     <string name="pe_battery_icon_percent_none">Не показывать</string>
     <string name="pe_battery_icon_percent_inside">Внутри значка</string>
     <string name="pe_battery_icon_percent_beside">Рядом со значком</string>
-    <string name="pe_battery_icon_footer_battery" formatted="false">Значок одинаковый в строке состояния, на экране блокировки и в шторке. Зелёный цвет — батарея заряжается, жёлтый — включён режим энергосбережения, красный — осталось 20\u00A0% и меньше.</string>
-    <string name="pe_battery_icon_footer_ring" formatted="false">Значок одинаковый в строке состояния, на экране блокировки и в шторке. Жёлтый цвет — включён режим энергосбережения, красный — осталось 20\u00A0% и меньше. На зарядке круг без цвета, а рядом стоит молния.</string>
+    <string name="pe_battery_icon_footer" formatted="false">Значок одинаковый в строке состояния, на экране блокировки и в шторке. Зелёный цвет — батарея заряжается, жёлтый — включён режим энергосбережения, красный — осталось 20\u00A0% и меньше.</string>
     <string name="pe_battery_icon_footer_percent_only">Вид одинаковый в строке состояния, на экране блокировки и в шторке. Цифры цвет не меняют: при зарядке рядом появляется молния, в режиме энергосбережения — плюс.</string>
 </resources>

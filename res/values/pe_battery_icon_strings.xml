@@ -25,8 +25,7 @@
     <string name="pe_battery_icon_percent_none">Don\u2019t show</string>
     <string name="pe_battery_icon_percent_inside">Inside the icon</string>
     <string name="pe_battery_icon_percent_beside">Beside the icon</string>
-    <!-- Footer of the battery page, for each style [CHAR LIMIT=NONE] -->
-    <string name="pe_battery_icon_footer_battery" formatted="false">The icon is the same in the status bar, on the lock screen and in the shade. Green means charging, yellow means Battery Saver is on, red means 20% or less is left.</string>
-    <string name="pe_battery_icon_footer_ring" formatted="false">The icon is the same in the status bar, on the lock screen and in the shade. Yellow means Battery Saver is on, red means 20% or less is left. While charging, the ring has no color and a bolt is beside it.</string>
+    <!-- Footer of the battery page: for the battery and the ring, then for digits alone [CHAR LIMIT=NONE] -->
+    <string name="pe_battery_icon_footer" formatted="false">The icon is the same in the status bar, on the lock screen and in the shade. Green means charging, yellow means Battery Saver is on, red means 20% or less is left.</string>
     <string name="pe_battery_icon_footer_percent_only">The level looks the same in the status bar, on the lock screen and in the shade. The digits never change color: a bolt is beside them while charging, a plus while Battery Saver is on.</string>
 </resources>

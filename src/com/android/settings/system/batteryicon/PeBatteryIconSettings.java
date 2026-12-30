@@ -123,11 +123,9 @@ public class PeBatteryIconSettings extends DashboardFragment
             choice.setChecked(i == percent);
         }
         final Preference footer = findPreference(KEY_FOOTER);
-        footer.setTitle(switch (style) {
-            case PeBatteryIcon.STYLE_RING -> R.string.pe_battery_icon_footer_ring;
-            case PeBatteryIcon.STYLE_PERCENT_ONLY -> R.string.pe_battery_icon_footer_percent_only;
-            default -> R.string.pe_battery_icon_footer_battery;
-        });
+        footer.setTitle(style == PeBatteryIcon.STYLE_PERCENT_ONLY
+                ? R.string.pe_battery_icon_footer_percent_only
+                : R.string.pe_battery_icon_footer);
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

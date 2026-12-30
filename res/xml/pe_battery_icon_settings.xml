@@ -55,7 +55,7 @@
 
     <com.android.settingslib.widget.FooterPreference
         android:key="pe_battery_icon_footer"
-        android:title="@string/pe_battery_icon_footer_battery"
+        android:title="@string/pe_battery_icon_footer"
         android:selectable="false"
         settings:searchable="false" />
 </PreferenceScreen>
