@@ -48,6 +48,12 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
     private val samples = ArrayDeque<Int>()
     private val easing = PathInterpolator(0.2f, 0.8f, 0.2f, 1f)
 
+    // The dot, the bars and the number move all the time; at rest they do so at the lowest rate
+    // of the mode, so the number shows what the display does when nobody touches it.
+    private val rest = RefreshRateRest { rate ->
+        root?.let { RefreshRateViews.requestWindowFrameRate(it, rate) }
+    }
+
     private var mode = RefreshRateMode(0, 0)
     private var showFixed = false
     private var shownRate = 0
@@ -143,12 +149,6 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
         segmentAdaptive = view.requireViewById(R.id.pe_refresh_rate_segment_adaptive)
         options = view.requireViewById(R.id.pe_refresh_rate_options)
 
-        // The number, its unit and the status change with the display rate; they must not ask
-        // for a higher rate when they move or resize.
-        RefreshRateViews.requestLowFrameRate(rateValue)
-        RefreshRateViews.requestLowFrameRate(rateUnit)
-        RefreshRateViews.requestLowFrameRate(status)
-        RefreshRateViews.requestLowFrameRate(chip)
         trail.setColors(primaryColor, ColorUtils.blendARGB(cardColor, onSurface, TRACK_BLEND))
         history.setColors(
             cardColor,
@@ -200,6 +200,9 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
         syncWithSettings()
         updateTouchPolling()
         monitor.start()
+        // Without animations the screen draws too seldom to keep a request: the system drops it
+        // after 100 ms, and the rate would jump.
+        if (ValueAnimator.areAnimatorsEnabled()) root?.let { rest.start(it) }
         trail.setRunning(true)
         handler.removeCallbacks(sampler)
         handler.post(sampler)
@@ -213,6 +216,7 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
         resumed = false
         handler.removeCallbacks(sampler)
         trail.setRunning(false)
+        rest.stop()
         monitor.stop()
         requireContext().contentResolver.unregisterContentObserver(settingsObserver)
         super.onPause()
@@ -254,11 +258,12 @@ class RefreshRateSettingsFragment : InstrumentedFragment() {
         updateSegments()
         rebuildOptions()
         updateHero()
+        rest.lowest = mode.min
     }
 
-    @Suppress("UNUSED_PARAMETER")
     private fun onRateChanged(rate: Int) {
         if (root == null) return
+        rest.onRateChanged(rate)
         updateHero()
     }
 

@@ -18,6 +18,7 @@ import kotlin.math.roundToInt
 /**
  * A dot that slides across the hero card with ghost copies behind it. The ghosts trail the dot
  * by one frame of the current refresh rate, so a lower rate leaves a wider trail.
+ * It never stops, so the screen that shows it needs a [RefreshRateRest].
  */
 class RefreshRateTrailView
 @JvmOverloads
@@ -43,9 +44,6 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        // Continuous decoration: it must not hold the display at its peak rate, so the
-        // indicator above it shows what the screen does when nothing else moves.
-        RefreshRateViews.requestLowFrameRate(this)
     }
 
     fun setColors(dot: Int, track: Int) {

@@ -29,6 +29,12 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
     private var dot: View? = null
     private var pulse: ObjectAnimator? = null
 
+    // The dot pulses all the time; at rest it does so at the lowest rate of the mode.
+    private val rest = RefreshRateRest { rate ->
+        badgeText?.let { RefreshRateViews.requestFrameRate(it, rate) }
+        dot?.let { RefreshRateViews.requestFrameRate(it, rate) }
+    }
+
     init {
         widgetLayoutResource = R.layout.pe_refresh_rate_preference_widget
     }
@@ -37,7 +43,13 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
     fun setLiveRate(newRate: Int) {
         if (newRate <= 0 || newRate == rate) return
         rate = newRate
+        rest.onRateChanged(newRate)
         bindRate()
+    }
+
+    /** The lowest rate of the selected mode. */
+    fun setLowestRate(newRate: Int) {
+        rest.lowest = newRate
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -45,17 +57,18 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
         val text = holder.findViewById(R.id.pe_refresh_rate_badge_text) as TextView
         badge = holder.findViewById(R.id.pe_refresh_rate_badge)
         badgeText = text
-        // As wide as three digits: a new rate must not resize the row, or the views that move
-        // would ask for a higher refresh rate.
-        text.minWidth = ceil(text.paint.measureText(WIDEST)).toInt()
-        RefreshRateViews.requestLowFrameRate(text)
+        // Exactly as wide as three digits: a new rate must not lay out the row again, or all the
+        // views around it would draw and ask for a higher refresh rate.
+        text.width =
+            ceil(text.paint.measureText(WIDEST)).toInt() +
+                text.compoundPaddingLeft +
+                text.compoundPaddingRight
         val newDot = holder.findViewById(R.id.pe_refresh_rate_badge_dot)
         if (newDot !== dot) {
             stopPulse()
             dot = newDot
             // findViewById of PreferenceViewHolder is nullable
             if (newDot != null) {
-                RefreshRateViews.requestLowFrameRate(newDot)
                 newDot.addOnAttachStateChangeListener(
                     object : View.OnAttachStateChangeListener {
                         override fun onViewAttachedToWindow(v: View) {
@@ -104,9 +117,11 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
                     interpolator = AccelerateDecelerateInterpolator()
                     start()
                 }
+        rest.start(view)
     }
 
     private fun stopPulse() {
+        rest.stop()
         pulse?.cancel()
         pulse = null
         dot?.apply {

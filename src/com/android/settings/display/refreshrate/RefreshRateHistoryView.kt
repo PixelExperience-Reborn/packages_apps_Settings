@@ -46,7 +46,6 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        RefreshRateViews.requestLowFrameRate(this)
     }
 
     /** [bar] is the color of the highest rate, drawn on [card]; [empty] fills missing samples. */

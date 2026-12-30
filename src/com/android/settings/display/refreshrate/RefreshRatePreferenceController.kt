@@ -54,6 +54,13 @@ class RefreshRatePreferenceController(context: Context, key: String) :
         preference = screen.findPreference(preferenceKey)
     }
 
+    override fun updateState(preference: Preference) {
+        super.updateState(preference)
+        if (modes.isSupported) {
+            (preference as? RefreshRatePreference)?.setLowestRate(modes.current().min)
+        }
+    }
+
     override fun getSummary(): CharSequence {
         if (!modes.isSupported) return ""
         val mode = modes.current()
